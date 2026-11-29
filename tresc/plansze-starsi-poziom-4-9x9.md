@@ -156,7 +156,7 @@ KONIEC
 ```
 
 ### 8. Spirala do środka
-Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku. Najwyższa karta liczby to 6, więc N = 8 trzeba zrobić z dwóch kart. Masz tylko 9 kart.
+Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku. Masz tylko 8 kart.
 ```plansza
 . . . . . . . . *
 . * . . . . . . .
@@ -169,8 +169,7 @@ Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym �
 ^ . . . . . . . .
 ```
 ```rozwiazanie
-N = 6
-N + 2
+N = 8
 DOPÓKI N > 0?
   POWTÓRZ ×2
     IDŹ ×N, SKRĘĆ W PRAWO
@@ -204,7 +203,7 @@ KONIEC
 ```
 
 ### 10. Ślimak
-Pierwszy bok ma 8 pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0. Masz tylko 7 kart.
+Pierwszy bok ma 8 pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0. Masz tylko 6 kart.
 ```plansza
 * . . . . . . * .
 . . . . . . . . .
@@ -217,8 +216,7 @@ Pierwszy bok ma 8 pól, a każdy następny o 1 mniej. Pętla kończy się sama, 
 ^ . . . . . . . .
 ```
 ```rozwiazanie
-N = 6
-N + 2
+N = 8
 DOPÓKI N > 0?
   IDŹ ×N, SKRĘĆ W PRAWO, N − 1
 KONIEC
@@ -246,7 +244,7 @@ KONIEC
 ```
 
 ### 12. Kwadrat w kwadracie
-Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Masz tylko 13 kart.
+Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Masz tylko 12 kart.
 ```plansza
 * . . . . . . . *
 . * . . . . . * .
@@ -259,8 +257,7 @@ Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Masz tylko 13
 ^ . . . . . . . *
 ```
 ```rozwiazanie
-N = 6
-N + 2
+N = 8
 DOPÓKI N > 0?
   POWTÓRZ ×4
     IDŹ ×N, SKRĘĆ W PRAWO

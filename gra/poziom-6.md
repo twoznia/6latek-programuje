@@ -865,7 +865,7 @@ pytania: WOLNE?, NIE ŚCIANA?, NIE SKARB?, SKARB?, N > 0?, N = 0?
 parametr: tak
 
 #### 1. Kwadraty na zamówienie
-Przepis A rysuje kwadrat o boku N. ZRÓB A ×3 to kwadrat o boku 3. Obejdź kwadraty w podanych rozmiarach: każdy skarb to róg innego kwadratu. Masz tylko 12 kart.
+Przepis A rysuje kwadrat o boku N. ZRÓB A ×3 to kwadrat o boku 3. Obejdź kwadraty w podanych rozmiarach: każdy skarb to róg innego kwadratu. Masz tylko 10 kart.
 ```plansza
 . . . . . . . . *
 . . . . . . . . .
@@ -878,7 +878,7 @@ Przepis A rysuje kwadrat o boku N. ZRÓB A ×3 to kwadrat o boku 3. Obejdź kwad
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 12
+limit: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -887,9 +887,7 @@ PRZEPIS A
   KONIEC
 KONIEC
 ZRÓB A ×5
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×2
 ZRÓB A ×6
 ZRÓB A ×3
@@ -923,7 +921,7 @@ ZRÓB A ×2
 ```
 
 #### 3. Wieże
-Na szczycie każdej wieży leży skarb. Przepis A wchodzi na wieżę o wysokości N, schodzi i idzie do następnej. Masz tylko 18 kart.
+Na szczycie każdej wieży leży skarb. Przepis A wchodzi na wieżę o wysokości N, schodzi i idzie do następnej. Masz tylko 14 kart.
 ```plansza
 # # # # * # # # .
 # # * # . # # # .
@@ -936,7 +934,7 @@ Na szczycie każdej wieży leży skarb. Przepis A wchodzi na wieżę o wysokośc
 > . . . . . . . .
 ```
 ```ustawienia
-limit: 18
+limit: 14
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -944,13 +942,9 @@ PRZEPIS A
 KONIEC
 ZRÓB A ×5
 ZRÓB A ×2
-N = 6
-N + 1
-ZRÓB A ×N
+ZRÓB A ×7
 ZRÓB A ×3
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×1
 ZRÓB A ×6
 ZRÓB A ×4
@@ -1170,7 +1164,7 @@ ZRÓB A ×4
 ```
 
 #### 11. Grzebień z zębami
-Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 14 kart.
+Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 12 kart.
 ```plansza
 L L L L * * L L L
 L L L L . . L L L
@@ -1183,7 +1177,7 @@ L L L L . . L L L
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 14
+limit: 12
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1191,14 +1185,12 @@ PRZEPIS A
 KONIEC
 ZRÓB A ×6
 ZRÓB A ×3
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×5
 ```
 
 #### 12. Ramki
-Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 14 kart.
+Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 12 kart.
 ```plansza
 * . . . . . . . *
 . * . . . . . * .
@@ -1211,7 +1203,7 @@ Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda nastę
 ^ . . . . . . . *
 ```
 ```ustawienia
-limit: 14
+limit: 12
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1220,9 +1212,7 @@ PRZEPIS A
   KONIEC
   IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×6
 ZRÓB A ×4
 ZRÓB A ×2
@@ -1396,7 +1386,7 @@ ZRÓB A ×3
 ```
 
 #### 2. Wykres słupkowy
-Przepis A to słupek o wysokości N i krok w prawo. Na szczycie każdego słupka leży skarb. Masz tylko 20 kart.
+Przepis A to słupek o wysokości N i krok w prawo. Na szczycie każdego słupka leży skarb. Masz tylko 14 kart.
 ```plansza
 L L L L L L L L L L L
 L L L * L L L L L L L
@@ -1411,30 +1401,24 @@ L . L . . . L . L L L
 > . . . . . . . . L L
 ```
 ```ustawienia
-limit: 20
+limit: 14
 ```
 ```rozwiazanie
 PRZEPIS A
   SKRĘĆ W LEWO, IDŹ ×N, OBRÓĆ SIĘ, IDŹ ×N, SKRĘĆ W LEWO, IDŹ
 KONIEC
 ZRÓB A ×3
-N = 6
-N + 1
-ZRÓB A ×N
+ZRÓB A ×7
 ZRÓB A ×2
-N = 6
-N + 3
-ZRÓB A ×N
+ZRÓB A ×9
 ZRÓB A ×5
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×1
 ZRÓB A ×6
 ```
 
 #### 3. Grzebień z zębami
-Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 17 kart.
+Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 13 kart.
 ```plansza
 L L L L L L L L L L L
 L L L L * * L L L L L
@@ -1449,25 +1433,21 @@ L L L L . . L L L L L
 ^ . . . . . . . . . .
 ```
 ```ustawienia
-limit: 17
+limit: 13
 ```
 ```rozwiazanie
 PRZEPIS A
   IDŹ ×N, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
-N = 6
-N + 1
-ZRÓB A ×N
+ZRÓB A ×7
 ZRÓB A ×4
-N = 6
-N + 3
-ZRÓB A ×N
+ZRÓB A ×9
 ZRÓB A ×2
 ZRÓB A ×6
 ```
 
 #### 4. Ramki
-Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 17 kart.
+Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 13 kart.
 ```plansza
 * . . . . . . . . . *
 . * . . . . . . . * .
@@ -1482,7 +1462,7 @@ Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda nastę
 ^ . . . . . . . . . *
 ```
 ```ustawienia
-limit: 17
+limit: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1491,12 +1471,8 @@ PRZEPIS A
   KONIEC
   IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
-N = 6
-N + 4
-ZRÓB A ×N
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×10
+ZRÓB A ×8
 ZRÓB A ×6
 ZRÓB A ×4
 ZRÓB A ×2
@@ -1681,7 +1657,7 @@ ZRÓB A ×2
 ```
 
 #### 2. Wykres słupkowy
-Przepis A to słupek o wysokości N i krok w prawo. Na szczycie każdego słupka leży skarb. Masz tylko 22 kart.
+Przepis A to słupek o wysokości N i krok w prawo. Na szczycie każdego słupka leży skarb. Masz tylko 14 kart.
 ```plansza
 L L L L L L L L L L L L L
 L L L * L L L L L L L L L
@@ -1698,32 +1674,24 @@ L . L . . . L . L L L L L
 > . . . . . . . . L L L L
 ```
 ```ustawienia
-limit: 22
+limit: 14
 ```
 ```rozwiazanie
 PRZEPIS A
   SKRĘĆ W LEWO, IDŹ ×N, OBRÓĆ SIĘ, IDŹ ×N, SKRĘĆ W LEWO, IDŹ
 KONIEC
 ZRÓB A ×4
-N = 6
-N + 3
-ZRÓB A ×N
+ZRÓB A ×9
 ZRÓB A ×2
-N = 6
-N + 5
-ZRÓB A ×N
+ZRÓB A ×11
 ZRÓB A ×6
-N = 6
-N + 4
-ZRÓB A ×N
+ZRÓB A ×10
 ZRÓB A ×3
-N = 6
-N + 1
-ZRÓB A ×N
+ZRÓB A ×7
 ```
 
 #### 3. Grzebień z zębami
-Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 20 kart.
+Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 14 kart.
 ```plansza
 L L L L L L L L L L L L L
 L L L L * * L L L L L L L
@@ -1740,28 +1708,22 @@ L L L L . . L L . . L L L
 ^ . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 20
+limit: 14
 ```
 ```rozwiazanie
 PRZEPIS A
   IDŹ ×N, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×5
-N = 6
-N + 5
-ZRÓB A ×N
+ZRÓB A ×11
 ZRÓB A ×3
-N = 6
-N + 4
-ZRÓB A ×N
+ZRÓB A ×10
 ZRÓB A ×6
 ```
 
 #### 4. Ramki
-Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 20 kart.
+Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 14 kart.
 ```plansza
 * . . . . . . . . . . . *
 . * . . . . . . . . . * .
@@ -1778,7 +1740,7 @@ Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda nastę
 ^ . . . . . . . . . . . *
 ```
 ```ustawienia
-limit: 20
+limit: 14
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1787,15 +1749,9 @@ PRZEPIS A
   KONIEC
   IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
-N = 6
-N + 6
-ZRÓB A ×N
-N = 6
-N + 4
-ZRÓB A ×N
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×12
+ZRÓB A ×10
+ZRÓB A ×8
 ZRÓB A ×6
 ZRÓB A ×4
 ZRÓB A ×2

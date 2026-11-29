@@ -1000,7 +1000,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 5. Kwadraty w kwadratach
-Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8 (8 to N = 6, potem N + 2, potem ZRÓB A ×N). Masz tylko 12 kart.
+Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8. Masz tylko 10 kart.
 ```plansza
 . . . . . . . . *
 . . . . . . . * .
@@ -1013,7 +1013,7 @@ Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy s
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 12
+limit: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1025,9 +1025,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 #### 6. Góra z rekurencji
@@ -1058,7 +1056,7 @@ ZRÓB A ×4
 ```
 
 #### 7. Spirala z rekurencji
-Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 12 kart.
+Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 10 kart.
 ```plansza
 * . . . . . . . *
 . * . . . . . * .
@@ -1071,7 +1069,7 @@ Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 12
+limit: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1083,9 +1081,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 #### 8. Drzewo
@@ -1124,7 +1120,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 9. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 10 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
 ```plansza
 * . . . . . . * .
 . . . . . . . . .
@@ -1137,7 +1133,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+limit: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1146,9 +1142,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 #### 10. Płatek śniegu
@@ -1370,7 +1364,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 1. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 10 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
 ```plansza
 * . . . . . . . . * .
 . . . . . . . . . . .
@@ -1385,7 +1379,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+limit: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1394,9 +1388,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 4
-ZRÓB A ×N
+ZRÓB A ×10
 ```
 
 #### 2. Płatek śniegu
@@ -1633,7 +1625,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 1. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 10 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
 ```plansza
 * . . . . . . . . . . * .
 . . . . . . . . . . . . .
@@ -1650,7 +1642,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+limit: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1659,9 +1651,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 6
-ZRÓB A ×N
+ZRÓB A ×12
 ```
 
 #### 2. Płatek śniegu
@@ -1697,7 +1687,7 @@ ZRÓB A ×2
 ```
 
 #### 3. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 15 kart.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart.
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -1714,7 +1704,7 @@ L * . . . . . . L L L L L
 > . . . . . . . . L L L L
 ```
 ```ustawienia
-limit: 15
+limit: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1724,9 +1714,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 #### 4. Dolina

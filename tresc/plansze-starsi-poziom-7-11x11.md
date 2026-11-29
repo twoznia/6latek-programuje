@@ -3,7 +3,7 @@
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie.
 
 ### 1. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart. Przepis A musi wołać sam siebie.
 ```plansza
 * . . . . . . . . * .
 . . . . . . . . . . .
@@ -24,9 +24,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 4
-ZRÓB A ×N
+ZRÓB A ×10
 ```
 
 ### 2. Płatek śniegu
