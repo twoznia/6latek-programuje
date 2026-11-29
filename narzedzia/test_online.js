@@ -15,6 +15,11 @@ const path = require("path");
   for (const g of gry) {
     await page.evaluate((id) => { location.hash = "gra-" + id; }, g.id);
     await page.waitForFunction((id) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === id, g.id);
+    // każda liczba z rozwiązania musi mieć swój przycisk w panelu „Jaka liczba?” / „Ile razy?”
+    const przyciski = await page.evaluate(() => Array.from(document.querySelectorAll("#liczby .liczba")).filter((b) => !b.hidden).map((b) => b.dataset.n));
+    const potrzebne = new Set();
+    for (const c of [...g.rozw.program, ...(g.rozw.przepis || [])]) if (typeof c[1] === "number" || c[1] === "N") potrzebne.add(String(c[1]));
+    for (const n of potrzebne) if (!przyciski.includes(n)) bledy.push(`${g.id}: rozwiązanie wymaga liczby ${n}, a w panelu są tylko ${przyciski.join(", ")}`);
     await page.evaluate((r) => window.RobotGra.ustawProgram(r), g.rozw);
     await page.click("#start");
     await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });

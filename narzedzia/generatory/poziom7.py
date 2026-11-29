@@ -87,7 +87,7 @@ def liscie_drzewa(n, c, prog):
     return sorted(out)
 
 def wywolanie(k):
-    return f"ZRÓB A ×{k}" if k <= 6 else f"N = 6\nN + {k - 6}\nZRÓB A ×N"
+    return f"ZRÓB A ×{k}"
 
 def ile(prog):
     p, q = S.czytaj_program(prog.strip().splitlines()); return len(p) + len(q)
@@ -151,7 +151,7 @@ Nowe na tym poziomie: **rekurencja** (ustawienie `rekurencja: tak`): karta ZRÓB
         # 5 kwadraty w kwadratach
         k = n - 1
         p = KWADRATY + wywolanie(k)
-        md, _ = auto(5, "Kwadraty w kwadratach", f"Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×{k}" + (" (8 to N = 6, potem N + 2, potem ZRÓB A ×N)." if k > 6 else "."), n, n - 1, 0, "^", p,
+        md, _ = auto(5, "Kwadraty w kwadratach", f"Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×{k}.", n, n - 1, 0, "^", p,
                      gwiazdy=[(n - 1 - s, s) for s in range(1, k + 1)], param=True, rek=True, lawa=1.0)
         out.append(md)
         # 6 góra

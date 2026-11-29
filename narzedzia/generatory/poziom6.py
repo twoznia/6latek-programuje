@@ -22,7 +22,7 @@ Nowe na tym poziomie: **przepis z parametrem** (ustawienie `parametr: tak`). Lic
         out.append(f"## Plansza {n} × {n}\n\n### Zestaw A: Przepis z parametrem\n{KART}")
         # 1 kwadraty różnej wielkości
         rozm = {5: [2, 4, 1, 3], 7: [3, 6, 1, 4], 9: [5, 8, 2, 6, 3, 4]}[n]
-        p = "PRZEPIS A\n  POWTÓRZ ×4\n    IDŹ ×N, SKRĘĆ W PRAWO\n  KONIEC\nKONIEC\n" + "\n".join(f"ZRÓB A ×{k}" if k <= 6 else f"N = 6\nN + {k - 6}\nZRÓB A ×N" for k in rozm)
+        p = "PRZEPIS A\n  POWTÓRZ ×4\n    IDŹ ×N, SKRĘĆ W PRAWO\n  KONIEC\nKONIEC\n" + "\n".join(f"ZRÓB A ×{k}" for k in rozm)
         gw = [(n - 1 - k, k) for k in rozm]
         md, _ = auto(1, "Kwadraty na zamówienie", "Przepis A rysuje kwadrat o boku N. ZRÓB A ×3 to kwadrat o boku 3. Obejdź kwadraty w podanych rozmiarach: każdy skarb to róg innego kwadratu.", n, n - 1, 0, "^", p, gwiazdy=gw, param=True)
         out.append(md)
@@ -34,7 +34,7 @@ Nowe na tym poziomie: **przepis z parametrem** (ustawienie `parametr: tak`). Lic
         # 3 wieże
         wys = {5: [3, 1, 4, 2], 7: [4, 2, 6, 1, 5, 3], 9: [5, 2, 7, 3, 8, 1, 6, 4]}[n]
         p = "PRZEPIS A\n  SKRĘĆ W LEWO, IDŹ ×N, OBRÓĆ SIĘ, IDŹ ×N, SKRĘĆ W LEWO, IDŹ\nKONIEC\n" + \
-            "\n".join(f"ZRÓB A ×{k}" if k <= 6 else f"N = 6\nN + {k - 6}\nZRÓB A ×N" for k in wys)
+            "\n".join(f"ZRÓB A ×{k}" for k in wys)
         gw = [(n - 1 - h, i) for i, h in enumerate(wys)]
         ex = {(y, i): "#" for i, h in enumerate(wys) for y in range(0, n - 1 - h)}
         md, _ = auto(3, "Wieże", "Na szczycie każdej wieży leży skarb. Przepis A wchodzi na wieżę o wysokości N, schodzi i idzie do następnej.", n, n - 1, 0, ">", p, gwiazdy=gw, extra=ex, param=True)

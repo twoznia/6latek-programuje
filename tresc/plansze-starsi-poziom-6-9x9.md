@@ -3,7 +3,7 @@
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie.
 
 ### 1. Kwadraty na zamówienie
-Przepis A rysuje kwadrat o boku N. ZRÓB A ×3 to kwadrat o boku 3. Obejdź kwadraty w podanych rozmiarach: każdy skarb to róg innego kwadratu. Masz tylko 12 kart.
+Przepis A rysuje kwadrat o boku N. ZRÓB A ×3 to kwadrat o boku 3. Obejdź kwadraty w podanych rozmiarach: każdy skarb to róg innego kwadratu. Masz tylko 10 kart.
 ```plansza
 . . . . . . . . *
 . . . . . . . . .
@@ -22,9 +22,7 @@ PRZEPIS A
   KONIEC
 KONIEC
 ZRÓB A ×5
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×2
 ZRÓB A ×6
 ZRÓB A ×3
@@ -55,7 +53,7 @@ ZRÓB A ×2
 ```
 
 ### 3. Wieże
-Na szczycie każdej wieży leży skarb. Przepis A wchodzi na wieżę o wysokości N, schodzi i idzie do następnej. Masz tylko 18 kart.
+Na szczycie każdej wieży leży skarb. Przepis A wchodzi na wieżę o wysokości N, schodzi i idzie do następnej. Masz tylko 14 kart.
 ```plansza
 # # # # * # # # .
 # # * # . # # # .
@@ -73,13 +71,9 @@ PRZEPIS A
 KONIEC
 ZRÓB A ×5
 ZRÓB A ×2
-N = 6
-N + 1
-ZRÓB A ×N
+ZRÓB A ×7
 ZRÓB A ×3
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×1
 ZRÓB A ×6
 ZRÓB A ×4
@@ -275,7 +269,7 @@ ZRÓB A ×4
 ```
 
 ### 11. Grzebień z zębami
-Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 14 kart.
+Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Masz tylko 12 kart.
 ```plansza
 L L L L * * L L L
 L L L L . . L L L
@@ -293,14 +287,12 @@ PRZEPIS A
 KONIEC
 ZRÓB A ×6
 ZRÓB A ×3
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×5
 ```
 
 ### 12. Ramki
-Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 14 kart.
+Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Masz tylko 12 kart.
 ```plansza
 * . . . . . . . *
 . * . . . . . * .
@@ -319,9 +311,7 @@ PRZEPIS A
   KONIEC
   IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ZRÓB A ×6
 ZRÓB A ×4
 ZRÓB A ×2

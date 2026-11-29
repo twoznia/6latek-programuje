@@ -86,7 +86,7 @@ def cmd_card(k):
 
 DOTS = {1:[(50,50)],2:[(28,28),(72,72)],3:[(25,25),(50,50),(75,75)],4:[(28,28),(72,28),(28,72),(72,72)],
         5:[(26,26),(74,26),(50,50),(26,74),(74,74)],6:[(28,22),(72,22),(28,50),(72,50),(28,78),(72,78)]}
-WORD = {0:"ZERO",1:"JEDEN",2:"DWA",3:"TRZY",4:"CZTERY",5:"PIĘĆ",6:"SZEŚĆ",7:"SIEDEM",8:"OSIEM",9:"DZIEWIĘĆ",10:"DZIESIĘĆ"}
+WORD = {0:"ZERO",1:"JEDEN",2:"DWA",3:"TRZY",4:"CZTERY",5:"PIĘĆ",6:"SZEŚĆ",7:"SIEDEM",8:"OSIEM",9:"DZIEWIĘĆ",10:"DZIESIĘĆ",11:"JEDENAŚCIE",12:"DWANAŚCIE"}
 
 def small(inner, word, border="#444", top=""):
     wc = border if border != "#444" else "#222"

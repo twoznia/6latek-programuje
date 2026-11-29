@@ -103,7 +103,7 @@ ZRÓB A ×2
 # Plansze 9 × 9 dla starszych, poziom 7 (trudny) (2/4)
 
 ### 5. Kwadraty w kwadratach
-Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8 (8 to N = 6, potem N + 2, potem ZRÓB A ×N). Masz tylko 12 kart. Przepis A musi wołać sam siebie.
+Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
 ```plansza
 . . . . . . . . *
 . . . . . . . * .
@@ -125,9 +125,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 ### 6. Góra z rekurencji
@@ -155,7 +153,7 @@ ZRÓB A ×4
 ```
 
 ### 7. Spirala z rekurencji
-Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 12 kart. Przepis A musi wołać sam siebie.
+Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
 ```plansza
 * . . . . . . . *
 . * . . . . . * .
@@ -177,9 +175,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 ### 8. Drzewo
@@ -212,7 +208,7 @@ ZRÓB A ×4
 # Plansze 9 × 9 dla starszych, poziom 7 (trudny) (3/4)
 
 ### 9. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart. Przepis A musi wołać sam siebie.
 ```plansza
 * . . . . . . * .
 . . . . . . . . .
@@ -231,9 +227,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 ### 10. Płatek śniegu
