@@ -242,7 +242,7 @@ ZRÓB A ×4
 
 # Słowa i liczby na trasie
 
-Dwa zestawy gier poziomu 1, w których robot przy okazji czyta i liczy. Są na planszach 5 × 5, 7 × 7 i 9 × 9 (po 16 gier) oraz 11 × 11 i 13 × 13 (po 8 gier, dłuższe słowa i większe sumy): pliki *plansze-poziom-1-…-slowa* i *plansze-poziom-1-…-liczby*. Te same gry są w grze online, w zakładce „Słowa i liczby” obok „Poziom 1” (11 × 11 i 13 × 13 tylko na komputerze). Litery i monety do położenia na podłodze są na ostatnich stronach pliku z kartami (można je też napisać na karteczkach).
+Dwa zestawy gier, w których robot przy okazji czyta i liczy, z trudnością dobraną do poziomu. **Poziom 1:** plansze 5 × 5 i 7 × 7, krótkie słowa (KOT, MAMA, ROBOT) i sumy do 10. **Poziom 2:** plansza 9 × 9, słowa do 8 liter i sumy do 20. **Poziom 3 (8 lat):** plansze 11 × 11 i 13 × 13, słowa do 11 liter (PROGRAMISTA) i sumy do 40. Pliki: *plansze-poziom-N-…-slowa* i *plansze-poziom-N-…-liczby*. W grze online to zestawy G i H na końcu listy gier danego poziomu (11 × 11 i 13 × 13 tylko na komputerze). Litery i monety do położenia na podłodze są na ostatnich stronach pliku z kartami (można je też napisać na karteczkach).
 
 ## Słowa z liter
 
@@ -256,7 +256,7 @@ Dwa zestawy gier poziomu 1, w których robot przy okazji czyta i liczy. Są na p
 
 - Robot **zbiera monetę**, gdy na niej stanie. Dziecko dodaje liczby z zebranych monet.
 - Razem ma być **dokładnie** tyle, ile mówi zadanie. Za mało albo za dużo to błąd, więc czasem trzeba ominąć monetę.
-- Na 5 × 5 sumy są do 10. Na 7 × 7 pierwsze gry mają sumy do 10, a ostatnie (dla starszych) do 20. Na 9 × 9 sumy są do 20, na 11 × 11 do 30, a na 13 × 13 do 40.
+- Na poziomie 1 sumy są do 10, na poziomie 2 (9 × 9) do 20, a na poziomie 3 do 30 (11 × 11) i do 40 (13 × 13).
 - Na dole karty gry jest działanie, na przykład „Monety: 3 + 4 = 7”. Można je napisać na kartce po grze.
 
 > **Najpierw palcem.** Przed ułożeniem programu dziecko pokazuje palcem drogę na karcie gry i czyta po kolei litery albo dodaje liczby. Dopiero potem układa karty.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Gry „Słowa z liter” i „Liczenie na trasie” (poziom 1, plansze 5 × 5 do 13 × 13).
+"""Gry „Słowa z liter” i „Liczenie na trasie” (poziomy 1–3, plansze 5 × 5 do 13 × 13).
 
-Robi pliki tresc/plansze-poziom-1-<S>x<S>-slowa.md i tresc/plansze-poziom-1-<S>x<S>-liczby.md
-(5x5, 7x7 i 9x9 po 16 gier na 4 strony, 11x11 i 13x13 po 8 gier na 2 strony). Plansze 5x5 i 7x7
+Robi pliki tresc/plansze-poziom-<N>-<S>x<S>-slowa.md i tresc/plansze-poziom-<N>-<S>x<S>-liczby.md
+(poziom 1: 5x5 i 7x7, poziom 2: 9x9, poziom 3: 11x11 i 13x13; 5x5, 7x7 i 9x9 po 16 gier na 4 strony, 11x11 i 13x13 po 8 gier na 2 strony). Plansze 5x5 i 7x7
 są wpisane niżej ręcznie, a 9x9, 11x11 i 13x13 losuje funkcja losuj() ze stałym ziarnem (z listy słów
 i sum, z lawą i kałużami; zostają plansze z programem o długości z zakresu DLUGOSC). Rozwiązanie (najkrótszy program z kart
 poziomu 1) znajduje przeszukiwanie wszerz. Potem: make sprawdz, make online, make druk.
@@ -517,63 +517,63 @@ LICZBY_7 = [
 . . . . . . .
 . . . . . . .
 . . ^ . . . .""", {"suma": 10}),
-    ("Ponad dziesięć", "Dla starszych: razem ma być 12.", """
+    ("Dziewięć prosto", "Razem ma być 9.", """
 . . . . . . .
 . . . 6 . . .
 . . . . . . .
-. . . 6 . . .
+. . . 3 . . .
 . . . . . . .
 . . . . . . .
-. . . ^ . . .""", {"suma": 12}),
-    ("Piętnaście", "Razem ma być 15. Trzy monety.", """
+. . . ^ . . .""", {"suma": 9}),
+    ("Trzy monety do dziesięciu", "Razem ma być 10. Trzy monety.", """
 . . . . . . .
 . 5 . . . . .
-. 5 . . . . .
-. 5 . . . . .
+. 3 . . . . .
+. 2 . . . . .
 . . . . . . .
 . . . . . . .
-. ^ . . . . .""", {"suma": 15}),
-    ("Czternaście w rzędzie", "Robot patrzy w lewo. Razem ma być 14.", """
+. ^ . . . . .""", {"suma": 10}),
+    ("Siedem w rzędzie", "Robot patrzy w lewo. Razem ma być 7.", """
 . . . . . . .
 . . . . . . .
 . . . . . . .
-. 3 9 . 2 . <
+. 1 4 . 2 . <
 . . . . . . .
 . . . . . . .
-. . . . . . .""", {"suma": 14}),
-    ("Jedenaście", "Razem ma być 11. Nie wszystkie monety pasują.", """
+. . . . . . .""", {"suma": 7}),
+    ("Dziewięć z czterech", "Razem ma być 9. Nie wszystkie monety pasują.", """
 . . . . . . .
-. 9 . . . 8 .
+. 5 . . . 6 .
 . . . . . . .
-. 2 . . . 4 .
-. . . . . . .
-. . . . . . .
-. . . ^ . . .""", {"suma": 11}),
-    ("Dwadzieścia", "Razem ma być 20. Zbierz wszystkie monety.", """
-. . . . . . .
-. 5 . . . 5 .
-. . . . . . .
-. 5 . . . 5 .
+. 3 . . . 4 .
 . . . . . . .
 . . . . . . .
-. . . ^ . . .""", {"suma": 20}),
-    ("Szesnaście za lawą", "Razem ma być 16. Obejdź lawę.", """
+. . . ^ . . .""", {"suma": 9}),
+    ("Osiem z czterech monet", "Razem ma być 8. Zbierz wszystkie monety.", """
 . . . . . . .
-. 8 . . . . .
+. 2 . . . 2 .
+. . . . . . .
+. 2 . . . 2 .
+. . . . . . .
+. . . . . . .
+. . . ^ . . .""", {"suma": 8}),
+    ("Dziewięć za lawą", "Razem ma być 9. Obejdź lawę.", """
+. . . . . . .
+. 4 . . . . .
 . L L L . . .
-. . . 8 . . .
+. . . 5 . . .
 . . L L L . .
 . . . . . . .
-. ^ . . . . .""", {"suma": 16}),
-    ("Trzynaście i kałuża", "Razem ma być 13. Przeskocz kałużę.", """
+. ^ . . . . .""", {"suma": 9}),
+    ("Osiem i kałuża", "Razem ma być 8. Przeskocz kałużę.", """
 . . . . . . .
-. . 6 . 7 . .
+. . 5 . 4 . .
 . . K . . . .
-. . 7 . . . .
+. . 3 . . . .
 . . . . . . .
 . . . . . . .
-. . ^ . . . .""", {"suma": 13}),
-    ("Twoja suma", "Wymyśl liczbę od 5 do 20 i powiedz ją Programiście. On ułoży program, który zbierze dokładnie tyle.", """
+. . ^ . . . .""", {"suma": 8}),
+    ("Twoja suma", "Wymyśl liczbę od 5 do 10 i powiedz ją Programiście. On ułoży program, który zbierze dokładnie tyle.", """
 . . . . . . .
 . 2 . 5 . 3 .
 . . . . . . .
@@ -720,12 +720,17 @@ WSTEP_LICZBY = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rob
                 "Rozwiązanie na dole karty można przed grą zagiąć.")
 
 
+# poziom gry według trudności: krótkie słowa i sumy do 10 na poziomie 1, 9x9 (słowa do 8 liter,
+# sumy do 20) na poziomie 2, a 11x11 i 13x13 (słowa do 11 liter, sumy do 40) na poziomie 3 (8 lat)
+POZIOM = {5: 1, 7: 1, 9: 2, 11: 3, 13: 3}
+
+
 def plik(size, rodzaj, gry, pierwszy):
     nazwa = {"slowa": "słowa", "liczby": "liczby"}[rodzaj]
     out, bledy = [], []
     stron = len(gry) // 4
     for s in range(stron):
-        out.append(f"# Plansze {size} × {size}, poziom 1: {nazwa} ({s + 1}/{stron})\n")
+        out.append(f"# Plansze {size} × {size}, poziom {POZIOM[size]}: {nazwa} ({s + 1}/{stron})\n")
         if s == 0:
             out.append((WSTEP_SLOWA if rodzaj == "slowa" else WSTEP_LICZBY) + "\n")
         for i, (tytul, opis, plansza, ust) in enumerate(gry[s * 4:(s + 1) * 4]):
@@ -762,7 +767,7 @@ def plik(size, rodzaj, gry, pierwszy):
             print(f"  {size}x{size} {nr:3d} {tytul:24s} {len(prog):2d} kart: {tekst(prog)}")
         if s < stron - 1:
             out.append("---\n")
-    dst = os.path.join(ROOT, "tresc", f"plansze-poziom-1-{size}x{size}-{rodzaj}.md")
+    dst = os.path.join(ROOT, "tresc", f"plansze-poziom-{POZIOM[size]}-{size}x{size}-{rodzaj}.md")
     with open(dst, "w", encoding="utf-8") as f:
         f.write("\n".join(out).rstrip() + "\n")
     return bledy

@@ -1,4 +1,4 @@
-# Plansze 9 × 9, poziom 1: słowa (1/4)
+# Plansze 9 × 9, poziom 2: słowa (1/4)
 
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Robot zbiera literę, gdy na niej stanie. Litery trzeba zbierać po kolei, tak jak w słowie. Na literę, która teraz nie pasuje, nie wolno wejść. Rozwiązanie na dole karty można przed grą zagiąć.
 
@@ -86,7 +86,7 @@ Słowo: ZEBRA.
 
 ---
 
-# Plansze 9 × 9, poziom 1: słowa (2/4)
+# Plansze 9 × 9, poziom 2: słowa (2/4)
 
 ### 69. Banan
 Ułóż słowo BANAN. Nie każda litera pasuje. Obejdź lawę.
@@ -172,7 +172,7 @@ IDŹ, SKRĘĆ W PRAWO, IDŹ ×2, OBRÓĆ SIĘ, IDŹ, SKRĘĆ W LEWO, IDŹ ×3, S
 
 ---
 
-# Plansze 9 × 9, poziom 1: słowa (3/4)
+# Plansze 9 × 9, poziom 2: słowa (3/4)
 
 ### 73. Tulipan
 Ułóż słowo TULIPAN. Nie każda litera pasuje. Obejdź lawę i przeskocz kałuże.
@@ -258,7 +258,7 @@ SKRĘĆ W LEWO, IDŹ ×3, SKRĘĆ W PRAWO, IDŹ ×4, SKRĘĆ W PRAWO, IDŹ ×5, 
 
 ---
 
-# Plansze 9 × 9, poziom 1: słowa (4/4)
+# Plansze 9 × 9, poziom 2: słowa (4/4)
 
 ### 77. Zagadka: ptak na lodzie
 Zagadka! Czarno-biały ptak. Nie lata, ale świetnie pływa. Zbierz litery po kolei. Obejdź lawę i przeskocz kałuże.

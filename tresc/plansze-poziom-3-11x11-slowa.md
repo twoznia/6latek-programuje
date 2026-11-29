@@ -1,4 +1,4 @@
-# Plansze 11 × 11, poziom 1: słowa (1/2)
+# Plansze 11 × 11, poziom 3: słowa (1/2)
 
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Robot zbiera literę, gdy na niej stanie. Litery trzeba zbierać po kolei, tak jak w słowie. Na literę, która teraz nie pasuje, nie wolno wejść. Rozwiązanie na dole karty można przed grą zagiąć.
 
@@ -94,7 +94,7 @@ SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×5, SKRĘĆ W LEWO, IDŹ, OBRÓ�
 
 ---
 
-# Plansze 11 × 11, poziom 1: słowa (2/2)
+# Plansze 11 × 11, poziom 3: słowa (2/2)
 
 ### 5. Zagadka: kropki
 Zagadka! Czerwona z czarnymi kropkami. Siada na listkach. Zbierz litery po kolei. Obejdź lawę i przeskocz kałuże.

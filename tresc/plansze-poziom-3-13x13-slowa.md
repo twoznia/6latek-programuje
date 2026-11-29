@@ -1,4 +1,4 @@
-# Plansze 13 × 13, poziom 1: słowa (1/2)
+# Plansze 13 × 13, poziom 3: słowa (1/2)
 
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Robot zbiera literę, gdy na niej stanie. Litery trzeba zbierać po kolei, tak jak w słowie. Na literę, która teraz nie pasuje, nie wolno wejść. Rozwiązanie na dole karty można przed grą zagiąć.
 
@@ -104,7 +104,7 @@ Słowo: TELEFON.
 
 ---
 
-# Plansze 13 × 13, poziom 1: słowa (2/2)
+# Plansze 13 × 13, poziom 3: słowa (2/2)
 
 ### 5. Astronauta
 Ułóż słowo ASTRONAUTA. Nie każda litera pasuje. Obejdź lawę.

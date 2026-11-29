@@ -162,145 +162,145 @@ Monety: 4 + 6 = 10.
 
 # Plansze 7 × 7, poziom 1: liczby (3/4)
 
-### 121. Ponad dziesięć
-Dla starszych: razem ma być 12.
+### 121. Dziewięć prosto
+Razem ma być 9.
 ```plansza
 . . . . . . .
 . . . 6 . . .
 . . . . . . .
-. . . 6 . . .
+. . . 3 . . .
 . . . . . . .
 . . . . . . .
 . . . ^ . . .
 ```
 ```ustawienia
-suma: 12
+suma: 9
 ```
 ```rozwiazanie
 IDŹ ×5
 ```
-Monety: 6 + 6 = 12.
+Monety: 3 + 6 = 9.
 
-### 122. Piętnaście
-Razem ma być 15. Trzy monety.
+### 122. Trzy monety do dziesięciu
+Razem ma być 10. Trzy monety.
 ```plansza
 . . . . . . .
 . 5 . . . . .
-. 5 . . . . .
-. 5 . . . . .
+. 3 . . . . .
+. 2 . . . . .
 . . . . . . .
 . . . . . . .
 . ^ . . . . .
 ```
 ```ustawienia
-suma: 15
+suma: 10
 ```
 ```rozwiazanie
 IDŹ ×5
 ```
-Monety: 5 + 5 + 5 = 15.
+Monety: 2 + 3 + 5 = 10.
 
-### 123. Czternaście w rzędzie
-Robot patrzy w lewo. Razem ma być 14.
+### 123. Siedem w rzędzie
+Robot patrzy w lewo. Razem ma być 7.
 ```plansza
 . . . . . . .
 . . . . . . .
 . . . . . . .
-. 3 9 . 2 . <
+. 1 4 . 2 . <
 . . . . . . .
 . . . . . . .
 . . . . . . .
 ```
 ```ustawienia
-suma: 14
+suma: 7
 ```
 ```rozwiazanie
 IDŹ ×5
 ```
-Monety: 2 + 9 + 3 = 14.
+Monety: 2 + 4 + 1 = 7.
 
-### 124. Jedenaście
-Razem ma być 11. Nie wszystkie monety pasują.
+### 124. Dziewięć z czterech
+Razem ma być 9. Nie wszystkie monety pasują.
 ```plansza
 . . . . . . .
-. 9 . . . 8 .
+. 5 . . . 6 .
 . . . . . . .
-. 2 . . . 4 .
+. 3 . . . 4 .
 . . . . . . .
 . . . . . . .
 . . . ^ . . .
 ```
 ```ustawienia
-suma: 11
+suma: 9
 ```
 ```rozwiazanie
-SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W PRAWO, IDŹ ×5
+SKRĘĆ W PRAWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×4, SKRĘĆ W LEWO, IDŹ ×4, SKRĘĆ W PRAWO, IDŹ
 ```
-Monety: 2 + 9 = 11.
+Monety: 4 + 5 = 9.
 
 ---
 
 # Plansze 7 × 7, poziom 1: liczby (4/4)
 
-### 125. Dwadzieścia
-Razem ma być 20. Zbierz wszystkie monety.
+### 125. Osiem z czterech monet
+Razem ma być 8. Zbierz wszystkie monety.
 ```plansza
 . . . . . . .
-. 5 . . . 5 .
+. 2 . . . 2 .
 . . . . . . .
-. 5 . . . 5 .
+. 2 . . . 2 .
 . . . . . . .
 . . . . . . .
 . . . ^ . . .
 ```
 ```ustawienia
-suma: 20
+suma: 8
 ```
 ```rozwiazanie
 SKRĘĆ W PRAWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×5, SKRĘĆ W LEWO, IDŹ ×4, SKRĘĆ W LEWO, IDŹ ×2
 ```
-Monety: 5 + 5 + 5 + 5 = 20.
+Monety: 2 + 2 + 2 + 2 = 8.
 
-### 126. Szesnaście za lawą
-Razem ma być 16. Obejdź lawę.
+### 126. Dziewięć za lawą
+Razem ma być 9. Obejdź lawę.
 ```plansza
 . . . . . . .
-. 8 . . . . .
+. 4 . . . . .
 . L L L . . .
-. . . 8 . . .
+. . . 5 . . .
 . . L L L . .
 . . . . . . .
 . ^ . . . . .
 ```
 ```ustawienia
-suma: 16
+suma: 9
 ```
 ```rozwiazanie
 IDŹ ×3, SKRĘĆ W PRAWO, IDŹ ×3, SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×3
 ```
-Monety: 8 + 8 = 16.
+Monety: 5 + 4 = 9.
 
-### 127. Trzynaście i kałuża
-Razem ma być 13. Przeskocz kałużę.
+### 127. Osiem i kałuża
+Razem ma być 8. Przeskocz kałużę.
 ```plansza
 . . . . . . .
-. . 6 . 7 . .
+. . 5 . 4 . .
 . . K . . . .
-. . 7 . . . .
+. . 3 . . . .
 . . . . . . .
 . . . . . . .
 . . ^ . . . .
 ```
 ```ustawienia
-suma: 13
+suma: 8
 ```
 ```rozwiazanie
 IDŹ ×3, SKOCZ
 ```
-Monety: 7 + 6 = 13.
+Monety: 3 + 5 = 8.
 
 ### 128. Twoja suma
-Wymyśl liczbę od 5 do 20 i powiedz ją Programiście. On ułoży program, który zbierze dokładnie tyle.
+Wymyśl liczbę od 5 do 10 i powiedz ją Programiście. On ułoży program, który zbierze dokładnie tyle.
 ```plansza
 . . . . . . .
 . 2 . 5 . 3 .

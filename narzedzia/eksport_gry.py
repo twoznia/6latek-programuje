@@ -73,9 +73,13 @@ TEMATY = {"SLOWA": ("G", "Słowa z liter"), "LICZBY": ("H", "Liczenie na trasie"
 
 def poziom1():
     games, skipped = [], 0
-    for path in sorted(glob.glob(os.path.join(ROOT, "tresc", "plansze-poziom-1-*.md"))):
-        m = re.search(r"plansze-poziom-1-(\d+)x\d+(?:-([a-z]+))?\.md$", path)
-        size, zestaw = int(m.group(1)), (m.group(2) or "").upper()
+    # poziom 1 oraz „Słowa i liczby” z każdego poziomu (plansze-poziom-<N>-<S>x<S>-slowa/-liczby.md)
+    sciezki = glob.glob(os.path.join(ROOT, "tresc", "plansze-poziom-1-*.md")) + \
+        glob.glob(os.path.join(ROOT, "tresc", "plansze-poziom-*-*x*-slowa.md")) + \
+        glob.glob(os.path.join(ROOT, "tresc", "plansze-poziom-*-*x*-liczby.md"))
+    for path in sorted(set(sciezki)):
+        m = re.search(r"plansze-poziom-(\d)-(\d+)x\d+(?:-([a-z]+))?\.md$", path)
+        poziom, size, zestaw = int(m.group(1)), int(m.group(2)), (m.group(3) or "").upper()
         nazwa = None
         if zestaw in TEMATY:
             zestaw, nazwa = TEMATY[zestaw]
@@ -105,14 +109,13 @@ def poziom1():
             except Blad as e:
                 BLEDY.append(str(e))
             g = {
-                "id": f"{size}-{int(num)}", "poziom": 1, "size": size, "zestaw": zestaw, "nr": int(num),
+                "id": f"{size}-{int(num)}" if poziom == 1 else f"{poziom}-{size}-{int(num)}",
+                "poziom": poziom, "size": size, "zestaw": zestaw, "nr": int(num),
                 "tytul": title, "opis": desc, "plansza": plansza, "powrot": back,
-                "karty": PODSTAWOWE,
+                "karty": PODSTAWOWE if poziom == 1 else PODSTAWOWE + ["POWTÓRZ"],
                 "rozwiazanie": {"program": tokeny(prog)},
             }
-            if nazwa:
-                # „Słowa i liczby”: osobna zakładka w grze (poziom 0), karty jak na poziomie 1
-                g["zestawNazwa"] = nazwa; g["poziom"] = 0
+            if nazwa: g["zestawNazwa"] = nazwa
             if slowo: g["slowo"] = slowo
             if ust.get("ukryte") == "tak": g["ukryte"] = True
             if suma is not None: g["suma"] = suma
@@ -368,10 +371,10 @@ def main():
         f.write("window.GRY = ")
         json.dump(games, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
-    print(f"Zapisano {len(games)} gier do gra/gry.js: poziom 1 {len(g1)} (pominięto {skipped}), poziom 2 {len(g2)}.")
+    print(f"Zapisano {len(games)} gier do gra/gry.js (pominięto {skipped} gier z plików tresc/).")
     for s in sorted({g["size"] for g in games}):
-        print(f"  {s}x{s}: poziom 1 {sum(1 for g in g1 if g['size'] == s)}, poziom 2 {sum(1 for g in g2 if g['size'] == s)}"
-              + "".join(f", poziom {p} {sum(1 for g in wyzsze if g['size'] == s and g['poziom'] == p)}" for p in sorted({g['poziom'] for g in wyzsze})))
+        print(f"  {s}x{s}: " + ", ".join(f"poziom {p} {sum(1 for g in games if g['size'] == s and g['poziom'] == p)}"
+                                         for p in sorted({g["poziom"] for g in games})))
 
 
 if __name__ == "__main__":
