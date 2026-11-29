@@ -1,4 +1,4 @@
-# Plansze 13 × 13, poziom 1: liczby (1/2)
+# Plansze 13 × 13, poziom 3: liczby (1/2)
 
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Robot zbiera monetę, gdy na niej stanie. Dodaj liczby z zebranych monet. Razem ma być dokładnie tyle, ile mówi zadanie. Rozwiązanie na dole karty można przed grą zagiąć.
 
@@ -104,7 +104,7 @@ Monety: 5 + 3 + 8 + 2 + 8 = 26.
 
 ---
 
-# Plansze 13 × 13, poziom 1: liczby (2/2)
+# Plansze 13 × 13, poziom 3: liczby (2/2)
 
 ### 13. Razem 30
 Razem ma być 30. Nie wszystkie monety pasują. Obejdź lawę i przeskocz kałuże.

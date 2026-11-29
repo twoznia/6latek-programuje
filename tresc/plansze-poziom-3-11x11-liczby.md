@@ -1,4 +1,4 @@
-# Plansze 11 × 11, poziom 1: liczby (1/2)
+# Plansze 11 × 11, poziom 3: liczby (1/2)
 
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Robot zbiera monetę, gdy na niej stanie. Dodaj liczby z zebranych monet. Razem ma być dokładnie tyle, ile mówi zadanie. Rozwiązanie na dole karty można przed grą zagiąć.
 
@@ -96,7 +96,7 @@ Monety: 4 + 9 + 7 = 20.
 
 ---
 
-# Plansze 11 × 11, poziom 1: liczby (2/2)
+# Plansze 11 × 11, poziom 3: liczby (2/2)
 
 ### 13. Razem 22
 Razem ma być 22. Nie wszystkie monety pasują. Obejdź lawę.

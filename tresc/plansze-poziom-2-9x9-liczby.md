@@ -1,4 +1,4 @@
-# Plansze 9 × 9, poziom 1: liczby (1/4)
+# Plansze 9 × 9, poziom 2: liczby (1/4)
 
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Robot zbiera monetę, gdy na niej stanie. Dodaj liczby z zebranych monet. Razem ma być dokładnie tyle, ile mówi zadanie. Rozwiązanie na dole karty można przed grą zagiąć.
 
@@ -88,7 +88,7 @@ Monety: 6 + 5 = 11.
 
 ---
 
-# Plansze 9 × 9, poziom 1: liczby (2/4)
+# Plansze 9 × 9, poziom 2: liczby (2/4)
 
 ### 85. Razem 13
 Razem ma być 13. Nie wszystkie monety pasują. Obejdź lawę i przeskocz kałuże.
@@ -176,7 +176,7 @@ Monety: 2 + 9 + 1 = 12.
 
 ---
 
-# Plansze 9 × 9, poziom 1: liczby (3/4)
+# Plansze 9 × 9, poziom 2: liczby (3/4)
 
 ### 89. Razem 16
 Razem ma być 16. Nie wszystkie monety pasują. Obejdź lawę i przeskocz kałuże.
@@ -264,7 +264,7 @@ Monety: 5 + 7 + 3 = 15.
 
 ---
 
-# Plansze 9 × 9, poziom 1: liczby (4/4)
+# Plansze 9 × 9, poziom 2: liczby (4/4)
 
 ### 93. Razem 19
 Razem ma być 19. Nie wszystkie monety pasują. Obejdź lawę i przeskocz kałuże.
