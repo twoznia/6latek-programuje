@@ -242,7 +242,7 @@ ZRÓB A ×4
 
 # Słowa i liczby na trasie
 
-Dwa zestawy gier poziomu 1, w których robot przy okazji czyta i liczy. Są na planszach 5 × 5, 7 × 7 i 9 × 9 (po 16 gier) oraz 11 × 11 i 13 × 13 (po 8 gier, dłuższe słowa i większe sumy): pliki *plansze-poziom-1-…-slowa* i *plansze-poziom-1-…-liczby*. Te same gry są w grze online, na końcu listy poziomu 1 (11 × 11 i 13 × 13 tylko na komputerze). Litery i monety do położenia na podłodze są na ostatnich stronach pliku z kartami (można je też napisać na karteczkach).
+Dwa zestawy gier poziomu 1, w których robot przy okazji czyta i liczy. Są na planszach 5 × 5, 7 × 7 i 9 × 9 (po 16 gier) oraz 11 × 11 i 13 × 13 (po 8 gier, dłuższe słowa i większe sumy): pliki *plansze-poziom-1-…-slowa* i *plansze-poziom-1-…-liczby*. Te same gry są w grze online, w zakładce „Słowa i liczby” obok „Poziom 1” (11 × 11 i 13 × 13 tylko na komputerze). Litery i monety do położenia na podłodze są na ostatnich stronach pliku z kartami (można je też napisać na karteczkach).
 
 ## Słowa z liter
 
