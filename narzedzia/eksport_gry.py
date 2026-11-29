@@ -110,7 +110,9 @@ def poziom1():
                 "karty": PODSTAWOWE,
                 "rozwiazanie": {"program": tokeny(prog)},
             }
-            if nazwa: g["zestawNazwa"] = nazwa
+            if nazwa:
+                # „Słowa i liczby”: osobna zakładka w grze (poziom 0), karty jak na poziomie 1
+                g["zestawNazwa"] = nazwa; g["poziom"] = 0
             if slowo: g["slowo"] = slowo
             if ust.get("ukryte") == "tak": g["ukryte"] = True
             if suma is not None: g["suma"] = suma

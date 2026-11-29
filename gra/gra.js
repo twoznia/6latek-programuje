@@ -47,7 +47,8 @@
   var ZMIENNA = { "N =": 1, "N +": 1, "N −": 1 };
   var NIE_WOLNO = { "L": 1, "K": 1, "#": 1, "SCIANA": 1, "D": 1 };
   var OPIS_POZIOMU = {
-    1: "Karty IDŹ, SKRĘĆ, OBRÓĆ SIĘ i SKOCZ. Liczba mówi, ile razy. Na końcu listy są gry z literami (robot układa słowo) i z monetami (robot liczy).",
+    1: "Karty IDŹ, SKRĘĆ, OBRÓĆ SIĘ i SKOCZ. Liczba mówi, ile razy.",
+    0: "Gry do czytania i liczenia: robot zbiera litery po kolei i układa słowo albo zbiera monety, które razem dają podaną liczbę. Karty jak na poziomie 1.",
     2: "Nowe karty i pola: pętla POWTÓRZ, klucz i drzwi, monety do liczenia, pytanie JEŚLI i przepis A. W każdym zestawie gry idą od najłatwiejszej.",
     3: "Dla 8-latka: pętla w pętli i nowa pętla DOPÓKI, która kręci się tak długo, jak odpowiedź brzmi TAK.",
     4: "Dla 12-latka: zmienna N. Robot pamięta liczbę N, może ją zmieniać i używać w okienku karty (IDŹ ×N).",
@@ -222,10 +223,13 @@
     document.querySelectorAll(".tab[data-poziom]").forEach(function (b) { b.setAttribute("aria-selected", stan.poziom === +b.dataset.poziom); });
     $("opisPoziomu").textContent = OPIS_POZIOMU[stan.poziom] || "";
   }
+  // poziom 0 to gry „Słowa i liczby” (litery i monety, karty poziomu 1): osobna zakładka zaraz po poziomie 1
+  function nazwaPoziomu(p) { return p === 0 ? "Słowa i liczby" : "Poziom " + p; }
   function poziomy() {
     var p = [];
     GRY.forEach(function (g) { if (p.indexOf(g.poziom) < 0) p.push(g.poziom); });
-    return p.sort(function (a, b) { return a - b; });
+    var klucz = function (x) { return x === 0 ? 1.5 : x; };
+    return p.sort(function (a, b) { return klucz(a) - klucz(b); });
   }
 
   // ---------- gra ----------
@@ -917,7 +921,7 @@
   function init() {
     wczytajWybor();
     $("liczby").innerHTML = [0, 1, 2, 3, 4, 5, 6, "N"].map(function (n) { return '<button class="liczba" data-n="' + n + '" aria-label="' + (n === 0 ? "zero" : n === "N" ? "N razy" : SLOWO[n] + " razy") + '"' + (n === 0 || n === "N" ? " hidden" : "") + ">" + n + "</button>"; }).join("");
-    $("poziomyTaby").innerHTML = poziomy().map(function (p) { return '<button class="tab" role="tab" data-poziom="' + p + '" aria-selected="false">Poziom ' + p + "</button>"; }).join("");
+    $("poziomyTaby").innerHTML = poziomy().map(function (p) { return '<button class="tab' + (p === 0 ? " temat" : "") + '" role="tab" data-poziom="' + p + '" aria-selected="false">' + nazwaPoziomu(p) + "</button>"; }).join("");
     $("karty").addEventListener("click", function (e) { var b = e.target.closest(".karta"); if (b) dodaj(b.dataset.k); });
     $("liczby").addEventListener("click", function (e) { var b = e.target.closest(".liczba"); if (b) liczba(b.dataset.n === "N" ? "N" : +b.dataset.n); });
     $("pytania").addEventListener("click", function (e) { var b = e.target.closest(".pytanie"); if (b) pytanie(b.dataset.q); });
