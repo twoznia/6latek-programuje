@@ -1,8 +1,9 @@
-// Robot i Programista - wersja online (poziomy 1-7). Dane gier: gra/gry.js (window.GRY).
+// Robot i Programista - wersja online (poziomy 1-8). Dane gier: gra/gry.js (window.GRY).
 // Poziom 2: pętla POWTÓRZ…KONIEC, klucze (@) i drzwi (D), monety 1-6 z sumą, limit kart,
 // pytanie JEŚLI…NIE…KONIEC z polami ? (warianty planszy) i przepis A z kartą ZRÓB A.
 // Poziom 3+: DOPÓKI…KONIEC, zmienna N (N =, N +, N −, liczba N w okienku), pytania złożone
 // (NIE, I, LUB, czujniki w lewo i w prawo), przepis z parametrem, rekurencja i META.
+// Poziom 8: druga zmienna M (M =, M +, M −, M w okienku), pytania N = M?, N > M?, N < M? i nawiasy.
 // Ta sama logika jest w narzedzia/symulator.py (sprawdzanie rozwiązań).
 (function () {
   "use strict";
@@ -10,12 +11,14 @@
   var KOLOR = {
     "IDŹ": "#2e9e4f", "SKRĘĆ W PRAWO": "#f08a1c", "SKRĘĆ W LEWO": "#2b6fd6", "OBRÓĆ SIĘ": "#8a4fd1", "SKOCZ": "#0c8599",
     "POWTÓRZ": "#d6336c", "KONIEC": "#495057", "JEŚLI": "#b08900", "NIE": "#e03131", "ZRÓB A": "#364fc7",
-    "DOPÓKI": "#0b7285", "N =": "#6741d9", "N +": "#6741d9", "N −": "#6741d9", "META": "#1d2a36"
+    "DOPÓKI": "#0b7285", "N =": "#6741d9", "N +": "#6741d9", "N −": "#6741d9", "META": "#1d2a36",
+    "M =": "#c2255c", "M +": "#c2255c", "M −": "#c2255c"
   };
   var NAPIS = {
     "IDŹ": ["IDŹ"], "SKRĘĆ W PRAWO": ["SKRĘĆ", "W PRAWO"], "SKRĘĆ W LEWO": ["SKRĘĆ", "W LEWO"], "OBRÓĆ SIĘ": ["OBRÓĆ", "SIĘ"], "SKOCZ": ["SKOCZ"],
     "POWTÓRZ": ["POWTÓRZ"], "JEŚLI": ["JEŚLI"], "ZRÓB A": ["ZRÓB A"],
-    "DOPÓKI": ["DOPÓKI"], "N =": ["USTAW N"], "N +": ["N +"], "N −": ["N −"], "META": ["META"]
+    "DOPÓKI": ["DOPÓKI"], "N =": ["USTAW N"], "N +": ["N +"], "N −": ["N −"], "META": ["META"],
+    "M =": ["USTAW M"], "M +": ["M +"], "M −": ["M −"]
   };
   var IKONA = {
     "IDŹ": '<path d="M50 8 L84 46 L61 46 L61 92 L39 92 L39 46 L16 46 Z" fill="currentColor"/>',
@@ -33,6 +36,9 @@
     "N =": '<rect x="10" y="14" width="80" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="9"/><text x="50" y="70" text-anchor="middle" font-size="54" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">N</text>',
     "N +": '<text x="34" y="70" text-anchor="middle" font-size="56" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">N</text><path d="M66 34 V72 M47 53 H85" stroke="currentColor" stroke-width="11"/>',
     "N −": '<text x="34" y="70" text-anchor="middle" font-size="56" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">N</text><path d="M47 53 H85" stroke="currentColor" stroke-width="11"/>',
+    "M =": '<rect x="10" y="14" width="80" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="9"/><text x="50" y="70" text-anchor="middle" font-size="54" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">M</text>',
+    "M +": '<text x="34" y="70" text-anchor="middle" font-size="52" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">M</text><path d="M70 34 V72 M51 53 H89" stroke="currentColor" stroke-width="11"/>',
+    "M −": '<text x="34" y="70" text-anchor="middle" font-size="52" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">M</text><path d="M51 53 H89" stroke="currentColor" stroke-width="11"/>',
     "META": '<path d="M22 92 V10" stroke="currentColor" stroke-width="9"/><path d="M26 12 H84 V52 H26 Z" fill="currentColor"/><path d="M26 12 H45 V32 H26 Z M45 32 H64 V52 H45 Z M64 12 H84 V32 H64 Z" fill="#fff"/>'
   };
   var RUCH = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ", "SKOCZ"];
@@ -44,7 +50,7 @@
   var S = 20, O = 4; // rozmiar pola w SVG i margines
   var MAX = 30, MAX_KROKOW = 600;
   var OTWIERA = { "POWTÓRZ": 1, "JEŚLI": 1, "DOPÓKI": 1 };
-  var ZMIENNA = { "N =": 1, "N +": 1, "N −": 1 };
+  var ZMIENNA = { "N =": 1, "N +": 1, "N −": 1, "M =": 1, "M +": 1, "M −": 1 };
   var NIE_WOLNO = { "L": 1, "K": 1, "#": 1, "SCIANA": 1, "D": 1 };
   var OPIS_POZIOMU = {
     1: "Karty IDŹ, SKRĘĆ, OBRÓĆ SIĘ i SKOCZ. Liczba mówi, ile razy. Na końcu listy: G. Słowa z liter (robot układa słowo) i H. Liczenie na trasie (monety razem do 10).",
@@ -53,7 +59,8 @@
     4: "Dla 12-latka: zmienna N. Robot pamięta liczbę N, może ją zmieniać i używać w okienku karty (IDŹ ×N).",
     5: "Dla początkującego programisty: pytania złożone (NIE, I, LUB), czujniki w lewo i w prawo oraz labirynty, które za każdym razem są inne.",
     6: "Dla średniego programisty: przepis z parametrem (ZRÓB A ×3 daje N = 3 w przepisie) i pętle z licznikiem.",
-    7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy z limitem kart."
+    7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy z limitem kart.",
+    8: "Dla eksperta: dwie zmienne N i M oraz naprawdę złożone pytania, np. (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)."
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -94,9 +101,9 @@
       } catch (e) { zakoncz(); }
     });
   }
-  function slowoLiczby(n) { return n === "N" ? "N" : (SLOWO[n] || String(n)); }
+  function slowoLiczby(n) { return n === "N" || n === "M" ? n : (SLOWO[n] || String(n)); }
   function tekstPytania(q) {
-    return q.toLowerCase().replace(/\?/g, "").replace(/ > /g, " większe od ").replace(/ = /g, " równe ").replace(/ 0/g, " zero");
+    return q.toLowerCase().replace(/\?/g, "").replace(/ > /g, " większe od ").replace(/ < /g, " mniejsze od ").replace(/\(/g, "nawias, ").replace(/\)/g, ", koniec nawiasu").replace(/ = /g, " równe ").replace(/ 0/g, " zero");
   }
   function tekstKarty(c) {
     if (c.k === "POWTÓRZ") return "powtórz " + slowoLiczby(c.n) + (c.n !== 1 ? " razy" : "");
@@ -105,6 +112,9 @@
     if (c.k === "N =") return "N równa się " + c.n;
     if (c.k === "N +") return "N plus " + c.n;
     if (c.k === "N −") return "N minus " + c.n;
+    if (c.k === "M =") return "M równa się " + c.n;
+    if (c.k === "M +") return "M plus " + c.n;
+    if (c.k === "M −") return "M minus " + c.n;
     if (c.k === "META") return "meta";
     if (c.k === "ZRÓB A" && maParametr()) return "zrób przepis A, N równa się " + slowoLiczby(c.n);
     if (c.k === "ZRÓB A") return "zrób przepis A" + (c.n !== 1 ? " " + slowoLiczby(c.n) + " razy" : "");
@@ -285,7 +295,7 @@
     stan.gra = gra; stan.obszary = { program: [], przepis: [] }; stan.obszar = "program"; stan.wybrana = { program: -1, przepis: -1 };
     if (!gra.przyklad) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
     $("ekranStart").hidden = true; $("ekranGra").hidden = false; $("doListy").hidden = false; document.body.classList.add("w-grze");
-    stan.N = 0;
+    stan.N = 0; stan.M = 0;
     $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
     $("graOpis").textContent = gra.opis;
     $("rozw").hidden = true;
@@ -313,7 +323,7 @@
   // robot na START, plansza bez zmian (pola ? jeszcze nieodkryte)
   function naStart(w) {
     stan.pola = wariantPlanszy(w);
-    stan.zebrane = {}; stan.klucze = 0; stan.suma = 0; stan.litery = ""; stan.kroki = 0; stan.N = 0; stan.glebokosc = 0; stan.trasa = [];
+    stan.zebrane = {}; stan.klucze = 0; stan.suma = 0; stan.litery = ""; stan.kroki = 0; stan.N = 0; stan.M = 0; stan.glebokosc = 0; stan.trasa = [];
     var info = rysujPlansze($("plansza"), stan.pola, true, stan.zebrane);
     stan.info = info;
     stan.robot = { y: info.start.y, x: info.start.x, d: info.start.d, kat: KIER.indexOf(info.start.d) * 90 };
@@ -329,6 +339,7 @@
     if (g.suma) h.push("<span>Suma: " + stan.suma + " z " + g.suma + "</span>");
     if (g.slowo) h.push('<span class="slowo">Słowo: ' + g.slowo.split("").map(function (l, i) { return i < stan.litery.length ? "<b>" + l + "</b>" : "_"; }).join(" ") + "</span>");
     if (ma("N =") || ma("N +") || g.parametr) h.push('<span class="zm">N = ' + stan.N + "</span>");
+    if (ma("M =") || ma("M +")) h.push('<span class="zm">M = ' + stan.M + "</span>");
     $("licznik").innerHTML = h.join("");
     $("licznik").hidden = !h.length;
   }
@@ -414,8 +425,9 @@
     $("tytulLiczb").textContent = pyt ? "O co pyta robot?" : (c && ZMIENNA[c.k] ? "Jaka liczba?" : "Ile razy?");
     var zN = stan.gra && (ma("N =") || ma("N +") || stan.gra.parametr);
     $("liczby").querySelectorAll(".liczba").forEach(function (b) {
-      if (b.dataset.n === "0") b.hidden = !(stan.gra && ma("N ="));
+      if (b.dataset.n === "0") b.hidden = !(stan.gra && (ma("N =") || ma("M =")));
       if (b.dataset.n === "N") b.hidden = !zN;
+      if (b.dataset.n === "M") b.hidden = !(stan.gra && (ma("M =") || ma("M +")));
     });
     if (pyt) {
       $("pytania").innerHTML = (stan.gra.pytania || Object.keys(PYTANIE)).map(function (q) {
@@ -449,7 +461,7 @@
     if (nazwa === "POWTÓRZ") nowe = [{ k: "POWTÓRZ", n: 2 }, { k: "KONIEC", n: 1 }];
     else if (nazwa === "JEŚLI") nowe = [{ k: "JEŚLI", n: 1, q: (stan.gra.pytania || ["LAWA?"])[0] }, { k: "NIE", n: 1 }, { k: "KONIEC", n: 1 }];
     else if (nazwa === "DOPÓKI") nowe = [{ k: "DOPÓKI", n: 1, q: (stan.gra.pytania || ["WOLNE?"])[0] }, { k: "KONIEC", n: 1 }];
-    else if (nazwa === "N =") nowe = [{ k: "N =", n: 0 }];
+    else if (nazwa === "N =" || nazwa === "M =") nowe = [{ k: nazwa, n: 0 }];
     else nowe = [{ k: nazwa, n: 1 }];
     if (ileKart() + nowe.length > MAX) { komunikat("Program jest już bardzo długi.", "zle"); return; }
     if (stan.gra.limit && ileKart() + nowe.length > stan.gra.limit) {
@@ -469,8 +481,8 @@
     if (!c) { komunikat("Dotknij karty w programie, której chcesz zmienić liczbę.", "zle"); return; }
     if (c.k === "NIE" || c.k === "KONIEC" || c.k === "META") { komunikat("Karta " + c.k + " nie ma liczby.", "zle"); return; }
     if (c.k === "JEŚLI" || c.k === "DOPÓKI") return;
-    if (n === 0 && c.k !== "N =") { komunikat("Zero pasuje tylko do karty USTAW N.", "zle"); return; }
-    if (n === "N" && ZMIENNA[c.k]) { komunikat("Tu wybierz zwykłą liczbę.", "zle"); return; }
+    if (n === 0 && c.k !== "N =" && c.k !== "M =") { komunikat(ma("M =") ? "Zero pasuje tylko do kart USTAW N i USTAW M." : "Zero pasuje tylko do karty USTAW N.", "zle"); return; }
+    if ((n === "N" || n === "M") && ZMIENNA[c.k]) { komunikat("Tu wybierz zwykłą liczbę.", "zle"); return; }
     c.n = n;
     powiedz(c.k === "POWTÓRZ" || ZMIENNA[c.k] || c.k === "ZRÓB A" ? tekstKarty(c) : slowoLiczby(n) + (n !== 1 ? " razy" : ""));
     rysujProgram(); naStart();
@@ -491,10 +503,27 @@
   var BLAD = { "L": "Auć! To lawa! Trzeba ją obejść.", "K": "Plusk! Kałużę trzeba przeskoczyć.", "#": "Bum! Tu stoi klocek.", "SCIANA": "Stop! Tu kończy się plansza." };
   function Blad(t) { this.tekst = t; }
   var PRZERWANE = {}, KONIEC_PRZEPISU = {};
-  function ile(n) { return n === "N" ? stan.N : n; }
-  // pytanie złożone: "X LUB Y", "X I Y", "NIE X" (LUB łączy słabiej niż I)
+  function ile(n) { return n === "N" ? stan.N : n === "M" ? stan.M : n; }
+  // pytanie złożone: "NIE X", "X I Y", "X LUB Y" i nawiasy. NIE łączy najmocniej, potem I, a LUB najsłabiej.
+  function slowaPytania(q) {
+    var out = [], a = [];
+    q.replace(/\(/g, " ( ").replace(/\)/g, " ) ").split(" ").filter(Boolean).forEach(function (w) {
+      if (!a.length && (w === "NIE" || w === "I" || w === "LUB" || w === "(" || w === ")")) out.push(w);
+      else { a.push(w); if (w.slice(-1) === "?") { out.push(a.join(" ")); a = []; } }
+    });
+    return out;
+  }
   function prawda(q) {
-    return q.split(" LUB ").some(function (cz) { return cz.split(" I ").every(atom); });
+    var t = slowaPytania(q), i = 0;
+    function lub() { var v = oraz(); while (t[i] === "LUB") { i++; var w = oraz(); v = v || w; } return v; }
+    function oraz() { var v = jeden(); while (t[i] === "I") { i++; var w = jeden(); v = v && w; } return v; }
+    function jeden() {
+      var w = t[i++];
+      if (w === "NIE") return !jeden();
+      if (w === "(") { var v = lub(); i++; return v; }
+      return w ? atom(w) : false;
+    }
+    return lub();
   }
   function atom(q) {
     q = q.trim();
@@ -508,6 +537,11 @@
     if (q === "WOLNE W PRAWO?") return !NIE_WOLNO[obok(1)];
     if (q === "N > 0?") return stan.N > 0;
     if (q === "N = 0?") return stan.N === 0;
+    if (q === "M > 0?") return stan.M > 0;
+    if (q === "M = 0?") return stan.M === 0;
+    if (q === "N = M?") return stan.N === stan.M;
+    if (q === "N > M?") return stan.N > stan.M;
+    if (q === "N < M?") return stan.N < stan.M;
     return false;
   }
   function tik() { if (++stan.kroki > MAX_KROKOW) throw new Blad("Uff, robot jest zmęczony. Program kręci się za długo."); }
@@ -532,12 +566,12 @@
     if (tak) pokazWProgramie(el.closest(".program"), el);
   }
   function stanRobota() {
-    return { robot: Object.assign({}, stan.robot), zebrane: Object.assign({}, stan.zebrane), pola: stan.pola.map(function (r) { return r.slice(); }), klucze: stan.klucze, suma: stan.suma, litery: stan.litery, N: stan.N, trasa: stan.trasa.slice() };
+    return { robot: Object.assign({}, stan.robot), zebrane: Object.assign({}, stan.zebrane), pola: stan.pola.map(function (r) { return r.slice(); }), klucze: stan.klucze, suma: stan.suma, litery: stan.litery, N: stan.N, M: stan.M, trasa: stan.trasa.slice() };
   }
   // robot wraca do stanu sprzed usuniętej karty (tryb debug)
   // (pozycja, kierunek, skarby, klucze, drzwi i monety). Robot widocznie cofa się na stare miejsce.
   function cofnij(przed) {
-    stan.zebrane = przed.zebrane; stan.pola = przed.pola; stan.klucze = przed.klucze; stan.suma = przed.suma; stan.litery = przed.litery; stan.N = przed.N; stan.trasa = przed.trasa;
+    stan.zebrane = przed.zebrane; stan.pola = przed.pola; stan.klucze = przed.klucze; stan.suma = przed.suma; stan.litery = przed.litery; stan.N = przed.N; stan.M = przed.M; stan.trasa = przed.trasa;
     rysujPlansze($("plansza"), stan.pola, true, stan.zebrane);
     rysujTrase();
     robotBezAnimacji();          // nowy rysunek: robot najpierw stoi tam, gdzie skończył
@@ -627,6 +661,7 @@
     await sprawdzPrzebieg(ctx.przebieg);
     if (ZMIENNA[c.k]) {
       if (++stan.kroki > MAX_KROKOW) blad = "Uff, robot jest zmęczony. Program jest za długi.";
+      else if (c.k.charAt(0) === "M") stan.M = c.k === "M =" ? c.n : c.k === "M +" ? stan.M + c.n : stan.M - c.n;
       else stan.N = c.k === "N =" ? c.n : c.k === "N +" ? stan.N + c.n : stan.N - c.n;
       rysujLicznik();
       await czekaj(350);
@@ -847,7 +882,7 @@
   }
   function znakRzeczy(r) {
     if (r.karta) return (r.karty || [r.karta]).map(kartaPomocy).join("");
-    if (r.liczba) return '<span class="liczba mala">' + (r.liczba === "N" ? "N" : "3") + "</span>";
+    if (r.liczba) return '<span class="liczba mala">' + (typeof r.liczba === "string" ? r.liczba : "3") + "</span>";
     if (r.pytanie) return '<span class="pytanie">' + ikonaPytania(r.pytanie) + "<span>" + r.pytanie + "</span></span>";
     if (r.pole) return '<span class="pole-ikona">' + ikonaPola(r.pole) + "</span>";
     if (r.limit) return '<span class="licznik-pomoc">Karty: 4 z 6</span>';
@@ -955,10 +990,10 @@
 
   function init() {
     wczytajWybor();
-    $("liczby").innerHTML = [0, 1, 2, 3, 4, 5, 6, "N"].map(function (n) { return '<button class="liczba" data-n="' + n + '" aria-label="' + (n === 0 ? "zero" : n === "N" ? "N razy" : SLOWO[n] + " razy") + '"' + (n === 0 || n === "N" ? " hidden" : "") + ">" + n + "</button>"; }).join("");
+    $("liczby").innerHTML = [0, 1, 2, 3, 4, 5, 6, "N", "M"].map(function (n) { return '<button class="liczba" data-n="' + n + '" aria-label="' + (n === 0 ? "zero" : n === "N" || n === "M" ? n + " razy" : SLOWO[n] + " razy") + '"' + (n === 0 || n === "N" || n === "M" ? " hidden" : "") + ">" + n + "</button>"; }).join("");
     $("poziomyTaby").innerHTML = poziomy().map(function (p) { return '<button class="tab" role="tab" data-poziom="' + p + '" aria-selected="false">Poziom ' + p + "</button>"; }).join("");
     $("karty").addEventListener("click", function (e) { var b = e.target.closest(".karta"); if (b) dodaj(b.dataset.k); });
-    $("liczby").addEventListener("click", function (e) { var b = e.target.closest(".liczba"); if (b) liczba(b.dataset.n === "N" ? "N" : +b.dataset.n); });
+    $("liczby").addEventListener("click", function (e) { var b = e.target.closest(".liczba"); if (b) liczba(b.dataset.n === "N" || b.dataset.n === "M" ? b.dataset.n : +b.dataset.n); });
     $("pytania").addEventListener("click", function (e) { var b = e.target.closest(".pytanie"); if (b) pytanie(b.dataset.q); });
     function klikProgram(e) {
       if (stan.biegnie) return;

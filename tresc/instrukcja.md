@@ -263,7 +263,7 @@ Dwa zestawy gier, w których robot przy okazji czyta i liczy, z trudnością dob
 
 ---
 
-# Dla starszych: poziomy 3–7
+# Dla starszych: poziomy 3–8
 
 Te same poziomy są w grze online. To inne poziomy niż poziomy 3 i 4 dla 6-latka opisane wyżej, dlatego pliki z planszami mają w nazwie „starsi”, np. `plansze-starsi-poziom-3-5x5`. Zasady ruchu są te same. Każda gra mówi, ile kart wolno użyć („Masz tylko 9 kart”). Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie karty liczb. Na pola ? dorosły przed każdą próbą kładzie to, co podaje jeden z wariantów na karcie gry, i ten sam program musi zadziałać za każdym razem.
 
@@ -302,7 +302,7 @@ N −: odejmij od N liczbę z okienka
 
 ---
 
-# Dla starszych: poziomy 5–7
+# Dla starszych: poziomy 5–8
 
 ## Poziom 5 dla początkującego programisty: pytania złożone i labirynty
 
@@ -322,3 +322,10 @@ N −: odejmij od N liczbę z okienka
 - **Przepis woła sam siebie.** Karta ZRÓB A może leżeć w przepisie A. Przepis musi mieć warunek stopu (JEŚLI N > 0? albo JEŚLI WOLNE?), bo bez niego robot „zapętla się” i gra przerywa program po 40 wywołaniach.
 - **Karty po ZRÓB A czekają.** Robot robi je dopiero po powrocie z wywołania, od najgłębszego. Dlatego przepis „IDŹ, ZRÓB A, IDŹ” prowadzi robota do ściany i z powrotem, a drzewo rysuje najpierw lewą, potem prawą gałąź. Dorosły odkłada żeton na każde wywołanie i zdejmuje go przy powrocie.
 - **META w przepisie** kończy tylko bieżące wywołanie (wczesny powrót). W tych grach przepis A musi wołać sam siebie, inaczej nie ma BRAWO.
+
+## Poziom 8 (ekspert): dwie zmienne i złożone pytania
+
+- **Druga zmienna M.** USTAW M, M + i M − działają jak karty N. Robot pamięta obie liczby naraz (na kartce: N = … i M = …). Karta M w okienku znaczy „tyle, ile teraz jest w M”.
+- **Porównania.** N = M?, N > M?, N < M?, M > 0? i M = 0?. Przykład: robot liczy uliczki po lewej w N i po prawej w M, a na końcu skręca tam, gdzie było ich więcej.
+- **Nawiasy.** Najpierw liczy się to, co w nawiasie. Bez nawiasów NIE łączy najmocniej, potem I, a LUB najsłabiej. NIE (X LUB Y) znaczy: ani X, ani Y. Pytanie układa się z kart: ( M = 0? I WOLNE W LEWO? ) LUB ( M > 0? I WOLNE W PRAWO? ).
+- **M jako flaga.** M = 0 albo M = 1 zapamiętuje, w którą stronę robot idzie (wąż rząd po rzędzie).
