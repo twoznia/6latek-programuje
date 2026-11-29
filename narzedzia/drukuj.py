@@ -29,12 +29,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COL = {"idz":"#2e9e4f","lewo":"#2b6fd6","prawo":"#f08a1c","obroc":"#8a4fd1","skocz":"#0c8599",
        "powtorz":"#d6336c","koniec":"#495057","jesli":"#b08900","stop":"#e03131","meta":"#212529",
        "przepis_a":"#364fc7","zrob_a":"#364fc7","przepis_b":"#8d5524","zrob_b":"#8d5524",
-       "dopoki":"#0b7285","ustawn":"#6741d9","nplus":"#6741d9","nminus":"#6741d9"}
+       "dopoki":"#0b7285","ustawn":"#6741d9","nplus":"#6741d9","nminus":"#6741d9",
+       "ustawm":"#c2255c","mplus":"#c2255c","mminus":"#c2255c"}
 LABEL = {"idz":("IDŹ",""),"prawo":("SKRĘĆ","W PRAWO"),"lewo":("SKRĘĆ","W LEWO"),"obroc":("OBRÓĆ","SIĘ"),
          "skocz":("SKOCZ",""),"powtorz":("POWTÓRZ",""),"koniec":("KONIEC",""),"jesli":("JEŚLI",""),
          "stop":("STOP",""),"meta":("META",""),
          "przepis_a":("PRZEPIS","A"),"zrob_a":("ZRÓB","A"),"przepis_b":("PRZEPIS","B"),"zrob_b":("ZRÓB","B"),
-         "dopoki":("DOPÓKI",""),"ustawn":("USTAW","N"),"nplus":("N +",""),"nminus":("N −","")}
+         "dopoki":("DOPÓKI",""),"ustawn":("USTAW","N"),"nplus":("N +",""),"nminus":("N −",""),
+         "ustawm":("USTAW","M"),"mplus":("M +",""),"mminus":("M −","")}
 CMD = {" ".join(x for x in v if x): k for k, v in LABEL.items()}
 SLOT = {"koniec":None, "stop":None, "meta":None, "jesli":"?", "dopoki":"?", "przepis_a":None, "przepis_b":None}
 COND = {"lawa":("LAWA?","#e03131"),"kaluza":("KAŁUŻA?","#1c7ed6"),"skarb":("SKARB?","#b88f00"),"sciana":("ŚCIANA?","#a0522d")}
@@ -54,6 +56,9 @@ ICON = {
  "ustawn":'<rect x="10" y="14" width="80" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="9"/><text x="50" y="70" text-anchor="middle" font-size="54" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">N</text>',
  "nplus":'<text x="34" y="70" text-anchor="middle" font-size="56" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">N</text><path d="M66 34 V72 M47 53 H85" stroke="currentColor" stroke-width="11"/>',
  "nminus":'<text x="34" y="70" text-anchor="middle" font-size="56" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">N</text><path d="M47 53 H85" stroke="currentColor" stroke-width="11"/>',
+ "ustawm":'<rect x="10" y="14" width="80" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="9"/><text x="50" y="70" text-anchor="middle" font-size="54" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">M</text>',
+ "mplus":'<text x="34" y="70" text-anchor="middle" font-size="52" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">M</text><path d="M70 34 V72 M51 53 H89" stroke="currentColor" stroke-width="11"/>',
+ "mminus":'<text x="34" y="70" text-anchor="middle" font-size="52" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">M</text><path d="M51 53 H89" stroke="currentColor" stroke-width="11"/>',
  "stop":'<polygon points="30,6 70,6 94,30 94,70 70,94 30,94 6,70 6,30" fill="currentColor"/><rect x="24" y="44" width="52" height="12" rx="3" fill="#fff"/>',
  "meta":'<rect x="14" y="6" width="7" height="90" fill="currentColor"/>' + "".join(
      f'<rect x="{21+c*17}" y="{8+r*14}" width="17" height="14" fill="{"currentColor" if (r+c)%2==0 else "#fff"}" stroke="currentColor" stroke-width="1.5"/>'
@@ -197,7 +202,9 @@ def block_karty(lines):
             smalls += [yesno_card(name == "TAK")] * n
         elif name == "N":
             smalls += [small("", "", border="#6741d9", top='<div class="big" style="color:#6741d9">N</div>')] * n
-        elif name in ("I", "LUB"):
+        elif name == "M":
+            smalls += [small("", "", border="#c2255c", top='<div class="big" style="color:#c2255c">M</div>')] * n
+        elif name in ("I", "LUB", "(", ")"):
             smalls += [small("", "", border=QCOL, top=f'<div class="big" style="font-size:48pt;color:{QCOL}">{name}</div>')] * n
         elif name.endswith("?"):
             smalls += [small("", "", border=QCOL, top=f'<div class="big" style="font-size:{14 if len(name) > 7 else 19}pt;line-height:1.1;color:{QCOL};text-align:center">{html.escape(name)}</div>')] * n

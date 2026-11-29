@@ -1,4 +1,4 @@
-// Pomoc w grze online: jak działa każda karta, pytanie i pole, z przykładami dla poziomów 1-7.
+// Pomoc w grze online: jak działa każda karta, pytanie i pole, z przykładami dla poziomów 1-8.
 // Plik pisany ręcznie (nie generowany). Każdy przykład to mała gra: przycisk „Wypróbuj” otwiera ją
 // z gotowym programem, a narzedzia/test_online.js sprawdza, że każdy przykład kończy się BRAWO.
 // Format przykładu jak gra w gra/gry.js: plansza (kwadrat), program/przepis jako karty [nazwa, liczba|pytanie].
@@ -10,6 +10,7 @@
   var K4 = K3.concat(["N =", "N +", "N −"]);
   var K6 = K4.concat(["ZRÓB A"]);
   var K7 = K6.concat(["META"]);
+  var K8 = K4.concat(["M =", "M +", "M −"]);
 
   window.POMOC = [
     {
@@ -170,6 +171,31 @@
             rekurencja: true, pytania: ["SKARB?", "NIE SKARB?", "WOLNE?"], warianty: ["*..", ".*.", "..*"],
             plansza: [". . ? . .", ". . ? . .", ". . ? . .", ". . . . .", ". . ^ . ."],
             przepis: [["JEŚLI", "SKARB?"], ["IDŹ", 1], ["META", 1], ["NIE", 1], ["KONIEC", 1], ["IDŹ", 1], ["ZRÓB A", 1]], program: [["ZRÓB A", 1]] } }
+      ]
+    },
+    {
+      poziom: 8,
+      dla: "dla eksperta",
+      wstep: "Dwie zmienne N i M oraz naprawdę złożone pytania: porównania liczb, NIE, I, LUB i nawiasy. Każda gra ma pola ?, więc program musi być ogólny.",
+      rzeczy: [
+        { karta: "M =", nazwa: "Druga zmienna M", karty: ["M =", "M +", "M −"], tekst: "USTAW M, M + i M − działają tak samo jak karty N, ale na drugiej liczbie. Robot pamięta obie naraz. Na starcie N = 0 i M = 0. M w okienku (IDŹ ×M) znaczy: tyle, ile teraz jest w M.",
+          przyklad: { id: "dwie", tytul: "Dwa boki", wynik: "N mówi, ile w górę, a M, ile w prawo.", karty: K8,
+            plansza: [". . *", ". . .", "^ . ."],
+            program: [["N =", 2], ["M =", 2], ["IDŹ", "N"], ["SKRĘĆ W PRAWO", 1], ["IDŹ", "M"]] } },
+        { pytanie: "N < M?", nazwa: "Porównania", tekst: "N = M? pyta, czy obie liczby są równe. N > M? pyta, czy N jest większe, a N < M?, czy mniejsze. M > 0? i M = 0? działają jak pytania o N.",
+          przyklad: { id: "porownaj", tytul: "Która większa?", wynik: "N = 1 jest mniejsze od M = 2, więc robot skręca w prawo.", karty: K8,
+            pytania: ["N < M?", "N > M?", "N = M?", "WOLNE?"],
+            plansza: [". . .", ". ^ *", ". . ."],
+            program: [["N =", 1], ["M =", 2], ["JEŚLI", "N < M?"], ["SKRĘĆ W PRAWO", 1], ["NIE", 1], ["SKRĘĆ W LEWO", 1], ["KONIEC", 1], ["IDŹ", 1]] } },
+        { pytanie: "(M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)", nazwa: "Nawiasy", tekst: "Najpierw liczy się to, co w nawiasie. Bez nawiasów NIE łączy najmocniej, potem I, a LUB najsłabiej. M jest tu flagą: 0 to „idę w prawo”, 1 to „idę w lewo”. Pytanie znaczy: czy można wejść rząd wyżej?",
+          przyklad: { id: "nawiasy", tytul: "Wąż", wynik: "Rząd w prawo, w górę, rząd w lewo. Nad drugim rzędem jest lawa, więc koniec.", karty: K8,
+            pytania: ["(M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)", "M = 0?", "WOLNE?"],
+            plansza: ["L L L", ". * .", "> . *"],
+            program: [["DOPÓKI", "WOLNE?"], ["IDŹ", 1], ["KONIEC", 1],
+              ["DOPÓKI", "(M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)"],
+              ["JEŚLI", "M = 0?"], ["SKRĘĆ W LEWO", 1], ["IDŹ", 1], ["SKRĘĆ W LEWO", 1], ["M +", 1], ["NIE", 1], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 1], ["SKRĘĆ W PRAWO", 1], ["M −", 1], ["KONIEC", 1],
+              ["DOPÓKI", "WOLNE?"], ["IDŹ", 1], ["KONIEC", 1], ["KONIEC", 1]] } },
+        { pytanie: "NIE (WOLNE? LUB KAŁUŻA?)", nazwa: "NIE przed nawiasem", tekst: "NIE (X LUB Y) to to samo, co NIE X I NIE Y: ani jedno, ani drugie. Tu: przed robotem nie jest wolne i nie ma kałuży, więc trzeba obejść." }
       ]
     }
   ];

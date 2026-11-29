@@ -5,10 +5,12 @@ Karty (token [nazwa, argument]):
   IDŹ, SKRĘĆ W PRAWO, SKRĘĆ W LEWO, OBRÓĆ SIĘ, SKOCZ  - argument: liczba albo "N"
   POWTÓRZ n|N … KONIEC, DOPÓKI pytanie … KONIEC, JEŚLI pytanie … [NIE …] KONIEC
   N = liczba, N + liczba, N − liczba                   - zmienna N (poziom 4+)
+  M = liczba, M + liczba, M − liczba                   - druga zmienna M (poziom 8), w okienku też "M"
   ZRÓB A [×n]                                          - przepis A (z "parametr": ZRÓB A ×n daje N = n w przepisie)
   META                                                 - w przepisie: wróć z przepisu, w programie: koniec
 Pytania: LAWA?, KAŁUŻA?, SKARB?, ŚCIANA?, KLOCEK?, WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?
-oraz złożone: "NIE X", "X I Y", "X LUB Y" (LUB łączy słabiej niż I).
+M > 0?, M = 0?, N = M?, N > M?, N < M? (poziom 8)
+oraz złożone: "NIE X", "X I Y", "X LUB Y" (LUB łączy słabiej niż I) i nawiasy "NIE (X LUB Y)" (poziom 8).
 """
 import re
 
@@ -49,7 +51,7 @@ def czytaj_program(lines):
 
 def _liczba(s):
     s = s.strip()
-    return "N" if s == "N" else int(s)
+    return s if s in ("N", "M") else int(s)
 
 
 def karty_z_linii(t):
@@ -63,11 +65,11 @@ def karty_z_linii(t):
         return [[t, 1]]
     out = []
     for part in [p.strip() for p in t.split(",") if p.strip()]:
-        m = re.match(r"^N\s*([=+−-])\s*(\d+)$", part)
+        m = re.match(r"^([NM])\s*([=+−-])\s*(\d+)$", part)
         if m:
-            op = {"=": "N =", "+": "N +", "-": "N −", "−": "N −"}[m.group(1)]
-            out.append([op, int(m.group(2))]); continue
-        m = re.match(r"^(.*?)\s*×\s*(\d+|N)$", part)
+            op = m.group(1) + {"=": " =", "+": " +", "-": " −", "−": " −"}[m.group(2)]
+            out.append([op, int(m.group(3))]); continue
+        m = re.match(r"^(.*?)\s*×\s*(\d+|N|M)$", part)
         if m:
             out.append([m.group(1), _liczba(m.group(2))])
         else:
@@ -100,6 +102,62 @@ def drzewo(lista):
     return korzen
 
 
+def slowa_pytania(q):
+    """'NIE (A? LUB B?) I C?' -> ['NIE', '(', 'A?', 'LUB', 'B?', ')', 'I', 'C?']"""
+    out, atom = [], []
+    for w in q.replace("(", " ( ").replace(")", " ) ").split():
+        if not atom and w in ("NIE", "I", "LUB", "(", ")"):
+            out.append(w)
+        else:
+            atom.append(w)
+            if w.endswith("?"):
+                out.append(" ".join(atom)); atom = []
+    if atom:
+        raise Blad(f"pytanie bez znaku zapytania: {q!r}")
+    return out
+
+
+def wyrazenie(q, atom):
+    """Pytanie złożone: NIE wiąże najmocniej, potem I, a LUB najsłabiej. Nawiasy zmieniają kolejność."""
+    t, i = slowa_pytania(q), [0]
+
+    def zobacz():
+        return t[i[0]] if i[0] < len(t) else None
+
+    def wez():
+        i[0] += 1; return t[i[0] - 1]
+
+    def lub():
+        v = i_()
+        while zobacz() == "LUB":
+            wez(); w = i_(); v = v or w
+        return v
+
+    def i_():
+        v = jeden()
+        while zobacz() == "I":
+            wez(); w = jeden(); v = v and w
+        return v
+
+    def jeden():
+        w = wez() if zobacz() is not None else None
+        if w == "NIE":
+            return not jeden()
+        if w == "(":
+            v = lub()
+            if wez() != ")":
+                raise Blad(f"brak nawiasu w {q!r}")
+            return v
+        if w is None or w in ("I", "LUB", ")"):
+            raise Blad(f"złe pytanie {q!r}")
+        return atom(w)
+
+    v = lub()
+    if zobacz() is not None:
+        raise Blad(f"złe pytanie {q!r}")
+    return v
+
+
 class Robot:
     def __init__(self, plansza, przepis=None, parametr=False, rekurencja=False):
         self.g = [r.split() if isinstance(r, str) else list(r) for r in plansza]
@@ -109,7 +167,7 @@ class Robot:
         self.gwiazdy = {(y, x) for y, r in enumerate(self.g) for x, t in enumerate(r) if t == "*"}
         self.zebrane = set()
         self.klucze = self.suma = self.kroki = 0
-        self.N = 0
+        self.N = self.M = 0
         self.przepis = drzewo(przepis or [])
         self.parametr, self.rekurencja = parametr, rekurencja
         self.glebokosc = 0
@@ -140,13 +198,23 @@ class Robot:
             return self.N > 0
         if q == "N = 0?":
             return self.N == 0
+        if q == "M > 0?":
+            return self.M > 0
+        if q == "M = 0?":
+            return self.M == 0
+        if q == "N = M?":
+            return self.N == self.M
+        if q == "N > M?":
+            return self.N > self.M
+        if q == "N < M?":
+            return self.N < self.M
         raise Blad(f"nieznane pytanie {q!r}")
 
     def pytaj(self, q):
-        return any(all(self.atom(a) for a in czesc.split(" I ")) for czesc in q.split(" LUB "))
+        return wyrazenie(q, self.atom)
 
     def ile(self, arg):
-        return self.N if arg == "N" else arg
+        return self.N if arg == "N" else self.M if arg == "M" else arg
 
     def tik(self):
         self.kroki += 1
@@ -217,6 +285,12 @@ class Robot:
                     self.tik(); self.N += arg
                 elif k == "N −":
                     self.tik(); self.N -= arg
+                elif k == "M =":
+                    self.tik(); self.M = arg
+                elif k == "M +":
+                    self.tik(); self.M += arg
+                elif k == "M −":
+                    self.tik(); self.M -= arg
                 elif k in RUCH:
                     for _ in range(self.ile(arg)):
                         self.tik(); self.krok(k)
