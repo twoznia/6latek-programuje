@@ -38,7 +38,9 @@
   var RUCH = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ", "SKOCZ"];
   var PYTANIE = { "LAWA?": "L", "KAŁUŻA?": "K", "SKARB?": "*", "ŚCIANA?": "SCIANA" };
   var PYT_SLOWO = { "LAWA?": "lawa", "KAŁUŻA?": "kałuża", "SKARB?": "skarb", "ŚCIANA?": "ściana" };
-  var SLOWO = { 1: "raz", 2: "dwa", 3: "trzy", 4: "cztery", 5: "pięć", 6: "sześć" };
+  var SLOWO = { 1: "raz", 2: "dwa", 3: "trzy", 4: "cztery", 5: "pięć", 6: "sześć", 7: "siedem", 8: "osiem", 9: "dziewięć", 10: "dziesięć", 11: "jedenaście", 12: "dwanaście" };
+  // najwyższa liczba w panelu: 6, a na większych planszach rozmiar − 1 (9 × 9 → 8, 13 × 13 → 12)
+  function maxLiczba(g) { return Math.max(6, ((g && g.size) || 5) - 1); }
   var KIER = "^>v<";
   var DXY = { "^": [-1, 0], ">": [0, 1], "v": [1, 0], "<": [0, -1] };
   var S = 20, O = 4; // rozmiar pola w SVG i margines
@@ -416,7 +418,9 @@
     $("liczby").querySelectorAll(".liczba").forEach(function (b) {
       if (b.dataset.n === "0") b.hidden = !(stan.gra && ma("N ="));
       if (b.dataset.n === "N") b.hidden = !zN;
+      else if (+b.dataset.n > 6) b.hidden = +b.dataset.n > maxLiczba(stan.gra);
     });
+    $("liczby").classList.toggle("duzo", maxLiczba(stan.gra) > 6);
     if (pyt) {
       $("pytania").innerHTML = (stan.gra.pytania || Object.keys(PYTANIE)).map(function (q) {
         return '<button class="pytanie' + (q === c.q ? " wyb" : "") + '" data-q="' + q + '">' + pytanieIkona(q) + "<span>" + q + "</span></button>";
@@ -955,7 +959,7 @@
 
   function init() {
     wczytajWybor();
-    $("liczby").innerHTML = [0, 1, 2, 3, 4, 5, 6, "N"].map(function (n) { return '<button class="liczba" data-n="' + n + '" aria-label="' + (n === 0 ? "zero" : n === "N" ? "N razy" : SLOWO[n] + " razy") + '"' + (n === 0 || n === "N" ? " hidden" : "") + ">" + n + "</button>"; }).join("");
+    $("liczby").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "N"].map(function (n) { return '<button class="liczba" data-n="' + n + '" aria-label="' + (n === 0 ? "zero" : n === "N" ? "N razy" : SLOWO[n] + " razy") + '"' + (n === 0 || n === "N" || n > 6 ? " hidden" : "") + ">" + n + "</button>"; }).join("");
     $("poziomyTaby").innerHTML = poziomy().map(function (p) { return '<button class="tab" role="tab" data-poziom="' + p + '" aria-selected="false">Poziom ' + p + "</button>"; }).join("");
     $("karty").addEventListener("click", function (e) { var b = e.target.closest(".karta"); if (b) dodaj(b.dataset.k); });
     $("liczby").addEventListener("click", function (e) { var b = e.target.closest(".liczba"); if (b) liczba(b.dataset.n === "N" ? "N" : +b.dataset.n); });

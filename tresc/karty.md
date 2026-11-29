@@ -9,7 +9,7 @@ Wszystkie karty do gry w jednym pliku. Zasady są w instrukcji, a gry w plikach 
 - **Strony 9–12: pola na podłogę i plakietki.** START, SKARB ×5, LAWA ×4, KAŁUŻA ×4 oraz plakietki ROBOT i PROGRAMISTA (można je powiesić na szyi na sznurku albo przypiąć klamerką).
 - **Strony 13–15: poziomy 2 i 3.** POWTÓRZ ×3, KONIEC ×5, JEŚLI ×2, STOP i META.
 - **Strona 16: pytania i odpowiedzi poziomu 3.** LAWA?, KAŁUŻA?, SKARB?, ŚCIANA?, TAK, NIE i ∞ ZAWSZE.
-- **Na końcu: karty dla starszych (poziomy 3–7 z gry online).** DOPÓKI ×2 i pytania WOLNE?, NIE ŚCIANA?, NIE SKARB? (poziom 3), a do poziomu 4 zmienna N: USTAW N, N + ×2, N −, karty N i 0 do okienek oraz pytania N > 0? i N = 0?, a do poziomu 5 czujniki WOLNE W LEWO?, WOLNE W PRAWO?, KLOCEK? i karty I, LUB, NIE do składania pytań.
+- **Na końcu: karty dla starszych (poziomy 3–7 z gry online).** DOPÓKI ×2 i pytania WOLNE?, NIE ŚCIANA?, NIE SKARB? (poziom 3), a do poziomu 4 zmienna N: USTAW N, N + ×2, N −, karty N i 0 do okienek, liczby od 7 do 12 na duże plansze (9 × 9 potrzebuje do 8, 13 × 13 do 12) oraz pytania N > 0? i N = 0?, a do poziomu 5 czujniki WOLNE W LEWO?, WOLNE W PRAWO?, KLOCEK? i karty I, LUB, NIE do składania pytań.
 - **Ostatnie 5 stron: litery i monety** do gier „Słowa z liter” i „Liczenie na trasie”. 36 liter (A i O po 3, K, T, L, M, E, S, I, R, D, N, U, Y, B po 2 albo 1) i 24 monety od 1 do 9. Kładzie się je na polach planszy jak SKARB.
 
 ## Jak drukować
@@ -83,6 +83,7 @@ N + ×2
 N − ×1
 N ×3
 LICZBY 0-0 ×2
+LICZBY 7-12 ×2
 N > 0? ×1
 N = 0? ×1
 ```

@@ -112,10 +112,9 @@ for n in (5, 7, 9):
       md, k = auto(7, "Schody coraz niższe", "Pierwszy schodek jest najwyższy, a każdy następny o 1 niższy. Pętla DOPÓKI N > 0? kończy się sama, gdy N spadnie do zera.", n, st[0], st[1], "^", p, lawa=0.3, seed=n + 7)
       out.append(md)
     # 8 spirala do środka
-    if n == 9: p = "N = 6\nN + 2\nDOPÓKI N > 0?\n  POWTÓRZ ×2\n    IDŹ ×N, SKRĘĆ W PRAWO\n  KONIEC\n  N − 1\nKONIEC"
-    else: p = f"N = {n - 1}\nDOPÓKI N > 0?\n  POWTÓRZ ×2\n    IDŹ ×N, SKRĘĆ W PRAWO\n  KONIEC\n  N − 1\nKONIEC"
+    p = f"N = {n - 1}\nDOPÓKI N > 0?\n  POWTÓRZ ×2\n    IDŹ ×N, SKRĘĆ W PRAWO\n  KONIEC\n  N − 1\nKONIEC"
     b = pusta(n, n - 1, 0, "^"); r, vis, turns, k = sledz(b, p)
     gw = turns[1::3] + [(r.y, r.x)]
-    md, k = auto(8, "Spirala do środka", "Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku." + (" Najwyższa karta liczby to 6, więc N = 8 trzeba zrobić z dwóch kart." if n == 9 else ""), n, n - 1, 0, "^", p, gwiazdy=gw)
+    md, k = auto(8, "Spirala do środka", "Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku.", n, n - 1, 0, "^", p, gwiazdy=gw)
     out.append(md)
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "gra", "poziom-4.md"), "w", encoding="utf-8").write("\n".join(out))

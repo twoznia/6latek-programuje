@@ -3,7 +3,7 @@
 Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie.
 
 ### 1. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart. Przepis A musi wołać sam siebie.
 ```plansza
 * . . . . . . . . . . * .
 . . . . . . . . . . . . .
@@ -26,9 +26,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 6
-ZRÓB A ×N
+ZRÓB A ×12
 ```
 
 ### 2. Płatek śniegu
@@ -61,7 +59,7 @@ ZRÓB A ×2
 ```
 
 ### 3. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 15 kart. Przepis A musi wołać sam siebie.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart. Przepis A musi wołać sam siebie.
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -85,9 +83,7 @@ PRZEPIS A
   NIE
   KONIEC
 KONIEC
-N = 6
-N + 2
-ZRÓB A ×N
+ZRÓB A ×8
 ```
 
 ### 4. Dolina

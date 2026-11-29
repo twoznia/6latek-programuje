@@ -18,8 +18,8 @@ def ile(prog):
 
 
 def liczba(k):
-    """karta ×k albo N = 6, N + ... dla k > 6 (liczby na kartach tylko 0-6)"""
-    return f"ZRÓB A ×{k}" if k <= 6 else f"N = 6\nN + {k - 6}\nZRÓB A ×N"
+    """karta ZRÓB A ×k (liczby na kartach: do 6, na większych planszach do rozmiaru − 1)"""
+    return f"ZRÓB A ×{k}"
 
 
 def stala(nr, tytul, opis, n, y, x, d, prog, **kw):
@@ -139,7 +139,7 @@ KART4 = "karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −\npytania: WOLNE?, NIE
 
 
 def ustaw(k):
-    return f"N = {k}" if k <= 6 else f"N = 6\nN + {k - 6}"
+    return f"N = {k}"
 
 
 def poziom4(n):
