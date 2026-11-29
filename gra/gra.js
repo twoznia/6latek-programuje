@@ -59,7 +59,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var stan = {
-    przebieg: 0, odpowiedz: null, gra: null, biegnie: false, robot: null, rozmiar: 5, poziom: 1, N: 0,
+    przebieg: 0, odpowiedz: null, gra: null, biegnie: false, robot: null, trasa: [], rozmiar: 5, poziom: 1, N: 0,
     obszary: { program: [], przepis: [] }, obszar: "program", wybrana: { program: -1, przepis: -1 }, nowyId: 1
   };
 
@@ -169,7 +169,7 @@
     }
     if (start) {
       h.push('<circle cx="' + (O + start.x * S + S / 2) + '" cy="' + (O + start.y * S + S / 2) + '" r="8.6" fill="none" stroke="#2b6fd6" stroke-width="1" stroke-dasharray="2 1.6"/>');
-      if (zRobotem) h.push('<g id="robot"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g>');
+      if (zRobotem) h.push('<g id="trasa" aria-hidden="true"></g><g id="robot"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g>');
       else h.push('<g transform="translate(' + (O + start.x * S + S / 2) + "," + (O + start.y * S + S / 2) + ') rotate(' + KIER.indexOf(start.d) * 90 + ')"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g>');
     }
     svg.setAttribute("viewBox", "0 0 " + w + " " + w);
@@ -192,6 +192,43 @@
     var g = document.getElementById("p-" + y + "-" + x); if (!g) return;
     g.innerHTML = rysujPole(stan.pola[y][x], O + x * S, O + y * S);
     g.classList.toggle("zebrany", stan.pola[y][x] === "*" && !!stan.zebrane[y + "-" + x]);
+  }
+  // ---------- przebyta trasa: cienka przerywana linia ze strzałką kierunku ----------
+  // Każdy ruch robota to odcinek od środka pola do środka pola. Gdy robot znowu idzie
+  // tą samą krawędzią (w którąkolwiek stronę), nowy odcinek jest przesunięty w bok:
+  // 0, +1, -1, +2, -2, +3, -3 (razy PRZESUN), żeby każde przejście było widać osobno.
+  var PRZESUN = 2.4, KOLOR_TRASY = "#2b6fd6";
+  function krawedz(y1, x1, y2, x2) { return y1 < y2 || (y1 === y2 && x1 < x2) ? y1 + "-" + x1 + "-" + y2 + "-" + x2 : y2 + "-" + x2 + "-" + y1 + "-" + x1; }
+  function przesuniecie(i) { i = i % 7; return (i % 2 ? 1 : -1) * Math.ceil(i / 2) * PRZESUN; }
+  // policz przesunięcia wszystkich odcinków po kolei (skok przez 2 pola liczy obie krawędzie)
+  function odcinkiTrasy() {
+    var licz = {};
+    return stan.trasa.map(function (o) {
+      var dy = Math.sign(o.y2 - o.y1), dx = Math.sign(o.x2 - o.x1), kraw = [], y = o.y1, x = o.x1;
+      while (y !== o.y2 || x !== o.x2) { kraw.push(krawedz(y, x, y + dy, x + dx)); y += dy; x += dx; }
+      var i = Math.max.apply(null, kraw.map(function (k) { return licz[k] || 0; }));
+      kraw.forEach(function (k) { licz[k] = i + 1; });
+      return { o: o, dy: dy, dx: dx, p: przesuniecie(i), t: [0.5, 0.3, 0.7][i % 3] };
+    });
+  }
+  function rysujOdcinek(s) {
+    var o = s.o, px = s.dy ? s.p : 0, py = s.dx ? s.p : 0; // przesunięcie w poprzek ruchu
+    var x1 = O + o.x1 * S + S / 2 + px, y1 = O + o.y1 * S + S / 2 + py;
+    var x2 = O + o.x2 * S + S / 2 + px, y2 = O + o.y2 * S + S / 2 + py;
+    // strzałki kolejnych przejść stoją w różnych miejscach odcinka, żeby się nie zlewały
+    var mx = x1 + (x2 - x1) * s.t, my = y1 + (y2 - y1) * s.t, kat = Math.atan2(s.dy, s.dx) * 180 / Math.PI;
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + KOLOR_TRASY + '" stroke-width=".9" stroke-dasharray="2.2 1.6" stroke-linecap="round"/>' +
+      '<polygon points="2.4,0 -1.6,-2 -1.6,2" fill="' + KOLOR_TRASY + '" transform="translate(' + mx + "," + my + ") rotate(" + kat + ')"/>';
+  }
+  function rysujTrase() {
+    var g = $("trasa"); if (!g) return;
+    g.innerHTML = odcinkiTrasy().map(rysujOdcinek).join("");
+  }
+  function dodajOdcinek(y1, x1, y2, x2) {
+    stan.trasa.push({ y1: y1, x1: x1, y2: y2, x2: x2 });
+    var g = $("trasa"); if (!g) return;
+    var wszystkie = odcinkiTrasy();
+    g.insertAdjacentHTML("beforeend", rysujOdcinek(wszystkie[wszystkie.length - 1]));
   }
   function plansza(gra) { return gra.plansza.map(function (r) { return r.split(" "); }); }
 
@@ -280,7 +317,7 @@
   // robot na START, plansza bez zmian (pola ? jeszcze nieodkryte)
   function naStart(w) {
     stan.pola = wariantPlanszy(w);
-    stan.zebrane = {}; stan.klucze = 0; stan.suma = 0; stan.litery = ""; stan.kroki = 0; stan.N = 0; stan.glebokosc = 0;
+    stan.zebrane = {}; stan.klucze = 0; stan.suma = 0; stan.litery = ""; stan.kroki = 0; stan.N = 0; stan.glebokosc = 0; stan.trasa = [];
     var info = rysujPlansze($("plansza"), stan.pola, true, stan.zebrane);
     stan.info = info;
     stan.robot = { y: info.start.y, x: info.start.x, d: info.start.d, kat: KIER.indexOf(info.start.d) * 90 };
@@ -499,13 +536,14 @@
     if (tak) pokazWProgramie(el.closest(".program"), el);
   }
   function stanRobota() {
-    return { robot: Object.assign({}, stan.robot), zebrane: Object.assign({}, stan.zebrane), pola: stan.pola.map(function (r) { return r.slice(); }), klucze: stan.klucze, suma: stan.suma, litery: stan.litery, N: stan.N };
+    return { robot: Object.assign({}, stan.robot), zebrane: Object.assign({}, stan.zebrane), pola: stan.pola.map(function (r) { return r.slice(); }), klucze: stan.klucze, suma: stan.suma, litery: stan.litery, N: stan.N, trasa: stan.trasa.slice() };
   }
   // robot wraca do stanu sprzed usuniętej karty (tryb debug)
   // (pozycja, kierunek, skarby, klucze, drzwi i monety). Robot widocznie cofa się na stare miejsce.
   function cofnij(przed) {
-    stan.zebrane = przed.zebrane; stan.pola = przed.pola; stan.klucze = przed.klucze; stan.suma = przed.suma; stan.litery = przed.litery; stan.N = przed.N;
+    stan.zebrane = przed.zebrane; stan.pola = przed.pola; stan.klucze = przed.klucze; stan.suma = przed.suma; stan.litery = przed.litery; stan.N = przed.N; stan.trasa = przed.trasa;
     rysujPlansze($("plansza"), stan.pola, true, stan.zebrane);
+    rysujTrase();
     robotBezAnimacji();          // nowy rysunek: robot najpierw stoi tam, gdzie skończył
     stan.robot = przed.robot;
     var g = $("robot"); if (g) g.classList.add("cofa");
@@ -742,6 +780,7 @@
       if (!stan.klucze) return "Drzwi są zamknięte. Najpierw weź klucz!";
       stan.klucze--; stan.pola[y][x] = "_"; odswiezPole(y, x);
     }
+    dodajOdcinek(r.y, r.x, y, x);
     r.y = y; r.x = x; ustawRobota(ile === 2);
     if (t === "*") { stan.zebrane[y + "-" + x] = true; odswiezPole(y, x); }
     else if (t === "@") { stan.klucze++; zniknij(y, x); }
