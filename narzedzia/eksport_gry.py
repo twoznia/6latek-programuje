@@ -5,7 +5,7 @@ Użycie: python3 narzedzia/eksport_gry.py   (albo: make online)
 
 Poziom 1: gry z tresc/plansze-poziom-1-*.md, które da się zagrać na ekranie: z robotem, skarbem
 i rozwiązaniem w bloku rozwiazanie, bez pól "?" i bez programu podanego z góry.
-Poziom 2: gry z gra/poziom-2.md (POWTÓRZ, klucze i drzwi, monety i limit kart, JEŚLI z polem ?,
+Poziom 2: gry z gra/poziom-2.md (POWTÓRZ, klucze i drzwi, monety i najlepsze rozwiązanie (gwiazdki), JEŚLI z polem ?,
 przepis A). Każde rozwiązanie jest sprawdzane symulatorem, a przy polach "?" na każdym wariancie.
 """
 import glob, json, os, re, sys
@@ -115,6 +115,13 @@ def poziom1():
                 "karty": PODSTAWOWE if poziom == 1 else PODSTAWOWE + ["POWTÓRZ"],
                 "rozwiazanie": {"program": tokeny(prog)},
             }
+            # „Najlepsze rozwiązanie: N kart. ★★★ za N, …” w opisie: gra liczy gwiazdki, a skalę pokazuje licznik
+            nm = re.search(r"Najlepsze rozwiązanie: (\d+) kar", desc)
+            if nm:
+                g["najlepiej"] = int(nm.group(1))
+                if len(g["rozwiazanie"]["program"]) != g["najlepiej"]:
+                    BLEDY.append(f"{path}: {head}: rozwiązanie ma {len(g['rozwiazanie']['program'])} kart, a w opisie {g['najlepiej']}")
+                g["opis"] = re.sub(r"\s*★★★ za \d+, ★★ za \d+–\d+, ★ za więcej\.", "", desc)
             if nazwa: g["zestawNazwa"] = nazwa
             if slowo: g["slowo"] = slowo
             if ust.get("ukryte") == "tak": g["ukryte"] = True
@@ -161,7 +168,9 @@ def poziom2():
             prog = sprawdz.parse_program(sol_lines)
             warianty = ust["warianty"].split() if "warianty" in ust else None
             suma = int(ust["suma"]) if "suma" in ust else None
-            limit = int(ust["limit"]) if "limit" in ust else None
+            najlepiej = int(ust["najlepiej"]) if "najlepiej" in ust else None
+            if "limit" in ust:
+                sys.exit(f"{where}: 'limit:' już nie ma, napisz 'najlepiej: N'")
             try:
                 sprawdz_gre(where, plansza, prog, warianty, suma, back)
             except Blad as e:
@@ -171,8 +180,8 @@ def poziom2():
             if przepis is not None:
                 rozw["przepis"] = tokeny(przepis)
             ile = len(rozw["program"]) + len(rozw.get("przepis", []))
-            if limit is not None and ile > limit:
-                sys.exit(f"{where}: rozwiązanie ma {ile} kart, a limit to {limit}")
+            if najlepiej is not None and ile != najlepiej:
+                sys.exit(f"{where}: rozwiązanie ma {ile} kart, a 'najlepiej: {najlepiej}'")
             flat = [t for r in rows for t in r]
             if "*" not in flat and suma is None and not (warianty and any("*" in w for w in warianty)):
                 sys.exit(f"{where}: nie ma skarbu ani sumy do zebrania")
@@ -188,7 +197,7 @@ def poziom2():
             }
             if warianty: g["warianty"] = warianty
             if suma is not None: g["suma"] = suma
-            if limit is not None: g["limit"] = limit
+            if najlepiej is not None: g["najlepiej"] = najlepiej
             if "JEŚLI" in karty: g["pytania"] = [p.strip() for p in pyt]
             games.append(g)
     return games
@@ -237,7 +246,7 @@ def bez_nowych_kart(plansza, powrot):
     return None
 
 
-OPCJE = ("limit", "suma", "warianty", "pytania", "parametr", "rekurencja", "wymagaj")
+OPCJE = ("najlepiej", "suma", "warianty", "pytania", "parametr", "rekurencja", "wymagaj")
 
 
 def poziom_wyzszy(nr):
@@ -284,7 +293,9 @@ def poziom_wyzszy(nr):
             prog, przepis = symulator.czytaj_program(sol.group(1).splitlines())
             warianty = ust["warianty"].split() if "warianty" in ust else None
             suma = int(ust["suma"]) if "suma" in ust else None
-            limit = int(ust["limit"]) if "limit" in ust else None
+            najlepiej = int(ust["najlepiej"]) if "najlepiej" in ust else None
+            if "limit" in ust:
+                sys.exit(f"{where}: 'limit:' już nie ma, napisz 'najlepiej: N'")
             parametr = ust.get("parametr") == "tak"
             rekurencja = ust.get("rekurencja") == "tak"
             karty = PODSTAWOWE + karty_zestawu
@@ -324,12 +335,12 @@ def poziom_wyzszy(nr):
                 if back and (r.y, r.x) != r.start:
                     BLEDY.append(f"{where}: wariant {w!r}: nie wraca na START")
             ile = symulator.ile_kart(prog, przepis)
-            if limit is not None and ile > limit:
-                BLEDY.append(f"{where}: rozwiązanie ma {ile} kart, a limit to {limit}")
-            if limit is not None and not warianty and not wymagaj:
+            if najlepiej is not None and ile != najlepiej:
+                BLEDY.append(f"{where}: rozwiązanie ma {ile} kart, a 'najlepiej: {najlepiej}'")
+            if najlepiej is not None and not warianty and not wymagaj:
                 prosto = bez_nowych_kart(plansza, back)
-                if prosto is not None and prosto <= limit:
-                    uwagi.append(f"{where}: da się bez nowych kart w {prosto} kartach (limit {limit})")
+                if prosto is not None and prosto <= najlepiej:
+                    uwagi.append(f"{where}: da się bez nowych kart w {prosto} kartach (najlepiej {najlepiej})")
             rozw = {"program": prog}
             if przepis:
                 rozw["przepis"] = przepis
@@ -340,7 +351,7 @@ def poziom_wyzszy(nr):
             }
             if warianty: g["warianty"] = warianty
             if suma is not None: g["suma"] = suma
-            if limit is not None: g["limit"] = limit
+            if najlepiej is not None: g["najlepiej"] = najlepiej
             if parametr: g["parametr"] = True
             if rekurencja: g["rekurencja"] = True
             if wymagaj: g["wymagaj"] = wymagaj

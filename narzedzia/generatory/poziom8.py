@@ -104,8 +104,8 @@ def gra(nr, tytul, opis, n, prog, buduj, ile_war=3, seed=1, koniec=True, gw_fn=N
     war = ["".join(w[yy][xx] for (yy, xx) in pyt) for w in wybrane]
     lim = ile(prog)
     pl = "\n".join(" ".join(r) for r in plansza)
-    return (f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} kart.\n```plansza\n{pl}\n```\n"
-            f"```ustawienia\nlimit: {lim}\nwarianty: {' '.join(war)}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
+    return (f"#### {nr}. {tytul}\n{opis}\n```plansza\n{pl}\n```\n"
+            f"```ustawienia\nnajlepiej: {lim}\nwarianty: {' '.join(war)}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
 
 
 def wynik(b, prog):

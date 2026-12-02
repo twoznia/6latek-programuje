@@ -211,7 +211,7 @@ SKRĘĆ W PRAWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×2, S
 ```
 
 ### 95. Pięć skarbów
-Zbierz wszystkie skarby. Uda się tylko z 6 kartami?
+Zbierz wszystkie skarby. Najlepsze rozwiązanie: 5 kart. ★★★ za 5, ★★ za 6–7, ★ za więcej.
 ```plansza
 . . . . .
 * . . . .
