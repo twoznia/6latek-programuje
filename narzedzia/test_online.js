@@ -204,6 +204,99 @@ const path = require("path");
   const brzeg = await page.evaluate(() => ({ k: document.getElementById("komunikat").textContent, rozw: !document.getElementById("pokazRozw").hidden }));
   if (brzeg.k.indexOf("kończy się plansza") < 0 || brzeg.rozw) bledy.push(`Free Style brzeg: ${brzeg.k}${brzeg.rozw ? " (widać rozwiązanie)" : ""}`);
   console.log(`Free Style: sprawdzone ${wolne.length} plansz`);
+  // Edytor własnych plansz (gra/edytor.js). Najpierw przeszukiwanie: na grach poziomów 1–2 bez pól ?
+  // ma znaleźć rozwiązanie, a na grach z samymi kartami poziomu 1 dokładnie tyle kart, ile „najlepiej”.
+  // Znalezione rozwiązania gramy w prawdziwej grze (klucze, drzwi, monety, litery).
+  const bfs = await page.evaluate(() => {
+    const RUCH = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ", "SKOCZ"], wynik = { gry: [], bledy: [] };
+    for (const g of window.GRY) {
+      if (g.poziom > 2 || g.warianty || g.plansza.join("").includes("?")) continue;
+      const w = window.Edytor.rozwiaz(g.plansza.map((r) => r.split(" ").join("")), { slowo: g.slowo, suma: g.suma, powrot: g.powrot });
+      if (!w.program) { wynik.bledy.push(`edytor: brak rozwiązania gry ${g.id}`); continue; }
+      if (g.najlepiej && g.karty.every((k) => RUCH.includes(k)) && w.program.length !== g.najlepiej) wynik.bledy.push(`edytor: gra ${g.id} ma ${w.program.length} kart, a najlepiej ${g.najlepiej}`);
+      wynik.gry.push({ id: g.id, program: w.program });
+    }
+    return wynik;
+  });
+  bledy.push(...bfs.bledy);
+  let okB = 0;
+  for (const g of bfs.gry) {
+    await page.evaluate((id) => { location.hash = "gra-" + id; }, g.id);
+    await page.waitForFunction((id) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === id, g.id);
+    await page.evaluate((p) => window.RobotGra.ustawProgram({ program: p }), g.program);
+    await page.click("#start");
+    await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    await page.waitForTimeout(5);
+    const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent }));
+    if (w.brawo) okB++; else bledy.push(`edytor: rozwiązanie z przeszukiwania dla ${g.id}: ${w.k}`);
+    await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+  }
+  console.log(`Edytor, przeszukiwanie: OK ${okB} z ${bfs.gry.length} gier poziomów 1–2`);
+  // Edytor jak dziecko: nowa plansza, klocki, lawa, kałuża, litery i monety, potem gra i link
+  async function dotknij(y, x) {
+    const b = await page.evaluate(() => { const r = document.getElementById("edPlansza").getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; });
+    const n = await page.evaluate(() => window.RobotGra.stan && document.getElementById("edPlansza").viewBox.baseVal.width);
+    const k = b.w / n;
+    await page.mouse.click(b.x + (4 + x * 20 + 10) * k, b.y + (4 + y * 20 + 10) * k);
+  }
+  async function narzedzie(t) { await page.click(`#edNarzedzia [data-narz="${t}"]`); }
+  async function status() { await page.waitForTimeout(30); return page.textContent("#edStatus"); }
+  await page.evaluate(() => { localStorage.removeItem("rip-moje-plansze"); location.hash = ""; });
+  await page.click("#mojeNowa");
+  await page.waitForFunction(() => !document.getElementById("ekranEdytor").hidden);
+  await page.click('#edRozmiary [data-rozmiar="5"]');
+  // 5 × 5: robot na dole w środku patrzy w górę, skarb na górze w środku
+  if (!(await status()).includes("1 karta")) bledy.push(`edytor: nowa plansza „${await status()}”`);
+  await narzedzie("#"); await dotknij(2, 2);
+  if (!(await status()).includes("Najlepsze rozwiązanie: 6 kart")) bledy.push(`edytor: z klockiem „${await status()}”`);
+  await narzedzie("L"); await dotknij(2, 1); await dotknij(2, 3); await dotknij(2, 0); await dotknij(2, 4);
+  if (!(await status()).includes("Robot nie da rady zebrać wszystkich skarbów")) bledy.push(`edytor: mur z lawy „${await status()}”`);
+  await narzedzie("K"); await dotknij(2, 2);
+  if (!(await status()).includes("Najlepsze rozwiązanie: 3 karty")) bledy.push(`edytor: kałuża „${await status()}”`);
+  await narzedzie("^"); await dotknij(4, 2);
+  const obrot = await page.evaluate(() => JSON.parse(localStorage.getItem("rip-moje-plansze"))[0].d.r[4]);
+  if (obrot !== "..>..") bledy.push(`edytor: robot po dotknięciu ma patrzeć w prawo, jest ${obrot}`);
+  await dotknij(4, 2); await dotknij(4, 2); await dotknij(4, 2);
+  await page.fill("#edSlowo", "kot");
+  if (!(await status()).includes("litera K")) bledy.push(`edytor: słowo bez liter „${await status()}”`);
+  await narzedzie("k"); await dotknij(3, 0); await dotknij(1, 0); await dotknij(0, 1);
+  await narzedzie("3"); await dotknij(4, 4); await dotknij(4, 4);
+  const st = await status();
+  if (!/Da się przejść! Najlepsze rozwiązanie: \d+ kart/.test(st)) bledy.push(`edytor: słowo i monety „${st}”`);
+  const plansza = await page.evaluate(() => JSON.parse(localStorage.getItem("rip-moje-plansze"))[0].d);
+  if (plansza.r.join("/") !== ".t*../o..../LLKLL/k..../..^.4" || plansza.w !== "KOT") bledy.push(`edytor: zapisana plansza ${JSON.stringify(plansza)}`);
+  await page.click("#edGraj");
+  await page.waitForFunction(() => window.RobotGra.stan.gra && window.RobotGra.stan.gra.wlasna);
+  const moja = await page.evaluate(() => { const g = window.RobotGra.stan.gra; return { najlepiej: g.najlepiej, rozw: g.rozwiazanie, suma: g.suma, slowo: g.slowo, akcje: !document.getElementById("mojaAkcje").hidden }; });
+  if (moja.suma !== 4 || moja.slowo !== "KOT" || !moja.akcje) bledy.push(`edytor: gra na własnej planszy ${JSON.stringify(moja)}`);
+  await page.evaluate((r) => window.RobotGra.ustawProgram(r), moja.rozw);
+  await page.click("#start");
+  await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+  await page.waitForTimeout(5);
+  const wm = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, gw: document.getElementById("brawoGw").textContent, k: document.getElementById("komunikat").textContent }));
+  if (!wm.brawo || wm.gw !== "★★★") bledy.push(`edytor: własna plansza bez BRAWO ★★★ (${wm.k} ${wm.gw})`);
+  await page.click("#nastepna");
+  await page.waitForFunction(() => !document.getElementById("ekranStart").hidden);
+  const lista = await page.evaluate(() => ({ start: !document.getElementById("ekranStart").hidden, kafle: document.querySelectorAll("#mojeLista .kafel").length, gw: document.querySelector("#mojeLista .pkt") && document.querySelector("#mojeLista .pkt").textContent }));
+  if (!lista.start || lista.kafle !== 1 || lista.gw !== "★★★") bledy.push(`edytor: lista po BRAWO ${JSON.stringify(lista)}`);
+  // link: cała plansza w adresie, wklejony na stronie startowej otwiera tę samą grę
+  await page.click('#mojeLista [data-edytuj]');
+  await page.click("#edLink");
+  const link = await page.inputValue("#edLinkPole");
+  await page.evaluate(() => { location.hash = ""; });
+  await page.fill("#mojeKod", link);
+  await page.click("#mojeOtworz");
+  await page.waitForFunction(() => window.RobotGra.stan.gra && window.RobotGra.stan.gra.wlasna);
+  const zLinku = await page.evaluate(() => ({ p: window.RobotGra.stan.gra.plansza.join("/"), n: window.RobotGra.stan.gra.najlepiej, h: location.hash, przycisk: document.getElementById("mojaEdytuj").textContent }));
+  if (zLinku.p !== ". t * . ./o . . . ./L L K L L/k . . . ./. . ^ . 4" || zLinku.n !== moja.najlepiej || !zLinku.h.startsWith("#plansza-") || zLinku.przycisk !== "Zapisz u mnie i edytuj") bledy.push(`edytor: plansza z linku ${JSON.stringify(zLinku)}`);
+  await page.evaluate(() => { location.hash = "plansza-zepsuty"; });
+  await page.waitForFunction(() => !document.getElementById("ekranStart").hidden);
+  // usuwanie: dwa dotknięcia
+  await page.click('#mojeLista [data-edytuj]');
+  await page.click("#edUsun"); await page.click("#edUsun");
+  await page.waitForFunction(() => !document.getElementById("ekranStart").hidden);
+  if (await page.evaluate(() => document.querySelectorAll("#mojeLista .kafel").length)) bledy.push("edytor: plansza nie zniknęła po usunięciu");
+  console.log("Edytor plansz: sprawdzony");
   if (bledy.length) { console.log(bledy.join("\n")); process.exitCode = 1; }
   await browser.close();
 })();

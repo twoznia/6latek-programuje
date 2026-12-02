@@ -372,10 +372,10 @@
     przerwij();
     if (gra.dwa === undefined) gra.dwa = maDwaRoboty(gra);
     stan.gra = gra; stan.obszary = { program: [], przepis: [] }; stan.obszar = "program"; stan.wybrana = { program: -1, przepis: -1 }; stan.kursor = { program: null, przepis: null };
-    if (!gra.przyklad && !gra.freestyle) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
-    $("ekranStart").hidden = true; $("ekranGra").hidden = false; $("doListy").hidden = false; document.body.classList.add("w-grze");
+    if (!gra.przyklad && !gra.freestyle && !gra.wlasna) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
+    $("ekranStart").hidden = true; $("ekranEdytor").hidden = true; $("ekranGra").hidden = false; $("doListy").hidden = false; document.body.classList.add("w-grze");
     stan.N = 0; stan.M = 0;
-    $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : gra.freestyle ? "Free Style " + gra.size + " × " + gra.size + ": rysuj robotem" : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
+    $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : gra.wlasna ? "Moja plansza: " + gra.tytul + " (" + gra.size + " × " + gra.size + ")" : gra.freestyle ? "Free Style " + gra.size + " × " + gra.size + ": rysuj robotem" : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
     $("graOpis").textContent = gra.opis;
     $("rozw").hidden = true;
     stan.nieudane = 0; stan.pomoc = false; $("pokazRozw").hidden = true;
@@ -387,6 +387,7 @@
     naStart();
     rysujProgram();
     komunikat("", "");
+    if (window.Edytor) window.Edytor.poOtwarciu(gra);
     window.scrollTo(0, 0);
   }
   function tokenZDanych(c) {
@@ -1040,6 +1041,7 @@
   function nastepna() {
     $("brawo").hidden = true;
     if (stan.gra.przyklad) { wrocZPrzykladu(); return; }
+    if (stan.gra.wlasna) { location.hash = ""; return; } // własna plansza: wracamy do listy „Moje plansze”
     var i = GRY.indexOf(stan.gra), nast = GRY[i + 1];
     if (nast && nast.size === stan.gra.size && nast.poziom === stan.gra.poziom) location.hash = "gra-" + nast.id;
     else location.hash = "";
@@ -1147,8 +1149,8 @@
   function wyprobuj(id, poziom) {
     var g = stan.gra && !stan.gra.przyklad ? stan.gra : null;
     if (!stan.gra || !stan.gra.przyklad) {
-      stan.schowek = g ? { id: g.id, obszary: stan.obszary, wybrana: stan.wybrana, kursor: stan.kursor, obszar: stan.obszar, hash: g.freestyle ? g.id : "gra-" + g.id, poziom: poziom, pomoc: false }
-                       : { id: null, hash: "", poziom: poziom, pomoc: false };
+      stan.schowek = g ? { id: g.id, obszary: stan.obszary, wybrana: stan.wybrana, kursor: stan.kursor, obszar: stan.obszar, hash: g.hash || (g.freestyle ? g.id : "gra-" + g.id), poziom: poziom, pomoc: false }
+                       : { id: null, hash: window.Edytor && window.Edytor.otwarty() ? location.hash.slice(1) : "", poziom: poziom, pomoc: false };
     } else if (stan.schowek) stan.schowek.poziom = poziom;
     zamknijPomoc();
     if (location.hash === "#przyklad-" + id) otworzPrzyklad(PRZYKLADY[id]);
@@ -1164,11 +1166,18 @@
   // ---------- ekrany i nawigacja ----------
   function pokazStart() {
     przerwij(); stan.gra = null;
-    $("ekranStart").hidden = false; $("ekranGra").hidden = true; $("doListy").hidden = true; document.body.classList.remove("w-grze"); $("brawo").hidden = true;
+    $("ekranStart").hidden = false; $("ekranGra").hidden = true; $("ekranEdytor").hidden = true; $("doListy").hidden = true; document.body.classList.remove("w-grze"); $("brawo").hidden = true;
     rysujListe();
+    if (window.Edytor) window.Edytor.naStart();
   }
   function trasa() {
     var h = location.hash.replace("#", "");
+    // edytor własnych plansz (gra/edytor.js): #edytor-…, #moja-…, #plansza-…
+    if (window.Edytor && window.Edytor.trasa(h)) {
+      if (stan.gra) przywrocSchowek(stan.gra);
+      else if (stan.schowek && stan.schowek.id === null && stan.schowek.pomoc) { var pz = stan.schowek.poziom; stan.schowek = null; otworzPomoc(pz); }
+      return;
+    }
     var m = h.match(/^gra-(\d+-\d+(?:-\d+)?)$/), p = h.match(/^przyklad-([a-z0-9-]+)$/), f = h.match(/^free-(\d+)$/);
     if (f && ROZMIARY.indexOf(+f[1]) >= 0 && dozwolony(+f[1])) { var gf = graFree(+f[1]); otworzGre(gf); przywrocSchowek(gf); }
     else if (m) { otworz(m[1]); if (stan.gra) zapiszWybor(); }
@@ -1225,7 +1234,7 @@
       location.hash = "gra-" + pierwsza.id;
     });
     $("nastepna").addEventListener("click", nastepna);
-    $("pomocBtn").addEventListener("click", function () { otworzPomoc(); });
+    $("pomocBtn").addEventListener("click", function () { otworzPomoc(window.Edytor && window.Edytor.otwarty() ? -1 : undefined); });
     $("pomocZamknij").addEventListener("click", zamknijPomoc);
     $("pomoc").addEventListener("click", function (e) {
       if (e.target === $("pomoc")) { zamknijPomoc(); return; }
@@ -1248,9 +1257,12 @@
     }
     trasa();
   }
-  init();
   // do testów: tempo 0 = bez animacji; ustawProgram wkłada rozwiązanie gry do programu
+  // (edytor własnych plansz, gra/edytor.js, używa też rysowania planszy i otwierania gry)
   window.RobotGra = {
+    rysujPlansze: rysujPlansze, rysujPole: rysujPole, rysujKarty: rysujKarty, tokenZDanych: tokenZDanych, otworzGre: otworzGre,
+    przerwij: przerwij, dozwolony: dozwolony, maxLiczba: maxLiczba, ROZMIARY: ROZMIARY, RUCH: RUCH,
+    zamknijGre: function () { przerwij(); stan.gra = null; $("ekranStart").hidden = true; $("ekranGra").hidden = true; $("doListy").hidden = false; $("brawo").hidden = true; document.body.classList.remove("w-grze"); },
     ustawTempo: function (t) { tempo = t; },
     ustawProgram: function (rozw) {
       stan.obszary = { program: rozw.program.map(tokenZDanych), przepis: (rozw.przepis || []).map(tokenZDanych) };
@@ -1261,4 +1273,5 @@
     przyklady: function () { return Object.keys(PRZYKLADY); },
     pomoc: otworzPomoc
   };
+  init();
 })();
