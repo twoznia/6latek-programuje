@@ -1,4 +1,4 @@
-# Plansze 13 × 13 dla starszych, poziom 7 (trudny) (1/2)
+# Plansze 13 × 13, poziom 7 dla starszych (1/2)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -117,7 +117,7 @@ ZRÓB A ×6
 
 ---
 
-# Plansze 13 × 13 dla starszych, poziom 7 (trudny) (2/2)
+# Plansze 13 × 13, poziom 7 dla starszych (2/2)
 
 ### 5. Za róg tyle samo
 Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Warianty pól ?: 1) · · # S · ·; 2) # S · · · ·; 3) · · · · # S. Przepis A musi wołać sam siebie. Najlepiej: 9 kart = ★★★, 10–11 = ★★.

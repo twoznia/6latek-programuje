@@ -229,7 +229,7 @@ POWTÓRZ ×∞
   KONIEC
 KONIEC
 ```
-```rozwiazanie
+```rozwiazanie tekst
 POWTÓRZ ×∞
   JEŚLI SKARB?
     TAK: IDŹ, META
@@ -260,7 +260,7 @@ POWTÓRZ ×∞
 KONIEC
 SKRĘĆ W PRAWO, IDŹ ×2
 ```
-**Rozwiązanie:** Robot dojdzie do prawej ściany i zejdzie 2 pola w dół. Stanie w 4. rzędzie od góry, na 5. polu od lewej. Robot patrzy w dół.
+**Rozwiązanie:** 4. rząd od góry, 5. pole od lewej, patrzy w dół.
 
 ### 28. Gdzie jest kałuża?
 Dorosły kładzie kałużę na jednym polu ?. Robot ją przeskakuje i staje na skarbie.
@@ -282,7 +282,6 @@ POWTÓRZ ×∞
   KONIEC
 KONIEC
 ```
-Po skoku robot zawsze ma jeszcze pole przed skarbem, więc pytanie o skarb go zatrzyma.
 
 ---
 

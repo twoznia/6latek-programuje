@@ -8,14 +8,11 @@ Użycie: python3 narzedzia/druk_starsi.py   (robi to też `make druk`)
 import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLA = {3: "dla 8-latka", 4: "dla 12-latka", 5: "dla początkującego programisty",
-       6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta",
-       9: "", 10: ""}  # 9: W PRZECIWNYM RAZIE, 10: A JEŚLI (krótki tytuł, żeby gry zmieściły się na stronie)
 SLOWO = {"*": "S", ".": "·", "#": "#", "L": "L", "K": "K"}
-WSTEP = ("Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można zagiąć. "
-         "Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie na nich "
-         "jeden z wariantów (czytamy od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). "
-         "Program ma zadziałać w każdym wariancie.")
+WSTEP = ("Kółko to START, trójkąt: tam patrzy Robot. Rozwiązanie na dole karty można zagiąć. "
+         "„Najlepiej: N kart” to najkrótszy znany program (karty poleceń z KONIEC i NIE, bez liczb). "
+         "Pola ?: przed każdą próbą dorosły kładzie jeden z wariantów (od lewej do prawej, z góry na dół; "
+         "S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać zawsze.")
 WSTEP_KOD = ("Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: "
              "wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). "
              "Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. "
@@ -64,7 +61,7 @@ def main():
             stron = (len(lista) + 3) // 4
             out = []
             for s in range(stron):
-                out.append(f"# Plansze {size} × {size} dla starszych, poziom {nr}{f" ({DLA[nr]})" if DLA.get(nr) else ""} ({s + 1}/{stron})\n")
+                out.append(f"# Plansze {size} × {size}, poziom {nr} dla starszych ({s + 1}/{stron})\n")
                 if s == 0:
                     out.append((WSTEP_KOD if nr >= 5 else WSTEP) + "\n")
                 for _, num, title, desc, board, sol, ust in lista[s * 4:(s + 1) * 4]:

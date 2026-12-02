@@ -1,6 +1,6 @@
-# Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (1/4)
+# Plansze 7 × 7, poziom 4 dla starszych (1/4)
 
-Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można zagiąć. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie na nich jeden z wariantów (czytamy od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać w każdym wariancie.
+Kółko to START, trójkąt: tam patrzy Robot. Rozwiązanie na dole karty można zagiąć. „Najlepiej: N kart” to najkrótszy znany program (karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie jeden z wariantów (od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać zawsze.
 
 ### 1. Spirala rośnie
 Każdy bok spirali jest o 1 dłuższy. Na początku N = 1, a po każdym boku N + 1. Zbierz skarby. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
@@ -60,7 +60,7 @@ KONIEC
 ```
 
 ### 4. Licz i wracaj
-Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START. Warianty pól ?: 1) S # · ·; 2) · S # ·; 3) · · S #; 4) · · · S. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
+Licz kroki do skarbu w N, potem wróć: IDŹ ×N. Warianty pól ?: 1) S # · ·; 2) · S # ·; 3) · · S #; 4) · · · S. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 . L . . . L .
 . . . . . . .
@@ -79,7 +79,7 @@ OBRÓĆ SIĘ, IDŹ ×N
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (2/4)
+# Plansze 7 × 7, poziom 4 dla starszych (2/4)
 
 ### 5. Lustro
 Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę. Warianty pól ?: 1) · · S S # ·; 2) · S · · S #; 3) S · · · · S. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
@@ -162,7 +162,7 @@ KONIEC
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (3/4)
+# Plansze 7 × 7, poziom 4 dla starszych (3/4)
 
 ### 9. Fale
 Każda fala jest o 1 wyższa od poprzedniej. Wysokość fali to N. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
@@ -201,7 +201,7 @@ KONIEC
 ```
 
 ### 11. Choinka
-Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
+Zygzak, rzędy coraz dłuższe. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 L L L > * L L
 L L * . * L L
@@ -242,7 +242,7 @@ KONIEC
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (4/4)
+# Plansze 7 × 7, poziom 4 dla starszych (4/4)
 
 ### 13. Zmierz i skręć
 Idź do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Warianty pól ?: 1) · # · S · ·; 2) # · S · · ·; 3) · · · · # S. Najlepiej: 6 kart = ★★★, 7–8 = ★★.

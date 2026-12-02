@@ -1,4 +1,4 @@
-# Plansze 5 × 5 dla starszych, poziom 6 (dla średniego programisty) (1/4)
+# Plansze 5 × 5, poziom 6 dla starszych (1/4)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -84,7 +84,7 @@ ZRÓB A ×1
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 6 (dla średniego programisty) (2/4)
+# Plansze 5 × 5, poziom 6 dla starszych (2/4)
 
 ### 5. Kwadrat jak odległość
 Idź do klocka i licz kroki w N. Potem skręć w lewo i narysuj kwadrat o boku N: ZRÓB A ×N przekazuje N do przepisu. Klocek za każdym razem stoi gdzie indziej. Warianty pól ?: 1) · · · · S S # ·; 2) · · S S · · · #; 3) S S · · · · · ·. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
@@ -169,7 +169,7 @@ ZRÓB A ×1
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 6 (dla średniego programisty) (3/4)
+# Plansze 5 × 5, poziom 6 dla starszych (3/4)
 
 ### 9. Cztery kwadraty
 Przepis A to kwadrat o boku N i skręt w prawo. Cztery kwadraty różnej wielkości wokół START, jak w oknie z poziomu 3. Wróć na START. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
@@ -251,7 +251,7 @@ ZRÓB A ×2
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 6 (dla średniego programisty) (4/4)
+# Plansze 5 × 5, poziom 6 dla starszych (4/4)
 
 ### 13. Róg jak odległość
 Zmierz drogę do klocka. Obróć się i przekaż N do przepisu A: dwa boki po N pól. Warianty pól ?: 1) · · # S · ·; 2) · # · · S ·; 3) # · · · · S. Najlepiej: 10 kart = ★★★, 11–12 = ★★.

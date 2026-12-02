@@ -212,18 +212,7 @@ POWTÓRZ ×∞
   KONIEC
 KONIEC
 ```
-```rozwiazanie
-POWTÓRZ ×∞
-  JEŚLI SKARB?
-    TAK: IDŹ, META
-  KONIEC
-  JEŚLI ŚCIANA?
-    TAK: SKRĘĆ W PRAWO
-    NIE: IDŹ
-  KONIEC
-KONIEC
-```
-Z SKRĘĆ W LEWO robot idzie w górę, wraca w dół, idzie w prawo i dopiero potem w górę do skarbu. Z SKRĘĆ W PRAWO idzie w górę i od razu w prawo.
+**Rozwiązanie:** SKRĘĆ W LEWO zamień na SKRĘĆ W PRAWO. Wtedy robot idzie w górę i od razu w prawo do skarbu.
 
 ---
 
@@ -337,7 +326,7 @@ KONIEC
 # Plansze 9 × 9, poziom 3, zestaw B (4/4)
 
 ### 29. Lawa czy kałuża?
-Dorosły rzuca monetą dla każdego pola ?: orzeł to lawa, reszka to kałuża. Jeden program na 4 ułożenia.
+Moneta dla każdego pola ?: orzeł to lawa, reszka to kałuża. Jeden program na 4 ułożenia.
 ```plansza
 . . . . * . . . .
 . . . . . . . . .
@@ -363,7 +352,6 @@ POWTÓRZ ×∞
   KONIEC
 KONIEC
 ```
-Lawę robot obchodzi z prawej strony, a kałużę przeskakuje. Za każdym razem wraca na swoją drogę 2 pola dalej.
 
 ### 30. Znajdź błąd: złe pytanie
 Robot miał stanąć przed lawą i skręcić do skarbu, ale wszedł na lawę. Co zmienić?
@@ -387,7 +375,7 @@ POWTÓRZ ×∞
 KONIEC
 SKRĘĆ W PRAWO, IDŹ ×6
 ```
-```rozwiazanie
+```rozwiazanie tekst
 POWTÓRZ ×∞
   JEŚLI LAWA?
     TAK: STOP
@@ -419,10 +407,10 @@ POWTÓRZ ×6
   KONIEC
 KONIEC
 ```
-**Rozwiązanie:** Robot skręci 2 razy. Stanie w prawym górnym rogu, w 1. rzędzie od góry, na 9. polu od lewej. Robot patrzy w dół.
+**Rozwiązanie:** 2 razy. Stanie w prawym górnym rogu i patrzy w dół.
 
 ### 32. Dookoła planszy po skarby
-Dorosły kładzie skarby na kilku polach ?. Robot idzie przy ścianach dookoła, aż zobaczy lawę.
+Dorosły kładzie skarby na polach ?. Robot idzie dookoła przy ścianach, aż zobaczy lawę.
 ```plansza
 . . . . ? . . . ?
 . . . . . . . . .
@@ -445,4 +433,3 @@ POWTÓRZ ×∞
   KONIEC
 KONIEC
 ```
-Robot obchodzi całą planszę i zbiera każdy skarb po drodze. Lawa przy starcie kończy program.

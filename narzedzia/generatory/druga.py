@@ -156,7 +156,7 @@ def poziom4(n):
     p = f"{ustaw(n - 1)}\nDOPÓKI N > 0?\n  IDŹ ×N, SKRĘĆ W PRAWO, N − 1\nKONIEC"
     out.append(stala(10, "Ślimak", f"Pierwszy bok ma {n - 1} pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0.", n, n - 1, 0, "^", p))
     p = f"N = 1\nPOWTÓRZ ×{m}\n  IDŹ ×N, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W PRAWO, N + 1\n  IDŹ ×N, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W LEWO, N + 1\nKONIEC"
-    out.append(stala(11, "Choinka", "Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka.", n, 0, c, ">", p, lawa=1.0, seed=n + 11))
+    out.append(stala(11, "Choinka", "Zygzak, rzędy coraz dłuższe.", n, 0, c, ">", p, lawa=1.0, seed=n + 11))
     p = f"{ustaw(n - 1)}\nDOPÓKI N > 0?\n  POWTÓRZ ×4\n    IDŹ ×N, SKRĘĆ W PRAWO\n  KONIEC\n  IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, N − 2\nKONIEC"
     out.append(stala(12, "Kwadrat w kwadracie", "Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy.", n, n - 1, 0, "^", p))
     out.append(f"### Zestaw D: Zmierz i użyj\n{KART4}")

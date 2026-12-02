@@ -68,7 +68,7 @@ for n in (5, 7, 9):
     else:
         pl = "\n".join(" ".join("?" if (y <= 4 and x == 4) else "^" if (y, x) == (5, 4) else ("L" if (y in (2, 6) and x in (2, 6)) else ".") for x in range(9)) for y in range(9))
         w = "...#* .#*.. *...."
-    out.append(blok(4, "Licz i wracaj", "Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START.", pl, f"najlepiej: 6\nwarianty: {w}", LICZ))
+    out.append(blok(4, "Licz i wracaj", "Licz kroki do skarbu w N, potem wróć: IDŹ ×N.", pl, f"najlepiej: 6\nwarianty: {w}", LICZ))
     out.append("### Zestaw B: Licznik\nkarty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −\npytania: WOLNE?, NIE ŚCIANA?, NIE SKARB?, SKARB?, KAŁUŻA?, N > 0?, N = 0?\n")
     # 5 lustro
     if n == 5:

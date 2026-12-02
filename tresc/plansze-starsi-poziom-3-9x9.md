@@ -1,6 +1,6 @@
-# Plansze 9 × 9 dla starszych, poziom 3 (dla 8-latka) (1/4)
+# Plansze 9 × 9, poziom 3 dla starszych (1/4)
 
-Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można zagiąć. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie na nich jeden z wariantów (czytamy od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać w każdym wariancie.
+Kółko to START, trójkąt: tam patrzy Robot. Rozwiązanie na dole karty można zagiąć. „Najlepiej: N kart” to najkrótszy znany program (karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie jeden z wariantów (od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać zawsze.
 
 ### 1. Wielki diament
 Cztery schodki w każdą stronę. Zbierz skarby i wróć na START. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
@@ -92,7 +92,7 @@ KONIEC
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 3 (dla 8-latka) (2/4)
+# Plansze 9 × 9, poziom 3 dla starszych (2/4)
 
 ### 5. Dwa skarby w korytarzu
 Zbierz dwa skarby i wróć na START. Za każdym razem leżą gdzie indziej. Warianty pól ?: 1) · S · · · S · ·; 2) S · · · · · · S; 3) · · · S S · · ·; 4) · · S · · · S ·. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
@@ -198,7 +198,7 @@ KONIEC
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 3 (dla 8-latka) (3/4)
+# Plansze 9 × 9, poziom 3 dla starszych (3/4)
 
 ### 9. Plus
 Cztery ramiona po 4 pola. Na końcu każdego ramienia obróć się i wróć do środka. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
@@ -286,7 +286,7 @@ KONIEC
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 3 (dla 8-latka) (4/4)
+# Plansze 9 × 9, poziom 3 dla starszych (4/4)
 
 ### 13. Do klocka i w prawo
 Idź, dopóki jest wolne, skręć w prawo i znowu idź, dopóki jest wolne. Klocki za każdym razem stoją gdzie indziej. Warianty pól ?: 1) · # · # · S · · ·; 2) · · # · · · · # S; 3) # · · · # · S · ·. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
