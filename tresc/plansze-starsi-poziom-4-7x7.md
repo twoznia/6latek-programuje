@@ -1,9 +1,9 @@
 # Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (1/4)
 
-Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można przed grą zagiąć. „Masz tylko N kart” liczy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. Pola ?: dorosły przed każdą próbą kładzie na nich to, co podaje jeden z wariantów (pola ? czytamy jak książkę: od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać w każdym wariancie.
+Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można zagiąć. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie na nich jeden z wariantów (czytamy od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać w każdym wariancie.
 
 ### 1. Spirala rośnie
-Każdy bok spirali jest o 1 dłuższy. Na początku N = 1, a po każdym boku N + 1. Zbierz skarby. Masz tylko 6 kart.
+Każdy bok spirali jest o 1 dłuższy. Na początku N = 1, a po każdym boku N + 1. Zbierz skarby. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 . * L . L . .
 L . . L . L L
@@ -21,7 +21,7 @@ KONIEC
 ```
 
 ### 2. Schody coraz wyższe
-Każdy schodek jest o 1 wyższy i o 1 szerszy od poprzedniego. Masz tylko 8 kart.
+Każdy schodek jest o 1 wyższy i o 1 szerszy od poprzedniego. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 L . L * . . *
 . L L . . L .
@@ -39,7 +39,7 @@ KONIEC
 ```
 
 ### 3. Kwadraty coraz większe
-Wszystkie kwadraty zaczynają się w rogu START, a każdy jest o 1 większy. Masz tylko 8 kart.
+Wszystkie kwadraty zaczynają się w rogu START, a każdy jest o 1 większy. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 . . . . . . *
 . . . . . * .
@@ -60,7 +60,7 @@ KONIEC
 ```
 
 ### 4. Licz i wracaj
-Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START. Masz tylko 6 kart. Warianty pól ?: 1) S # · ·; 2) · S # ·; 3) · · S #; 4) · · · S.
+Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START. Warianty pól ?: 1) S # · ·; 2) · S # ·; 3) · · S #; 4) · · · S. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 . L . . . L .
 . . . . . . .
@@ -82,7 +82,7 @@ OBRÓĆ SIĘ, IDŹ ×N
 # Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (2/4)
 
 ### 5. Lustro
-Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę. Masz tylko 7 kart. Warianty pól ?: 1) · · S S # ·; 2) · S · · S #; 3) S · · · · S.
+Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę. Warianty pól ?: 1) · · S S # ·; 2) · S · · S #; 3) S · · · · S. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
 ```plansza
 . . . L . . .
 . . . . . . .
@@ -100,7 +100,7 @@ OBRÓĆ SIĘ, IDŹ ×N, IDŹ ×N
 ```
 
 ### 6. Policz skarby
-Idź do końca rzędu i licz skarby w N. Ostatni skarb leży nad końcem rzędu, dokładnie N pól w górę. Masz tylko 9 kart. Warianty pól ?: 1) · · · · S · · S · · ·; 2) · · · S · · S · · S ·; 3) · · S · · S · S · · S; 4) S · · · · S S · S S S.
+Idź do końca rzędu i licz skarby w N. Ostatni skarb leży nad końcem rzędu, dokładnie N pól w górę. Warianty pól ?: 1) · · · · S · · S · · ·; 2) · · · S · · S · · S ·; 3) · · S · · S · S · · S; 4) S · · · · S S · S S S. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
 ```plansza
 . . . . . . .
 . . L . . . ?
@@ -122,7 +122,7 @@ SKRĘĆ W LEWO, IDŹ ×N
 ```
 
 ### 7. Schody coraz niższe
-Pierwszy schodek jest najwyższy, a każdy następny o 1 niższy. Pętla DOPÓKI N > 0? kończy się sama, gdy N spadnie do zera. Masz tylko 8 kart.
+Pierwszy schodek jest najwyższy, a każdy następny o 1 niższy. Pętla DOPÓKI N > 0? kończy się sama, gdy N spadnie do zera. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 L . * * . . L
 L * * . . . .
@@ -140,7 +140,7 @@ KONIEC
 ```
 
 ### 8. Spirala do środka
-Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku. Masz tylko 8 kart.
+Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 . . . . . . *
 . * . . . . .
@@ -165,7 +165,7 @@ KONIEC
 # Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (3/4)
 
 ### 9. Fale
-Każda fala jest o 1 wyższa od poprzedniej. Wysokość fali to N. Masz tylko 12 kart.
+Każda fala jest o 1 wyższa od poprzedniej. Wysokość fali to N. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -183,7 +183,7 @@ KONIEC
 ```
 
 ### 10. Ślimak
-Pierwszy bok ma 6 pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0. Masz tylko 6 kart.
+Pierwszy bok ma 6 pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 * . . . . * .
 . . . . . . .
@@ -201,7 +201,7 @@ KONIEC
 ```
 
 ### 11. Choinka
-Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka. Masz tylko 13 kart.
+Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 L L L > * L L
 L L * . * L L
@@ -220,7 +220,7 @@ KONIEC
 ```
 
 ### 12. Kwadrat w kwadracie
-Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Masz tylko 12 kart.
+Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 * . . . . . *
 . * . . . * .
@@ -245,7 +245,7 @@ KONIEC
 # Plansze 7 × 7 dla starszych, poziom 4 (dla 12-latka) (4/4)
 
 ### 13. Zmierz i skręć
-Idź do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Masz tylko 6 kart. Warianty pól ?: 1) · # · S · ·; 2) # · S · · ·; 3) · · · · # S.
+Idź do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Warianty pól ?: 1) · # · S · ·; 2) # · S · · ·; 3) · · · · # S. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 . . . . . . .
 ? . . . . . .
@@ -264,7 +264,7 @@ IDŹ ×N
 ```
 
 ### 14. Zejdź po schodach
-Wejdź na górę do klocka i licz piętra. Potem zejdź po tylu schodkach, ile było pięter. Masz tylko 12 kart. Warianty pól ?: 1) · # · · S ·; 2) · · # S · ·; 3) # · · · · S.
+Wejdź na górę do klocka i licz piętra. Potem zejdź po tylu schodkach, ile było pięter. Warianty pól ?: 1) · # · · S ·; 2) · · # S · ·; 3) # · · · · S. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 ? . . . . . .
 ? . . . . . .
@@ -285,7 +285,7 @@ KONIEC
 ```
 
 ### 15. Skarb i wieża
-Licz kroki do pierwszego skarbu. Drugi skarb leży nad nim, tyle pól w górę, ile było kroków. Masz tylko 7 kart. Warianty pól ?: 1) · · S S · ·; 2) · S · · S ·; 3) S · · · · S.
+Licz kroki do pierwszego skarbu. Drugi skarb leży nad nim, tyle pól w górę, ile było kroków. Warianty pól ?: 1) · · S S · ·; 2) · S · · S ·; 3) S · · · · S. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
 ```plansza
 . . . . . . .
 . . . . . . ?
@@ -304,7 +304,7 @@ IDŹ ×N
 ```
 
 ### 16. Połowa drogi
-Idź do klocka i licz kroki. Wróć, ale tylko w połowę drogi: za każdy krok odejmij 2. Masz tylko 9 kart. Warianty pól ?: 1) · S · # ·; 2) · S · · #; 3) S · # · ·.
+Idź do klocka i licz kroki. Wróć, ale tylko w połowę drogi: za każdy krok odejmij 2. Warianty pól ?: 1) · S · # ·; 2) · S · · #; 3) S · # · ·. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
 ```plansza
 . . . . . . .
 . . . . . . .

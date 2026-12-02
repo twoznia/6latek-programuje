@@ -11,7 +11,7 @@ const path = require("path");
   await page.goto(url);
   // TYLKO=9-,10- sprawdza tylko gry, których numer zaczyna się od podanych przedrostków
   const tylko = (process.env.TYLKO || "").split(",").filter(Boolean);
-  const gry = (await page.evaluate(() => window.GRY.map((g) => ({ id: g.id, rozw: g.rozwiazanie, w: (g.warianty || []).length }))))
+  const gry = (await page.evaluate(() => window.GRY.map((g) => ({ id: g.id, rozw: g.rozwiazanie, w: (g.warianty || []).length, najlepiej: g.najlepiej, poziom: g.poziom }))))
     .filter((g) => !tylko.length || tylko.some((t) => g.id.startsWith(t)));
   await page.evaluate(() => window.RobotGra.ustawTempo(0));
   let ok = 0;
@@ -27,11 +27,36 @@ const path = require("path");
     await page.click("#start");
     await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
     await page.waitForTimeout(5);
-    const wynik = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent }));
+    const wynik = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, gw: document.getElementById("brawoGw").textContent }));
     if (wynik.brawo) ok++; else bledy.push(`${g.id}: ${wynik.k}`);
+    // gra z „najlepiej: N”: rozwiązanie ma dokładnie N kart i dostaje 3 gwiazdki
+    if (g.najlepiej && wynik.brawo && wynik.gw !== "★★★") bledy.push(`${g.id}: rozwiązanie dostało ${wynik.gw}, a ma być ★★★`);
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`OK ${ok} z ${gry.length}`);
+  // gwiazdki: dłuższy program też wygrywa. +1 i +2 karty to ★★☆, +3 i więcej to ★☆☆.
+  // Karty dokładamy przyciskami (tak jak dziecko), więc nie ma już limitu, który by je blokował.
+  const doGwiazdek = [1, 2, 3, 5].map((p) => gry.find((g) => g.poziom === p && g.najlepiej && !g.w && !g.rozw.przepis)).filter(Boolean);
+  for (const g of doGwiazdek) {
+    await page.evaluate((id) => { location.hash = "gra-" + id; }, g.id);
+    await page.waitForFunction((id) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === id, g.id);
+    for (const [dodatek, oczek] of [[1, "★★☆"], [2, "★★☆"], [3, "★☆☆"], [6, "★☆☆"]]) {
+      await page.evaluate((r) => window.RobotGra.ustawProgram(r), g.rozw);
+      // obrót w miejscu na końcu programu nie zmienia tego, gdzie robot stoi
+      for (let i = 0; i < dodatek; i++) await page.click('#karty .karta[data-k="SKRĘĆ W PRAWO"]');
+      const licznik = await page.evaluate(() => document.getElementById("licznik").textContent);
+      if (!licznik.includes(`Karty: ${g.najlepiej + dodatek} · najlepiej ${g.najlepiej}`)) bledy.push(`${g.id}: licznik „${licznik}”`);
+      await page.click("#start");
+      await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+      await page.waitForTimeout(5);
+      const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, gw: document.getElementById("brawoGw").textContent, t: document.getElementById("brawoTekst").textContent }));
+      if (!w.brawo) bledy.push(`${g.id} +${dodatek} karty: brak BRAWO (${w.k})`);
+      else if (w.gw !== oczek) bledy.push(`${g.id} +${dodatek} karty: ${w.gw}, a ma być ${oczek}`);
+      else if (!w.t.includes(`Najlepsze rozwiązanie ma ${g.najlepiej}`)) bledy.push(`${g.id} +${dodatek} karty: brak podpowiedzi „${w.t}”`);
+      await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+    }
+  }
+  console.log(`Gwiazdki za dłuższe programy: sprawdzone ${doGwiazdek.length} gry`);
   // przykłady z pomocy (gra/pomoc.js): „Wypróbuj” wkłada gotowy program, START musi dać BRAWO
   const przyklady = await page.evaluate(() => window.RobotGra.przyklady());
   let okP = 0;
@@ -68,6 +93,36 @@ const path = require("path");
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`Złe programy (litery, monety, W PRZECIWNYM RAZIE): sprawdzone ${zle.length}`);
+  // Free Style: pusta plansza w każdym rozmiarze, program rysuje trasę, bez BRAWO i bez rozwiązania
+  const wolne = [
+    { r: 5, karty: 4, program: [["POWTÓRZ", 4], ["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1]], kreski: 8 },
+    { r: 7, karty: 5, program: [["POWTÓRZ", 4], ["IDŹ", 3], ["SKRĘĆ W LEWO", 1], ["KONIEC", 1]], kreski: 12 },
+    { r: 9, karty: 7, program: [["POWTÓRZ", 2], ["JEŚLI", "WOLNE?"], ["IDŹ", 4], ["NIE", 1], ["OBRÓĆ SIĘ", 1], ["KONIEC", 1], ["KONIEC", 1]], kreski: 4 },
+    { r: 11, karty: 11, program: [["N =", 1], ["POWTÓRZ", 9], ["IDŹ", "N"], ["SKRĘĆ W PRAWO", 1], ["N +", 1], ["KONIEC", 1]], kreski: 45 },
+    { r: 13, karty: 15, program: [["N =", 12], ["M =", 0], ["DOPÓKI", "N > M?"], ["IDŹ", 1], ["SKRĘĆ W PRAWO", 1], ["M +", 1], ["KONIEC", 1]], kreski: 12 },
+  ];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const f of wolne) {
+    await page.evaluate((r) => { location.hash = "free-" + r; }, f.r);
+    await page.waitForFunction((r) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === "free-" + r, f.r);
+    const ile = await page.evaluate(() => document.querySelectorAll("#karty .karta").length);
+    if (ile !== f.karty) bledy.push(`Free Style ${f.r}: ${ile} kart, a ma być ${f.karty}`);
+    await page.evaluate((p) => window.RobotGra.ustawProgram({ program: p }), f.program);
+    await page.click("#start");
+    await page.waitForFunction(() => !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, n: window.RobotGra.stan.trasa.length }));
+    if (w.brawo || w.k.indexOf("Gotowe") < 0 || w.n !== f.kreski) bledy.push(`Free Style ${f.r}: ${w.brawo ? "BRAWO" : w.k} (kreski ${w.n}, ma być ${f.kreski})`);
+  }
+  // wyjście za brzeg: komunikat, ale bez żarówki z rozwiązaniem
+  await page.evaluate(() => { location.hash = "free-5"; });
+  await page.evaluate(() => window.RobotGra.ustawProgram({ program: [["IDŹ", 6]] }));
+  for (let i = 0; i < 2; i++) {
+    await page.click("#start");
+    await page.waitForFunction(() => !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+  }
+  const brzeg = await page.evaluate(() => ({ k: document.getElementById("komunikat").textContent, rozw: !document.getElementById("pokazRozw").hidden }));
+  if (brzeg.k.indexOf("kończy się plansza") < 0 || brzeg.rozw) bledy.push(`Free Style brzeg: ${brzeg.k}${brzeg.rozw ? " (widać rozwiązanie)" : ""}`);
+  console.log(`Free Style: sprawdzone ${wolne.length} plansz`);
   if (bledy.length) { console.log(bledy.join("\n")); process.exitCode = 1; }
   await browser.close();
 })();

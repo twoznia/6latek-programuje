@@ -1,5 +1,5 @@
 // Robot i Programista - wersja online (poziomy 1-10). Dane gier: gra/gry.js (window.GRY).
-// Poziom 2: pętla POWTÓRZ…KONIEC, klucze (@) i drzwi (D), monety 1-6 z sumą, limit kart,
+// Poziom 2: pętla POWTÓRZ…KONIEC, klucze (@) i drzwi (D), monety 1-6 z sumą, najlepsze rozwiązanie (1-3 gwiazdki),
 // pytanie JEŚLI…NIE…KONIEC z polami ? (warianty planszy) i przepis A z kartą ZRÓB A.
 // Poziom 3+: DOPÓKI…KONIEC, zmienna N (N =, N +, N −, liczba N w okienku), pytania złożone
 // (NIE, I, LUB, czujniki w lewo i w prawo), przepis z parametrem, rekurencja i META.
@@ -54,6 +54,10 @@
   var DXY = { "^": [-1, 0], ">": [0, 1], "v": [1, 0], "<": [0, -1] };
   var S = 20, O = 4; // rozmiar pola w SVG i margines
   var MAX = 30, MAX_KROKOW = 600;
+  // Free Style: dłuższe programy i więcej kroków, bo rysunek może być duży
+  function wolny() { return !!(stan.gra && stan.gra.freestyle); }
+  function maxKart() { return wolny() ? 40 : MAX; }
+  function maxKrokow() { return wolny() ? 2000 : MAX_KROKOW; }
   var OTWIERA = { "POWTÓRZ": 1, "JEŚLI": 1, "DOPÓKI": 1 };
   var Z_PYTANIEM = { "JEŚLI": 1, "A JEŚLI": 1, "DOPÓKI": 1 };
   var ZMIENNA = { "N =": 1, "N +": 1, "N −": 1, "M =": 1, "M +": 1, "M −": 1 };
@@ -65,11 +69,34 @@
     4: "Dla 12-latka: zmienna N. Robot pamięta liczbę N, może ją zmieniać i używać w okienku karty (IDŹ ×N).",
     5: "Dla początkującego programisty: pytania złożone (NIE, I, LUB), czujniki w lewo i w prawo oraz labirynty, które za każdym razem są inne.",
     6: "Dla średniego programisty: przepis z parametrem (ZRÓB A ×3 daje N = 3 w przepisie) i pętle z licznikiem.",
-    7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy z limitem kart.",
+    7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy w jak najmniejszej liczbie kart.",
     8: "Dla eksperta: dwie zmienne N i M oraz naprawdę złożone pytania, np. (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?).",
     9: "JEŚLI i W PRZECIWNYM RAZIE: gdy odpowiedź to TAK, robot robi karty po JEŚLI, a gdy NIE, karty po W PRZECIWNYM RAZIE. Pola ? są za każdym razem inne.",
     10: "A JEŚLI: kilka pytań po kolei w jednym JEŚLI. Robot robi tylko pierwszą gałąź z odpowiedzią TAK, a gdy wszędzie jest NIE, gałąź W PRZECIWNYM RAZIE."
   };
+
+  // ---------- Free Style: pusta plansza do rysowania (bez ścian, lawy, skarbów i punktów) ----------
+  // Karty rosną z planszą, tak jak w poziomach: 5 × 5 = ruchy (poziom 1), 7 × 7 + POWTÓRZ (poziom 2),
+  // 9 × 9 + JEŚLI i przepis A (poziom 2), 11 × 11 + DOPÓKI i zmienna N (poziomy 3–4),
+  // 13 × 13 + druga zmienna M, pytania złożone, META i rekurencja (poziomy 5–8).
+  var RUCHY = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ"];
+  var FREE = {
+    5: { karty: RUCHY, nowe: "Karty: IDŹ, SKRĘĆ i OBRÓĆ SIĘ." },
+    7: { karty: RUCHY.concat(["POWTÓRZ"]), nowe: "Nowa karta: pętla POWTÓRZ." },
+    9: { karty: RUCHY.concat(["POWTÓRZ", "JEŚLI", "ZRÓB A"]), pytania: ["WOLNE?", "ŚCIANA?"], nowe: "Nowe karty: JEŚLI i przepis A." },
+    11: { karty: RUCHY.concat(["POWTÓRZ", "DOPÓKI", "JEŚLI", "ZRÓB A", "N =", "N +", "N −"]),
+      pytania: ["WOLNE?", "ŚCIANA?", "WOLNE W LEWO?", "WOLNE W PRAWO?", "N > 0?", "N = 0?"], nowe: "Nowe karty: pętla DOPÓKI i zmienna N." },
+    13: { karty: RUCHY.concat(["POWTÓRZ", "DOPÓKI", "JEŚLI", "ZRÓB A", "META", "N =", "N +", "N −", "M =", "M +", "M −"]), rekurencja: true,
+      pytania: ["WOLNE?", "ŚCIANA?", "WOLNE W LEWO?", "WOLNE W PRAWO?", "N > 0?", "N = 0?", "M > 0?", "M = 0?", "N = M?", "N > M?", "N < M?", "WOLNE? I N > 0?", "NIE WOLNE? LUB N = 0?"],
+      nowe: "Nowe karty: druga zmienna M, META, pytania złożone i przepis A, który może wołać sam siebie." }
+  };
+  var FREE_KROTKO = { 5: "ruchy", 7: "+ pętla", 9: "+ JEŚLI, przepis", 11: "+ DOPÓKI, N", 13: "+ M, rekurencja" };
+  function graFree(r) {
+    var f = FREE[r], s = Math.floor(r / 2), rows = [];
+    for (var y = 0; y < r; y++) { var w = []; for (var x = 0; x < r; x++) w.push(y === s && x === s ? "^" : "."); rows.push(w.join(" ")); }
+    return { id: "free-" + r, freestyle: true, poziom: 0, size: r, nr: 0, tytul: "Free Style", plansza: rows, karty: f.karty, pytania: f.pytania, rekurencja: !!f.rekurencja,
+      opis: "Pusta plansza bez ścian i lawy. Ułóż dowolny program, a robot narysuje swoją trasę. " + f.nowe, rozwiazanie: { program: [] } };
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   var stan = {
@@ -82,6 +109,15 @@
   function zapiszGw(id) {
     var g = wczytajGw(); if (g.indexOf(id) < 0) g.push(id);
     try { localStorage.setItem("rip-gwiazdki", JSON.stringify(g)); } catch (e) { /* bez zapisu */ }
+  }
+  // Gry z „najlepiej: N”: 3 gwiazdki za N kart (albo mniej), 2 za 1-2 karty więcej, 1 za więcej.
+  function punkty(g, n) { return !g.najlepiej ? 0 : n <= g.najlepiej ? 3 : n <= g.najlepiej + 2 ? 2 : 1; }
+  function gwiazdki(p) { return "★★★".slice(0, p) + "☆☆☆".slice(0, 3 - p); }
+  function wczytajPunkty() { try { return JSON.parse(localStorage.getItem("rip-punkty") || "{}") || {}; } catch (e) { return {}; } }
+  function zapiszPunkty(id, p) {
+    var m = wczytajPunkty(); if ((m[id] || 0) >= p) return;
+    m[id] = p;
+    try { localStorage.setItem("rip-punkty", JSON.stringify(m)); } catch (e) { /* bez zapisu */ }
   }
   // ---------- rozmiary plansz (11 × 11 i 13 × 13 tylko na komputerze: szeroki ekran i mysz) ----------
   var ROZMIARY = [5, 7, 9, 11, 13], DUZE = [11, 13];
@@ -216,7 +252,7 @@
   // Każdy ruch robota to odcinek od środka pola do środka pola. Gdy robot znowu idzie
   // tą samą krawędzią (w którąkolwiek stronę), nowy odcinek jest przesunięty w bok:
   // 0, +1, -1, +2, -2, +3, -3 (razy PRZESUN), żeby każde przejście było widać osobno.
-  var PRZESUN = 2.4, KOLOR_TRASY = "#2b6fd6";
+  var PRZESUN = 2.4, KOLOR_TRASY = "#2b6fd6", KOLOR_RYSUNKU = "#e8590c";
   function krawedz(y1, x1, y2, x2) { return y1 < y2 || (y1 === y2 && x1 < x2) ? y1 + "-" + x1 + "-" + y2 + "-" + x2 : y2 + "-" + x2 + "-" + y1 + "-" + x1; }
   function przesuniecie(i) { i = i % 7; return (i % 2 ? 1 : -1) * Math.ceil(i / 2) * PRZESUN; }
   // policz przesunięcia wszystkich odcinków po kolei (skok przez 2 pola liczy obie krawędzie)
@@ -227,7 +263,7 @@
       while (y !== o.y2 || x !== o.x2) { kraw.push(krawedz(y, x, y + dy, x + dx)); y += dy; x += dx; }
       var i = Math.max.apply(null, kraw.map(function (k) { return licz[k] || 0; }));
       kraw.forEach(function (k) { licz[k] = i + 1; });
-      return { o: o, dy: dy, dx: dx, p: przesuniecie(i), t: [0.5, 0.3, 0.7][i % 3] };
+      return { o: o, dy: dy, dx: dx, p: wolny() ? 0 : przesuniecie(i), t: [0.5, 0.3, 0.7][i % 3] };
     });
   }
   function rysujOdcinek(s) {
@@ -235,6 +271,8 @@
     var x1 = O + o.x1 * S + S / 2 + px, y1 = O + o.y1 * S + S / 2 + py;
     var x2 = O + o.x2 * S + S / 2 + px, y2 = O + o.y2 * S + S / 2 + py;
     // strzałki kolejnych przejść stoją w różnych miejscach odcinka, żeby się nie zlewały
+    // Free Style: trasa to rysunek, więc pełna gruba kreska bez strzałek
+    if (wolny()) return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + KOLOR_RYSUNKU + '" stroke-width="3" stroke-linecap="round"/>';
     var mx = x1 + (x2 - x1) * s.t, my = y1 + (y2 - y1) * s.t, kat = Math.atan2(s.dy, s.dx) * 180 / Math.PI;
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + KOLOR_TRASY + '" stroke-width=".9" stroke-dasharray="2.2 1.6" stroke-linecap="round"/>' +
       '<polygon points="2.4,0 -1.6,-2 -1.6,2" fill="' + KOLOR_TRASY + '" transform="translate(' + mx + "," + my + ") rotate(" + kat + ')"/>';
@@ -253,7 +291,7 @@
 
   // ---------- lista gier ----------
   function rysujListe() {
-    var gw = wczytajGw();
+    var gw = wczytajGw(), pun = wczytajPunkty();
     if (DUZE.indexOf(stan.rozmiar) >= 0 && (!dozwolony(stan.rozmiar) || !maGry(stan.rozmiar))) stan.rozmiar = 5;
     var gry = GRY.filter(function (g) { return g.size === stan.rozmiar && g.poziom === stan.poziom; });
     var zest = {}, nazwy = {};
@@ -263,8 +301,8 @@
       var tyt = nazwy[z] ? z + ". " + nazwy[z] : (z ? "Zestaw " + z : "");
       html += '<div class="zestaw">' + (tyt ? "<h3>" + tyt + "</h3>" : "") + '<div class="lista">';
       zest[z].forEach(function (g) {
-        var done = gw.indexOf(g.id) >= 0;
-        html += '<button class="kafel' + (done ? " done" : "") + '" data-id="' + g.id + '"><span class="nr">' + g.nr + '</span><span class="t">' + g.tytul + '</span><span class="s">' + (done ? "★ zrobione" : "") + "</span></button>";
+        var done = gw.indexOf(g.id) >= 0, pk = g.najlepiej && pun[g.id];
+        html += '<button class="kafel' + (done ? " done" : "") + '" data-id="' + g.id + '"><span class="nr">' + g.nr + '</span><span class="t">' + g.tytul + '</span><span class="s">' + (pk ? '<span class="pkt">' + gwiazdki(pk) + "</span>" : done ? "★ zrobione" : "") + "</span></button>";
       });
       html += "</div></div>";
     });
@@ -278,6 +316,9 @@
     $("tylkoKomputer").hidden = KOMPUTER.matches || !DUZE.some(maGry);
     document.querySelectorAll(".tab[data-poziom]").forEach(function (b) { b.setAttribute("aria-selected", stan.poziom === +b.dataset.poziom); });
     $("opisPoziomu").textContent = OPIS_POZIOMU[stan.poziom] || "";
+    $("freeTaby").innerHTML = ROZMIARY.filter(dozwolony).map(function (r) {
+      return '<button class="tab free-tab" data-free="' + r + '">' + r + " × " + r + "<small>" + FREE_KROTKO[r] + "</small></button>";
+    }).join("");
   }
   function poziomy() {
     var p = [];
@@ -292,7 +333,10 @@
     if (!gra) { pokazStart(); return; }
     if (!dozwolony(gra.size)) { stan.poziom = gra.poziom; location.hash = ""; pokazStart(); return; }
     otworzGre(gra);
-    // powrót z przykładu w pomocy: program, który dziecko układało, wraca na miejsce
+    przywrocSchowek(gra);
+  }
+  // powrót z przykładu w pomocy: program, który dziecko układało, wraca na miejsce
+  function przywrocSchowek(gra) {
     var s = stan.schowek;
     if (s && s.id === gra.id) {
       stan.obszary = s.obszary; stan.wybrana = s.wybrana; stan.obszar = s.obszar; stan.schowek = null;
@@ -303,10 +347,10 @@
   function otworzGre(gra) {
     przerwij();
     stan.gra = gra; stan.obszary = { program: [], przepis: [] }; stan.obszar = "program"; stan.wybrana = { program: -1, przepis: -1 };
-    if (!gra.przyklad) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
+    if (!gra.przyklad && !gra.freestyle) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
     $("ekranStart").hidden = true; $("ekranGra").hidden = false; $("doListy").hidden = false; document.body.classList.add("w-grze");
     stan.N = 0; stan.M = 0;
-    $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
+    $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : gra.freestyle ? "Free Style " + gra.size + " × " + gra.size + ": rysuj robotem" : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
     $("graOpis").textContent = gra.opis;
     $("rozw").hidden = true;
     stan.nieudane = 0; $("pokazRozw").hidden = true;
@@ -344,7 +388,8 @@
   function rysujLicznik() {
     var g = stan.gra, h = [];
     if (!g) return;
-    if (g.limit) h.push('<span class="' + (ileKart() > g.limit ? "zle" : "") + '">Karty: ' + ileKart() + " z " + g.limit + "</span>");
+    if (g.freestyle) h.push("<span>Kreski: " + stan.trasa.length + "</span>");
+    if (g.najlepiej) h.push('<span class="karty-pkt" title="3 gwiazdki za ' + g.najlepiej + " " + slowoKarty(g.najlepiej) + ', 2 za ' + (g.najlepiej + 1) + "–" + (g.najlepiej + 2) + ', 1 za więcej">Karty: ' + ileKart() + " · najlepiej " + g.najlepiej + (ileKart() ? ' <b class="pkt">' + gwiazdki(punkty(g, ileKart())) + "</b>" : "") + "</span>");
     if (g.plansza.some(function (r) { return r.indexOf("@") >= 0; })) h.push('<span><svg viewBox="0 0 20 20" aria-hidden="true">' + klucz(0, 0) + "</svg> " + stan.klucze + "</span>");
     if (g.suma) h.push("<span>Suma: " + stan.suma + " z " + g.suma + "</span>");
     if (g.slowo) h.push('<span class="slowo">Słowo: ' + g.slowo.split("").map(function (l, i) { return i < stan.litery.length ? "<b>" + l + "</b>" : "_"; }).join(" ") + "</span>");
@@ -480,10 +525,7 @@
     else if (nazwa === "DOPÓKI") nowe = [{ k: "DOPÓKI", n: 1, q: (stan.gra.pytania || ["WOLNE?"])[0] }, { k: "KONIEC", n: 1 }];
     else if (nazwa === "N =" || nazwa === "M =") nowe = [{ k: nazwa, n: 0 }];
     else nowe = [{ k: nazwa, n: 1 }];
-    if (ileKart() + nowe.length > MAX) { komunikat("Program jest już bardzo długi.", "zle"); return; }
-    if (stan.gra.limit && ileKart() + nowe.length > stan.gra.limit) {
-      komunikat("Masz tylko " + stan.gra.limit + " " + slowoKarty(stan.gra.limit) + ". " + (ma("ZRÓB A") ? "Może przepis A pomoże?" : ma("DOPÓKI") ? "Może pomoże pętla?" : "Może pomoże POWTÓRZ?"), "zle"); return;
-    }
+    if (ileKart() + nowe.length > maxKart()) { komunikat("Program jest już bardzo długi.", "zle"); return; }
     nowe.forEach(function (c) { c.id = stan.nowyId++; });
     var w = stan.wybrana[ob] + 1;
     Array.prototype.splice.apply(p, [w, 0].concat(nowe));
@@ -561,7 +603,7 @@
     if (q === "N < M?") return stan.N < stan.M;
     return false;
   }
-  function tik() { if (++stan.kroki > MAX_KROKOW) throw new Blad("Uff, robot jest zmęczony. Program kręci się za długo."); }
+  function tik() { if (++stan.kroki > maxKrokow()) throw new Blad("Uff, robot jest zmęczony. Program kręci się za długo."); }
 
   // A JEŚLI i W PRZECIWNYM RAZIE muszą leżeć w JEŚLI … KONIEC, a A JEŚLI przed W PRZECIWNYM RAZIE
   function bladUkladu(lista) {
@@ -696,7 +738,7 @@
     await powiedz(tekstKarty(c));
     await sprawdzPrzebieg(ctx.przebieg);
     if (ZMIENNA[c.k]) {
-      if (++stan.kroki > MAX_KROKOW) blad = "Uff, robot jest zmęczony. Program jest za długi.";
+      if (++stan.kroki > maxKrokow()) blad = "Uff, robot jest zmęczony. Program jest za długi.";
       else if (c.k.charAt(0) === "M") stan.M = c.k === "M =" ? c.n : c.k === "M +" ? stan.M + c.n : stan.M - c.n;
       else stan.N = c.k === "N =" ? c.n : c.k === "N +" ? stan.N + c.n : stan.N - c.n;
       rysujLicznik();
@@ -705,7 +747,7 @@
     }
     var razy = ZMIENNA[c.k] ? 0 : ile(c.n);
     for (var k = 0; k < razy; k++) {
-      if (++stan.kroki > MAX_KROKOW) { blad = "Uff, robot jest zmęczony. Program jest za długi."; break; }
+      if (++stan.kroki > maxKrokow()) { blad = "Uff, robot jest zmęczony. Program jest za długi."; break; }
       blad = krok(c.k);
       rysujLicznik();
       await czekaj(c.k === "SKOCZ" ? 560 : 430);
@@ -784,7 +826,7 @@
       koniecBiegu();
       nieudana();
       var r = $("robot"); if (r) { r.classList.add("potrzasnij"); setTimeout(function () { r.classList.remove("potrzasnij"); }, 500); }
-      komunikat(e.tekst + " Popraw program i spróbuj jeszcze raz.", "zle");
+      komunikat(e.tekst + (wolny() ? " Zmień program i spróbuj jeszcze raz." : " Popraw program i spróbuj jeszcze raz."), "zle");
       return;
     }
     koniecBiegu();
@@ -866,11 +908,19 @@
   // Rozwiązanie dla dorosłego pojawia się dopiero po 2 nieudanych próbach.
   var PROG_PODPOWIEDZI = 2;
   function nieudana() {
+    if (wolny()) return; // w Free Style nie ma rozwiązania
     stan.nieudane = (stan.nieudane || 0) + 1;
     if (stan.nieudane >= PROG_PODPOWIEDZI) $("pokazRozw").hidden = false;
   }
   function sukces() {
     var g = stan.gra;
+    if (g.freestyle && !g.przyklad) {
+      // Free Style: bez punktów i okienka BRAWO, rysunek zostaje na planszy
+      var k = stan.trasa.length;
+      komunikat("Gotowe! Robot narysował " + k + " " + odmiana(k, "kreskę", "kreski", "kresek") + ".", "dobrze");
+      powiedz("gotowe");
+      return;
+    }
     if (!g.przyklad) zapiszGw(g.id);
     komunikat("Brawo! Robot ma skarb!", "dobrze");
     powiedz(g.slowo ? "brawo! " + g.slowo : "brawo");
@@ -879,11 +929,21 @@
     var co = g.suma ? "Robot zebrał monety: razem " + g.suma + "." : "Robot zebrał skarb.";
     if (g.slowo) co = "Robot ułożył słowo " + g.slowo + "!";
     if (g.warianty) co = "Program zadziałał za każdym razem!";
-    $("brawoTekst").textContent = g.przyklad ? g.wynik : co + " Twój program ma " + n + " " + karty + ".";
+    var tekst = co + " Twój program ma " + n + " " + karty + ".", p = g.przyklad ? 0 : punkty(g, n);
+    if (p) {
+      zapiszPunkty(g.id, p);
+      tekst += n < g.najlepiej ? " To mniej niż nasze najlepsze rozwiązanie (" + g.najlepiej + ")! Super!"
+        : n === g.najlepiej ? " Tyle samo, co najlepsze rozwiązanie!"
+        : " Najlepsze rozwiązanie ma " + g.najlepiej + " " + slowoKarty(g.najlepiej) + ". Spróbuj krócej! " + (ma("ZRÓB A") ? "Może przepis A pomoże?" : ma("DOPÓKI") ? "Może pomoże pętla?" : ma("POWTÓRZ") ? "Może pomoże POWTÓRZ?" : "");
+    }
+    $("brawoGw").textContent = p ? gwiazdki(p) : "★★★";
+    $("brawoGw").setAttribute("aria-label", (p || 3) + " " + (p === 1 ? "gwiazdka" : "gwiazdki"));
+    $("brawoTekst").textContent = g.przyklad ? g.wynik : tekst.trim();
     $("nastepna").textContent = g.przyklad ? "Wróć do pomocy" : "Następna gra";
     $("brawo").hidden = false;
     $("nastepna").focus();
   }
+  function odmiana(n, jeden, kilka, wiele) { return n === 1 ? jeden : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? kilka : wiele); }
   function slowoKarty(n) { return n === 1 ? "karta" : (n % 10 >= 2 && n % 10 <= 4 && (n < 10 || n > 20) ? "karty" : "kart"); }
   function nastepna() {
     $("brawo").hidden = true;
@@ -902,7 +962,7 @@
         id: "przyklad-" + p.id, przyklad: true, poziom: poz.poziom, size: p.plansza.length, nr: 0, tytul: p.tytul,
         opis: r.tekst + " Naciśnij START i patrz!", wynik: p.wynik, plansza: p.plansza, karty: p.karty,
         rozwiazanie: { program: p.program, przepis: p.przepis }, pytania: p.pytania, warianty: p.warianty,
-        suma: p.suma, slowo: p.slowo, ukryte: !!p.ukryte, parametr: !!p.parametr, rekurencja: !!p.rekurencja, wymagaj: p.wymagaj, powrot: !!p.powrot
+        suma: p.suma, slowo: p.slowo, ukryte: !!p.ukryte, parametr: !!p.parametr, rekurencja: !!p.rekurencja, wymagaj: p.wymagaj, powrot: !!p.powrot, freestyle: !!p.freestyle
       };
       if (!p.przepis) delete PRZYKLADY[p.id].rozwiazanie.przepis;
     });
@@ -923,7 +983,7 @@
     if (r.liczba) return '<span class="liczba mala">' + (typeof r.liczba === "string" ? r.liczba : "3") + "</span>";
     if (r.pytanie) return '<span class="pytanie">' + ikonaPytania(r.pytanie) + "<span>" + r.pytanie + "</span></span>";
     if (r.pole) return '<span class="pole-ikona">' + ikonaPola(r.pole) + "</span>";
-    if (r.limit) return '<span class="licznik-pomoc">Karty: 4 z 6</span>';
+    if (r.najlepiej) return '<span class="licznik-pomoc">Karty: 5 · najlepiej 4 <b class="pkt">★★☆</b></span>';
     return "";
   }
   function przykladHTML(p, poziom) {
@@ -942,9 +1002,9 @@
     if (!poz) return;
     stan.poziomPomocy = poz.poziom;
     $("pomocTaby").innerHTML = POMOC.map(function (x) {
-      return '<button class="tab" role="tab" data-poziom="' + x.poziom + '" aria-selected="' + (x.poziom === poz.poziom) + '">Poziom ' + x.poziom + "</button>";
+      return '<button class="tab" role="tab" data-poziom="' + x.poziom + '" aria-selected="' + (x.poziom === poz.poziom) + '">' + (x.nazwa || "Poziom " + x.poziom) + "</button>";
     }).join("");
-    var h = '<p class="pk-wstep">' + (poz.dla ? "<b>Poziom " + poz.poziom + ", " + poz.dla + ".</b> " : "") + poz.wstep + "</p>";
+    var h = '<p class="pk-wstep">' + (poz.dla ? "<b>" + (poz.nazwa || "Poziom " + poz.poziom) + ", " + poz.dla + ".</b> " : "") + poz.wstep + "</p>";
     poz.rzeczy.forEach(function (r) {
       h += '<article class="pk"><div class="pk-glowa">' + znakRzeczy(r) + "<h4>" + (r.nazwa || r.karta) + "</h4></div>" +
         "<p>" + r.tekst + "</p>" + (r.przyklad ? przykladHTML(r.przyklad, poz.poziom) : "") + "</article>";
@@ -976,9 +1036,11 @@
   }
   function otworzPomoc(poziom) {
     if (stan.odpowiedz || stan.biegnie) przerwij();
-    rysujPomoc(poziom || (stan.gra ? stan.gra.poziom : stan.poziom));
+    rysujPomoc(poziom != null ? poziom : (stan.gra ? stan.gra.poziom : stan.poziom));
     var d = $("pomoc");
     if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+    var tab = $("pomocTaby").querySelector('[aria-selected="true"]');
+    if (tab && tab.scrollIntoView) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function zamknijPomoc() { var d = $("pomoc"); if (d.close) d.close(); else d.removeAttribute("open"); }
   function otworzPrzyklad(g) {
@@ -991,7 +1053,7 @@
   function wyprobuj(id, poziom) {
     var g = stan.gra && !stan.gra.przyklad ? stan.gra : null;
     if (!stan.gra || !stan.gra.przyklad) {
-      stan.schowek = g ? { id: g.id, obszary: stan.obszary, wybrana: stan.wybrana, obszar: stan.obszar, hash: "gra-" + g.id, poziom: poziom, pomoc: false }
+      stan.schowek = g ? { id: g.id, obszary: stan.obszary, wybrana: stan.wybrana, obszar: stan.obszar, hash: g.freestyle ? g.id : "gra-" + g.id, poziom: poziom, pomoc: false }
                        : { id: null, hash: "", poziom: poziom, pomoc: false };
     } else if (stan.schowek) stan.schowek.poziom = poziom;
     zamknijPomoc();
@@ -1013,8 +1075,9 @@
   }
   function trasa() {
     var h = location.hash.replace("#", "");
-    var m = h.match(/^gra-(\d+-\d+(?:-\d+)?)$/), p = h.match(/^przyklad-([a-z0-9-]+)$/);
-    if (m) { otworz(m[1]); if (stan.gra) zapiszWybor(); }
+    var m = h.match(/^gra-(\d+-\d+(?:-\d+)?)$/), p = h.match(/^przyklad-([a-z0-9-]+)$/), f = h.match(/^free-(\d+)$/);
+    if (f && ROZMIARY.indexOf(+f[1]) >= 0 && dozwolony(+f[1])) { var gf = graFree(+f[1]); otworzGre(gf); przywrocSchowek(gf); }
+    else if (m) { otworz(m[1]); if (stan.gra) zapiszWybor(); }
     else if (p && PRZYKLADY[p[1]]) otworzPrzyklad(PRZYKLADY[p[1]]);
     else { pokazStart(); if (stan.schowek && stan.schowek.id === null && stan.schowek.pomoc) { var poz = stan.schowek.poziom; stan.schowek = null; otworzPomoc(poz); } }
   }
@@ -1058,6 +1121,7 @@
     ROZMIARY.forEach(function (r) { $("tab" + r).addEventListener("click", function () { stan.rozmiar = r; zapiszWybor(); rysujListe(); }); });
     $("poziomyTaby").addEventListener("click", function (e) { var b = e.target.closest(".tab[data-poziom]"); if (b) { stan.poziom = +b.dataset.poziom; zapiszWybor(); rysujListe(); } });
     $("doListy").addEventListener("click", function () { location.hash = ""; });
+    $("freeTaby").addEventListener("click", function (e) { var b = e.target.closest("[data-free]"); if (b) location.hash = "free-" + b.dataset.free; });
     $("grajTeraz").addEventListener("click", function () {
       var gw = wczytajGw();
       var tu = GRY.filter(function (g) { return g.size === stan.rozmiar && g.poziom === stan.poziom; });

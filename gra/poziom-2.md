@@ -6,7 +6,7 @@ Format: `## Plansza N × N`, potem `### Zestaw X: nazwa` z linią `karty:` (kart
 
 Pola: `.` puste, `^ > v <` robot, `*` skarb, `#` klocek, `L` lawa, `K` kałuża, `@` klucz, `D` drzwi (wejście zabiera jeden klucz), `1`–`6` moneta z liczbą, `?` niespodzianka.
 
-Ustawienia: `limit: N` (najwięcej kart w programie i przepisie razem, liczby się nie liczą), `suma: N` (zebrane monety mają dać dokładnie tyle), `warianty: K .` (co pojawi się na polach `?`, po kolei od lewej do prawej i z góry na dół; program musi zadziałać w każdym wariancie), `pytania: KAŁUŻA?, LAWA?` (karty pytań do JEŚLI, pierwsza jest domyślna). Słowa „wróć na START” w opisie znaczą, że robot musi skończyć na starcie.
+Ustawienia: `najlepiej: N` (tyle kart ma najlepsze znane rozwiązanie, w programie i przepisie razem, liczby się nie liczą; za tyle kart są 3 gwiazdki, za 1–2 więcej 2, za więcej 1), `suma: N` (zebrane monety mają dać dokładnie tyle), `warianty: K .` (co pojawi się na polach `?`, po kolei od lewej do prawej i z góry na dół; program musi zadziałać w każdym wariancie), `pytania: KAŁUŻA?, LAWA?` (karty pytań do JEŚLI, pierwsza jest domyślna). Słowa „wróć na START” w opisie znaczą, że robot musi skończyć na starcie.
 
 ## Plansza 5 × 5
 
@@ -14,7 +14,7 @@ Ustawienia: `limit: N` (najwięcej kart w programie i przepisie razem, liczby si
 karty: POWTÓRZ
 
 #### 1. Kwadrat dookoła klocka
-Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile mówi liczba. Zbierz skarby i wróć na START. Masz tylko 4 karty.
+Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile mówi liczba. Zbierz skarby i wróć na START.
 ```plansza
 . . . . .
 . * . * .
@@ -23,7 +23,7 @@ Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile m
 . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -32,7 +32,7 @@ KONIEC
 ```
 
 #### 2. Kwadrat z kałużami
-Skacz dookoła lawy, zbierz skarby i wróć na START. Masz tylko 4 karty.
+Skacz dookoła lawy, zbierz skarby i wróć na START.
 ```plansza
 . . . . .
 . * K * .
@@ -41,7 +41,7 @@ Skacz dookoła lawy, zbierz skarby i wróć na START. Masz tylko 4 karty.
 . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -50,7 +50,7 @@ KONIEC
 ```
 
 #### 3. Spacer po brzegu
-Zbierz skarby w rogach i wróć na START. Masz tylko 4 karty.
+Zbierz skarby w rogach i wróć na START.
 ```plansza
 * . . . *
 . . . . .
@@ -59,7 +59,7 @@ Zbierz skarby w rogach i wróć na START. Masz tylko 4 karty.
 ^ . . . *
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -68,7 +68,7 @@ KONIEC
 ```
 
 #### 4. Schodki
-Znajdź kawałek, który się powtarza. Masz tylko 6 kart.
+Znajdź kawałek, który się powtarza.
 ```plansza
 L . . . *
 . . . . .
@@ -77,7 +77,7 @@ L . . . *
 ^ . . . L
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -86,7 +86,7 @@ KONIEC
 ```
 
 #### 5. Kałuże po schodach
-Robot patrzy w prawo. Skacz i wspinaj się. Masz tylko 6 kart.
+Robot patrzy w prawo. Skacz i wspinaj się.
 ```plansza
 . . . . .
 . . . . .
@@ -95,7 +95,7 @@ L . . K .
 > K . L .
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×2
@@ -104,7 +104,7 @@ KONIEC
 ```
 
 #### 6. Schody w dół
-Robot schodzi po schodach i zbiera skarby. Masz tylko 6 kart.
+Robot schodzi po schodach i zbiera skarby.
 ```plansza
 > . * . .
 . . * . .
@@ -113,7 +113,7 @@ Robot schodzi po schodach i zbiera skarby. Masz tylko 6 kart.
 . . . . *
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×2
@@ -177,7 +177,7 @@ IDŹ ×3, SKRĘĆ W LEWO, IDŹ ×4
 ```
 
 #### 11. Klucz w kwadracie
-Zbierz skarby i wróć na START. Masz tylko 4 karty, więc przyda się POWTÓRZ.
+Zbierz skarby i wróć na START. Przyda się POWTÓRZ.
 ```plansza
 . . . . .
 . . D * .
@@ -186,7 +186,7 @@ Zbierz skarby i wróć na START. Masz tylko 4 karty, więc przyda się POWTÓRZ.
 . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -231,7 +231,7 @@ IDŹ ×2, SKRĘĆ W PRAWO, IDŹ ×2
 ```
 
 #### 14. Cztery jedynki
-Zbierz wszystkie jedynki. Ile to razem? Masz tylko 6 kart.
+Zbierz wszystkie jedynki. Ile to razem?
 ```plansza
 . . . . 1
 . . . 1 .
@@ -241,7 +241,7 @@ Zbierz wszystkie jedynki. Ile to razem? Masz tylko 6 kart.
 ```
 ```ustawienia
 suma: 4
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -250,7 +250,7 @@ KONIEC
 ```
 
 #### 15. Trzy trójki
-Zbierz monety i wróć na START. Ile to razem? Masz tylko 4 karty.
+Zbierz monety i wróć na START. Ile to razem?
 ```plansza
 . . . . .
 . 3 . 3 .
@@ -260,7 +260,7 @@ Zbierz monety i wróć na START. Ile to razem? Masz tylko 4 karty.
 ```
 ```ustawienia
 suma: 9
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -443,7 +443,7 @@ ZRÓB A, SKRĘĆ W PRAWO, ZRÓB A, SKRĘĆ W PRAWO, ZRÓB A
 ```
 
 #### 25. Dwa małe kwadraty
-Przepis A to mały kwadrat. Zrób go dwa razy w dwóch miejscach. Masz tylko 7 kart.
+Przepis A to mały kwadrat. Zrób go dwa razy w dwóch miejscach.
 ```plansza
 . * . . .
 . * . . .
@@ -452,7 +452,7 @@ Przepis A to mały kwadrat. Zrób go dwa razy w dwóch miejscach. Masz tylko 7 k
 ^ * . . .
 ```
 ```ustawienia
-limit: 7
+najlepiej: 7
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -464,7 +464,7 @@ ZRÓB A, IDŹ ×3, ZRÓB A
 ```
 
 #### 26. Schodki w dwie strony
-Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo. Masz tylko 7 kart.
+Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo.
 ```plansza
 * . . . .
 . . . . .
@@ -473,7 +473,7 @@ Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo. Ma
 ^ . . . .
 ```
 ```ustawienia
-limit: 7
+najlepiej: 7
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -488,7 +488,7 @@ ZRÓB A ×2, SKRĘĆ W LEWO, ZRÓB A ×2
 karty: POWTÓRZ
 
 #### 1. Duży kwadrat
-Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile mówi liczba. Zbierz skarby i wróć na START. Masz tylko 4 karty.
+Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile mówi liczba. Zbierz skarby i wróć na START.
 ```plansza
 . . . . . . .
 . * . . . * .
@@ -499,7 +499,7 @@ Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile m
 . . . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -508,7 +508,7 @@ KONIEC
 ```
 
 #### 2. Kwadrat z kałużami
-Na każdym boku jest kałuża. Zbierz skarby i wróć na START. Masz tylko 5 kart.
+Na każdym boku jest kałuża. Zbierz skarby i wróć na START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -519,7 +519,7 @@ Na każdym boku jest kałuża. Zbierz skarby i wróć na START. Masz tylko 5 kar
 . . . . . . .
 ```
 ```ustawienia
-limit: 5
+najlepiej: 5
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -528,7 +528,7 @@ KONIEC
 ```
 
 #### 3. Wysokie schodki
-Znajdź kawałek, który się powtarza. Lawy nie wolno dotknąć! Masz tylko 6 kart.
+Znajdź kawałek, który się powtarza. Lawy nie wolno dotknąć!
 ```plansza
 . . . . L . *
 . . . L . . .
@@ -539,7 +539,7 @@ L . . . . . .
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×6
@@ -548,7 +548,7 @@ KONIEC
 ```
 
 #### 4. Schody w dół
-Robot schodzi po dużych schodach. Masz tylko 6 kart.
+Robot schodzi po dużych schodach.
 ```plansza
 > . * . . . .
 . . . . . . .
@@ -559,7 +559,7 @@ Robot schodzi po dużych schodach. Masz tylko 6 kart.
 . . . . . . *
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×3
@@ -568,7 +568,7 @@ KONIEC
 ```
 
 #### 5. Kałuże po schodach
-Robot patrzy w prawo. Skok, schodek, skok, schodek… Masz tylko 6 kart.
+Robot patrzy w prawo. Skok, schodek, skok, schodek…
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -579,7 +579,7 @@ Robot patrzy w prawo. Skok, schodek, skok, schodek… Masz tylko 6 kart.
 > K . . . . .
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×3
@@ -588,7 +588,7 @@ KONIEC
 ```
 
 #### 6. Wąż
-Robot chodzi jak wąż: w górę, w dół, w górę, w dół. Masz tylko 10 kart.
+Robot chodzi jak wąż: w górę, w dół, w górę, w dół.
 ```plansza
 * . * . . . .
 . . . . . . .
@@ -599,7 +599,7 @@ Robot chodzi jak wąż: w górę, w dół, w górę, w dół. Masz tylko 10 kart
 ^ * . * * . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 POWTÓRZ ×2
@@ -671,7 +671,7 @@ IDŹ ×5, SKRĘĆ W LEWO, IDŹ ×5
 ```
 
 #### 11. Klucze w kwadracie
-Dwa klucze, dwoje drzwi i dwa skarby. Wróć na START. Masz tylko 4 karty.
+Dwa klucze, dwoje drzwi i dwa skarby. Wróć na START.
 ```plansza
 . . . . . . .
 . . @ . D * .
@@ -682,7 +682,7 @@ Dwa klucze, dwoje drzwi i dwa skarby. Wróć na START. Masz tylko 4 karty.
 . . . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -732,7 +732,7 @@ IDŹ ×2, SKRĘĆ W LEWO, IDŹ ×3, SKRĘĆ W PRAWO, IDŹ ×4
 4 + 6 = 10. Można też 2 + 3 + 5.
 
 #### 14. Cztery dwójki
-Zbierz wszystkie dwójki. Ile to razem? Masz tylko 6 kart.
+Zbierz wszystkie dwójki. Ile to razem?
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -744,7 +744,7 @@ Zbierz wszystkie dwójki. Ile to razem? Masz tylko 6 kart.
 ```
 ```ustawienia
 suma: 8
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -753,7 +753,7 @@ KONIEC
 ```
 
 #### 15. Trzy trójki
-Zbierz monety i wróć na START. Ile to razem? Masz tylko 4 karty.
+Zbierz monety i wróć na START. Ile to razem?
 ```plansza
 . . . . . . .
 . 3 . . . 3 .
@@ -765,7 +765,7 @@ Zbierz monety i wróć na START. Ile to razem? Masz tylko 4 karty.
 ```
 ```ustawienia
 suma: 9
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -973,7 +973,7 @@ ZRÓB A, IDŹ ×2, ZRÓB A, IDŹ ×2, ZRÓB A
 ```
 
 #### 25. Schodki w dwie strony
-Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo. Masz tylko 7 kart.
+Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo.
 ```plansza
 * . . . . . .
 . . . . . . .
@@ -984,7 +984,7 @@ Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo. Ma
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 7
+najlepiej: 7
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -994,7 +994,7 @@ ZRÓB A ×3, SKRĘĆ W LEWO, ZRÓB A ×3
 ```
 
 #### 26. Przepis z kluczami
-Przepis A to duży schodek. Po drodze są klucze i drzwi. Masz tylko 5 kart.
+Przepis A to duży schodek. Po drodze są klucze i drzwi.
 ```plansza
 . . . . . . *
 . . . . . . .
@@ -1005,7 +1005,7 @@ Przepis A to duży schodek. Po drodze są klucze i drzwi. Masz tylko 5 kart.
 > @ . . . . .
 ```
 ```ustawienia
-limit: 5
+najlepiej: 5
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1020,7 +1020,7 @@ ZRÓB A ×3
 karty: POWTÓRZ
 
 #### 1. Wielki kwadrat
-Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile mówi liczba. Zbierz skarby i wróć na START. Masz tylko 4 karty.
+Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile mówi liczba. Zbierz skarby i wróć na START.
 ```plansza
 . . . . . . . . .
 . * . . . . . * .
@@ -1033,7 +1033,7 @@ Nowa karta POWTÓRZ! Karty między POWTÓRZ a KONIEC robot robi tyle razy, ile m
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1042,7 +1042,7 @@ KONIEC
 ```
 
 #### 2. Kwadrat z kałużami
-Na każdym boku jest kałuża. Zbierz skarby i wróć na START. Masz tylko 5 kart.
+Na każdym boku jest kałuża. Zbierz skarby i wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -1055,7 +1055,7 @@ Na każdym boku jest kałuża. Zbierz skarby i wróć na START. Masz tylko 5 kar
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 5
+najlepiej: 5
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1064,7 +1064,7 @@ KONIEC
 ```
 
 #### 3. Wysokie schodki
-Znajdź kawałek, który się powtarza. Lawy nie wolno dotknąć! Masz tylko 6 kart.
+Znajdź kawałek, który się powtarza. Lawy nie wolno dotknąć!
 ```plansza
 . . . . . . . . *
 . . . . L . . . .
@@ -1077,7 +1077,7 @@ L . . . . . . . .
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1086,7 +1086,7 @@ KONIEC
 ```
 
 #### 4. Kałuże po schodach
-Robot patrzy w prawo. Skok, schodek, skok, schodek… Masz tylko 6 kart.
+Robot patrzy w prawo. Skok, schodek, skok, schodek…
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -1099,7 +1099,7 @@ Robot patrzy w prawo. Skok, schodek, skok, schodek… Masz tylko 6 kart.
 > K . . . . . . .
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1108,7 +1108,7 @@ KONIEC
 ```
 
 #### 5. Schody w dół
-Robot schodzi po dużych schodach i omija lawę. Masz tylko 6 kart.
+Robot schodzi po dużych schodach i omija lawę.
 ```plansza
 > . . L . . . . .
 . . . . . . . . .
@@ -1121,7 +1121,7 @@ Robot schodzi po dużych schodach i omija lawę. Masz tylko 6 kart.
 . . . . . . . . *
 ```
 ```ustawienia
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1130,7 +1130,7 @@ KONIEC
 ```
 
 #### 6. Wąż
-Robot chodzi jak wąż: w górę, w dół, w górę, w dół. 8 kroków to IDŹ ×6 i IDŹ ×2. Masz tylko 12 kart.
+Robot chodzi jak wąż: w górę, w dół, w górę, w dół. 8 kroków to IDŹ ×6 i IDŹ ×2.
 ```plansza
 * . * . . . . . .
 . . . . . . . . .
@@ -1143,7 +1143,7 @@ Robot chodzi jak wąż: w górę, w dół, w górę, w dół. 8 kroków to IDŹ 
 ^ * . * * . . . .
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 ```
 ```rozwiazanie
 POWTÓRZ ×2
@@ -1223,7 +1223,7 @@ IDŹ ×6, IDŹ, SKRĘĆ W LEWO, IDŹ ×6, IDŹ
 ```
 
 #### 11. Klucze w kwadracie
-Dwa klucze, dwoje drzwi i dwa skarby. Wróć na START. Masz tylko 4 karty.
+Dwa klucze, dwoje drzwi i dwa skarby. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . @ . . D . .
@@ -1236,7 +1236,7 @@ Dwa klucze, dwoje drzwi i dwa skarby. Wróć na START. Masz tylko 4 karty.
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1290,7 +1290,7 @@ IDŹ ×4, SKRĘĆ W PRAWO, IDŹ ×4
 6 + 4 = 10.
 
 #### 14. Cztery dwójki
-Zbierz wszystkie dwójki. Ile to razem? Masz tylko 6 kart.
+Zbierz wszystkie dwójki. Ile to razem?
 ```plansza
 . . . . . . . . 2
 . . . . . . . . .
@@ -1304,7 +1304,7 @@ Zbierz wszystkie dwójki. Ile to razem? Masz tylko 6 kart.
 ```
 ```ustawienia
 suma: 8
-limit: 6
+najlepiej: 6
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1313,7 +1313,7 @@ KONIEC
 ```
 
 #### 15. Dookoła po monety
-Zbierz monety i wróć na START. Ile to razem? Masz tylko 4 karty.
+Zbierz monety i wróć na START. Ile to razem?
 ```plansza
 . . . . . . . . .
 . 2 . . . . . 3 .
@@ -1327,7 +1327,7 @@ Zbierz monety i wróć na START. Ile to razem? Masz tylko 4 karty.
 ```
 ```ustawienia
 suma: 9
-limit: 4
+najlepiej: 4
 ```
 ```rozwiazanie
 POWTÓRZ ×4
@@ -1554,7 +1554,7 @@ ZRÓB A, IDŹ ×3, ZRÓB A, IDŹ ×3, ZRÓB A
 ```
 
 #### 25. Schodki w dwie strony
-Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo. Masz tylko 7 kart.
+Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo.
 ```plansza
 * . . . . . . . .
 . . . . . . . . .
@@ -1567,7 +1567,7 @@ Przepis A to jeden schodek. Robot idzie po schodkach w prawo, a potem w lewo. Ma
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 7
+najlepiej: 7
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1577,7 +1577,7 @@ ZRÓB A ×4, SKRĘĆ W LEWO, ZRÓB A ×4
 ```
 
 #### 26. Przepis z kluczami
-Przepis A to duży schodek. Po drodze są klucze i drzwi. Masz tylko 5 kart.
+Przepis A to duży schodek. Po drodze są klucze i drzwi.
 ```plansza
 . . . . . . . . *
 . . . . . . . . .
@@ -1590,7 +1590,7 @@ Przepis A to duży schodek. Po drodze są klucze i drzwi. Masz tylko 5 kart.
 > @ . . . . . . .
 ```
 ```ustawienia
-limit: 5
+najlepiej: 5
 ```
 ```rozwiazanie
 PRZEPIS A

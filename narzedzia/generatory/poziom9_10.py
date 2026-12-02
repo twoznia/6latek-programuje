@@ -563,8 +563,8 @@ def blok(nr, tytul, opis, gwp, limit=None):
         raise SystemExit(f"gra {nr} {tytul}: warianty dają tę samą drogę")
     lim = limit or ile(prog)
     pl = "\n".join(" ".join(r) for r in g)
-    return (f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} kart.\n```plansza\n{pl}\n```\n"
-            f"```ustawienia\nlimit: {lim}\nwarianty: {' '.join(war)}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
+    return (f"#### {nr}. {tytul}\n{opis}\n```plansza\n{pl}\n```\n"
+            f"```ustawienia\nnajlepiej: {lim}\nwarianty: {' '.join(war)}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
 
 
 PYT = "pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?"
@@ -583,8 +583,8 @@ def poziom9(n):
     out = [f"## Plansza {n} × {n}\n", zestaw("A", "Albo, albo", KARTY9)]
     out.append(blok(1, "Most albo objazd", "Na polu ? raz jest droga, a raz lawa. JEŚLI przed tobą WOLNE?, idź prosto do skarbu. W PRZECIWNYM RAZIE idź objazdem z prawej.", most(n, rnd)))
     out.append(blok(2, "W lewo czy w prawo?", "Idź do końca korytarza. Skarb raz jest z lewej, a raz z prawej. JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Potem idź do końca.", rozwidlenie(n, rnd)))
-    out.append(blok(3, "Kałuża czy droga?", "Na polach ? czasem są kałuże. Przy każdym polu zapytaj: JEŚLI KAŁUŻA?, SKOCZ. W PRZECIWNYM RAZIE IDŹ. I tak, dopóki nie dojdziesz do ściany.", rzad(n, rnd, "K", w, P_KALUZE, wiersz=rnd.randrange(1, n - 1))))
-    out.append(blok(4, "Klocek czy droga?", "Klocek obejdź górą. W PRZECIWNYM RAZIE po prostu IDŹ. Dopóki nie dojdziesz do ściany.", rzad(n, rnd, "#", w, P_KLOCKI)))
+    out.append(blok(3, "Kałuża czy droga?", "Przy każdym polu: JEŚLI KAŁUŻA?, SKOCZ. W PRZECIWNYM RAZIE IDŹ. Aż do ściany.", rzad(n, rnd, "K", w, P_KALUZE, wiersz=rnd.randrange(1, n - 1))))
+    out.append(blok(4, "Klocek czy droga?", "Klocek obejdź górą. W PRZECIWNYM RAZIE IDŹ. Aż do ściany.", rzad(n, rnd, "#", w, P_KLOCKI)))
     out.append(zestaw("B", "Pętla i wybór", KARTY9))
     out.append(blok(5, "Kałuże w rzędzie", "Ten sam program musi przejść każdy rząd kałuż.", rzad(n, rnd, "K", w + 1, P_KALUZE, wiersz=rnd.randrange(1, n - 1))))
     out.append(blok(6, "Skarby po bokach", "Idź w górę. W każdym rzędzie skarb leży z lewej albo z prawej, a z drugiej strony jest lawa. Weź skarb i wróć na środek.", kieszenie(n, rnd, 1, False, w)))
@@ -610,8 +610,8 @@ def poziom10(n):
     out = [f"## Plansza {n} × {n}\n", zestaw("A", "Trzy drogi", KARTY10)]
     out.append(blok(1, "Kałuża, lawa albo nic", "Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź.", pulapki(n, rnd, w)))
     out.append(blok(2, "Prosto, w lewo albo w prawo", "JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania.", kreta(n, rnd, dl, P_KRETA_10)))
-    out.append(blok(3, "Z lewej, z prawej albo wcale", "Czasem skarbu nie ma. JEŚLI w lewo wolne, weź skarb z lewej. A JEŚLI w prawo, z prawej.", kieszenie(n, rnd, 1 if n == 5 else 2, True, 3)))
-    out.append(blok(4, "Kałuża, klocek albo droga", "Jak gra 13 z poziomu 9, ale z A JEŚLI. Ile kart KONIEC oszczędzasz?", rzad(n, rnd, "K#", 3, P_PRZESZKODY_10)))
+    out.append(blok(3, "Z lewej, z prawej albo wcale", "Skarb z lewej, z prawej albo wcale. Tu W PRZECIWNYM RAZIE nie trzeba.", kieszenie(n, rnd, 1 if n == 5 else 2, True, 3)))
+    out.append(blok(4, "Kałuża, klocek albo droga", "Jak gra 13 z poziomu 9, ale z A JEŚLI.", rzad(n, rnd, "K#", 3, P_PRZESZKODY_10)))
     out.append(zestaw("B", "Ścieżki", KARTY10))
     out.append(blok(5, "Kręta ścieżka z kałużami", "Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo.", kreta(n, rnd, dl, P_KRETA_K10, kaluze=1 if n == 5 else 2, ile_war=2 if n == 5 else w)))
     out.append(blok(6, "Ślimak z kałużami", "Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo.", slimak(n, rnd, P_SLIMAK_K10, 1 if n == 5 else 2, w)))

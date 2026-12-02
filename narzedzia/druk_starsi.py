@@ -10,16 +10,25 @@ import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DLA = {3: "dla 8-latka", 4: "dla 12-latka", 5: "dla początkującego programisty",
        6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta",
-       9: "W PRZECIWNYM RAZIE", 10: "A JEŚLI"}
+       9: "", 10: ""}  # 9: W PRZECIWNYM RAZIE, 10: A JEŚLI (krótki tytuł, żeby gry zmieściły się na stronie)
 SLOWO = {"*": "S", ".": "·", "#": "#", "L": "L", "K": "K"}
-WSTEP = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można przed grą zagiąć. "
-         "„Masz tylko N kart” liczy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. "
-         "Pola ?: dorosły przed każdą próbą kładzie na nich to, co podaje jeden z wariantów "
-         "(pola ? czytamy jak książkę: od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). "
+WSTEP = ("Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można zagiąć. "
+         "Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie na nich "
+         "jeden z wariantów (czytamy od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). "
          "Program ma zadziałać w każdym wariancie.")
-WSTEP_KOD = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: "
-             "wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, "
-             "pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie.")
+WSTEP_KOD = ("Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: "
+             "wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). "
+             "Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. "
+             "Program ma zadziałać w każdym wariancie.")
+
+
+def kart(n):
+    return "karta" if n == 1 else "karty" if n % 10 in (2, 3, 4) and not 12 <= n % 100 <= 14 else "kart"
+
+
+def gwiazdki(n):
+    """Linijka z punktami pod opisem gry z „najlepiej: N”."""
+    return f" Najlepiej: {n} {kart(n)} = ★★★, {n + 1}–{n + 2} = ★★."
 
 
 def gry(path):
@@ -55,7 +64,7 @@ def main():
             stron = (len(lista) + 3) // 4
             out = []
             for s in range(stron):
-                out.append(f"# Plansze {size} × {size} dla starszych, poziom {nr} ({DLA.get(nr, '')}) ({s + 1}/{stron})\n")
+                out.append(f"# Plansze {size} × {size} dla starszych, poziom {nr}{f" ({DLA[nr]})" if DLA.get(nr) else ""} ({s + 1}/{stron})\n")
                 if s == 0:
                     out.append((WSTEP_KOD if nr >= 5 else WSTEP) + "\n")
                 for _, num, title, desc, board, sol, ust in lista[s * 4:(s + 1) * 4]:
@@ -66,6 +75,8 @@ def main():
                         opis += " Warianty pól ?: " + "; ".join(f"{i + 1}) {x}" for i, x in enumerate(w)) + "."
                     if ust.get("wymagaj") == "rekurencja":
                         opis += " Przepis A musi wołać sam siebie."
+                    if "najlepiej" in ust:
+                        opis += gwiazdki(int(ust["najlepiej"]))
                     out.append(opis)
                     out.append("```plansza\n" + board + "```")
                     out.append(("```kod\n" if nr >= 5 else "```rozwiazanie\n") + sol + "```\n")

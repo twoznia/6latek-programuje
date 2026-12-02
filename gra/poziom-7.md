@@ -13,7 +13,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 1. Tam i z powrotem
-Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START. Masz tylko 8 kart.
+Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START.
 ```plansza
 . . . . .
 . L . . .
@@ -22,7 +22,7 @@ Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przep
 . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 warianty: *# .*
 ```
 ```rozwiazanie
@@ -37,7 +37,7 @@ ZRÓB A
 ```
 
 #### 2. Wczesny powrót
-Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START. Masz tylko 10 kart.
+Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START.
 ```plansza
 . . . . .
 . . . . .
@@ -46,7 +46,7 @@ Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ
 . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: .**# *..*
 ```
 ```rozwiazanie
@@ -61,7 +61,7 @@ ZRÓB A
 ```
 
 #### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Masz tylko 10 kart.
+Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
 ```plansza
 . . . . .
 . . . . .
@@ -70,7 +70,7 @@ Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: s
 . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *. .*
 ```
 ```rozwiazanie
@@ -85,7 +85,7 @@ ZRÓB A
 ```
 
 #### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START. Masz tylko 10 kart.
+Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.
 ```plansza
 . . . . .
 L . L . L
@@ -94,7 +94,7 @@ L . L . L
 . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *..* .**. .*.*
 ```
 ```rozwiazanie
@@ -116,7 +116,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 5. Kwadraty w kwadratach
-Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×4. Masz tylko 10 kart.
+Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×4.
 ```plansza
 . . . . *
 . . . * .
@@ -125,7 +125,7 @@ Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy s
 ^ . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -141,7 +141,7 @@ ZRÓB A ×4
 ```
 
 #### 6. Góra z rekurencji
-W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0. Masz tylko 15 kart.
+W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0.
 ```plansza
 L L L L L
 L L L L L
@@ -150,7 +150,7 @@ L * * * L
 ^ L L L *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -164,7 +164,7 @@ ZRÓB A ×2
 ```
 
 #### 7. Spirala z rekurencji
-Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 10 kart.
+Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy.
 ```plansza
 * . . . *
 . * . * .
@@ -173,7 +173,7 @@ Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz
 ^ . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -189,7 +189,7 @@ ZRÓB A ×4
 ```
 
 #### 8. Drzewo
-Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START. Masz tylko 14 kart.
+Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START.
 ```plansza
 L L L L L
 L L L L L
@@ -198,7 +198,7 @@ L L . L L
 L L ^ L L
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -220,7 +220,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 9. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0.
 ```plansza
 * . . * .
 . . . . .
@@ -229,7 +229,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -242,7 +242,7 @@ ZRÓB A ×4
 ```
 
 #### 10. Płatek śniegu
-Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Masz tylko 13 kart.
+Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START.
 ```plansza
 L L * L L
 L * * * L
@@ -251,7 +251,7 @@ L * * * L
 L L * L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -266,7 +266,7 @@ ZRÓB A ×2
 ```
 
 #### 11. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3…
 ```plansza
 L L L L L
 L L * L L
@@ -275,7 +275,7 @@ L * . L L
 > . . . L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -289,7 +289,7 @@ ZRÓB A ×3
 ```
 
 #### 12. Dolina
-Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Masz tylko 19 kart.
+Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej.
 ```plansza
 L L L L L
 L L L L L
@@ -298,7 +298,7 @@ L L L L L
 > . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -319,7 +319,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 13. Za róg tyle samo
-Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Masz tylko 9 kart.
+Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę.
 ```plansza
 ? . . . .
 ? . . ? .
@@ -328,7 +328,7 @@ Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB 
 ^ . . . .
 ```
 ```ustawienia
-limit: 9
+najlepiej: 9
 warianty: .#..*. ...#.* #.*...
 ```
 ```rozwiazanie
@@ -343,7 +343,7 @@ ZRÓB A
 ```
 
 #### 14. Schody i z powrotem
-Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Masz tylko 14 kart.
+Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START.
 ```plansza
 . . . ? .
 . . ? ? .
@@ -352,7 +352,7 @@ Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają
 ^ . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: .#..*. ...#.* #.*...
 ```
 ```rozwiazanie
@@ -367,7 +367,7 @@ ZRÓB A
 ```
 
 #### 15. Powrót po śladach
-Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Masz tylko 16 kart.
+Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START.
 ```plansza
 . ? ? . L
 . L L L L
@@ -376,7 +376,7 @@ Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za sk
 ^ L L L L
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: .*. ..* *..
 ```
 ```rozwiazanie
@@ -395,7 +395,7 @@ ZRÓB A
 ```
 
 #### 16. Ślady w lewo
-Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Masz tylko 16 kart.
+Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START.
 ```plansza
 L ? . . .
 L . L L ?
@@ -404,7 +404,7 @@ L L L L .
 L L L L ^
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: .*. ..* *..
 ```
 ```rozwiazanie
@@ -431,7 +431,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 1. Tam i z powrotem
-Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START. Masz tylko 8 kart.
+Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -442,7 +442,7 @@ Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przep
 . . . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 warianty: *#.. .*#. ..*# ...*
 ```
 ```rozwiazanie
@@ -457,7 +457,7 @@ ZRÓB A
 ```
 
 #### 2. Wczesny powrót
-Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START. Masz tylko 10 kart.
+Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -468,7 +468,7 @@ Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ
 . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: ..**#. .*..*# *....*
 ```
 ```rozwiazanie
@@ -483,7 +483,7 @@ ZRÓB A
 ```
 
 #### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Masz tylko 10 kart.
+Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -494,7 +494,7 @@ Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: s
 . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *... .*.. ..*. ...*
 ```
 ```rozwiazanie
@@ -509,7 +509,7 @@ ZRÓB A
 ```
 
 #### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START. Masz tylko 10 kart.
+Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -520,7 +520,7 @@ L . L . L . L
 . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *....* .*..*. ..**..
 ```
 ```rozwiazanie
@@ -542,7 +542,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 5. Kwadraty w kwadratach
-Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×6. Masz tylko 10 kart.
+Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×6.
 ```plansza
 . . . . . . *
 . . . . . * .
@@ -553,7 +553,7 @@ Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy s
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -569,7 +569,7 @@ ZRÓB A ×6
 ```
 
 #### 6. Góra z rekurencji
-W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0. Masz tylko 15 kart.
+W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -580,7 +580,7 @@ L * * L * * L
 ^ L L L L L *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -594,7 +594,7 @@ ZRÓB A ×3
 ```
 
 #### 7. Spirala z rekurencji
-Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 10 kart.
+Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy.
 ```plansza
 * . . . . . *
 . * . . . * .
@@ -605,7 +605,7 @@ Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -621,7 +621,7 @@ ZRÓB A ×6
 ```
 
 #### 8. Drzewo
-Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START. Masz tylko 14 kart.
+Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -632,7 +632,7 @@ L L L . L L L
 L L L ^ L L L
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -654,7 +654,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 9. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0.
 ```plansza
 * . . . . * .
 . . . . . . .
@@ -665,7 +665,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -678,7 +678,7 @@ ZRÓB A ×6
 ```
 
 #### 10. Płatek śniegu
-Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Masz tylko 13 kart.
+Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START.
 ```plansza
 L L L L L L L
 L L L * L L L
@@ -689,7 +689,7 @@ L L L * L L L
 L L L L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -704,7 +704,7 @@ ZRÓB A ×2
 ```
 
 #### 11. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3…
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -715,7 +715,7 @@ L * . L L L L
 > . . . L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -729,7 +729,7 @@ ZRÓB A ×3
 ```
 
 #### 12. Dolina
-Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Masz tylko 19 kart.
+Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -740,7 +740,7 @@ L L L L L L L
 > . . . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -761,7 +761,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 13. Za róg tyle samo
-Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Masz tylko 9 kart.
+Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę.
 ```plansza
 . . . . . . .
 ? . . . . . .
@@ -772,7 +772,7 @@ Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB 
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 9
+najlepiej: 9
 warianty: ...#.* .#..*. #.*...
 ```
 ```rozwiazanie
@@ -787,7 +787,7 @@ ZRÓB A
 ```
 
 #### 14. Schody i z powrotem
-Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Masz tylko 14 kart.
+Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START.
 ```plansza
 . . . . . ? .
 . . . . ? ? .
@@ -798,7 +798,7 @@ Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: .#.*.. ....#* #.*...
 ```
 ```rozwiazanie
@@ -813,7 +813,7 @@ ZRÓB A
 ```
 
 #### 15. Powrót po śladach
-Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Masz tylko 16 kart.
+Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START.
 ```plansza
 . . . ? . L L
 ? L L L ? L L
@@ -824,7 +824,7 @@ Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za sk
 ^ L L L L L L
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: ..* *.. .*.
 ```
 ```rozwiazanie
@@ -843,7 +843,7 @@ ZRÓB A
 ```
 
 #### 16. Ślady w lewo
-Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Masz tylko 16 kart.
+Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START.
 ```plansza
 L L L L L L L
 L L L . . . ?
@@ -854,7 +854,7 @@ L L L L L L .
 L L L L L L ^
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: ..* .*. *..
 ```
 ```rozwiazanie
@@ -881,7 +881,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 1. Tam i z powrotem
-Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START. Masz tylko 8 kart.
+Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -894,7 +894,7 @@ Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przep
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 warianty: *#.... .*#... ..*#.. .....*
 ```
 ```rozwiazanie
@@ -909,7 +909,7 @@ ZRÓB A
 ```
 
 #### 2. Wczesny powrót
-Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START. Masz tylko 10 kart.
+Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -922,7 +922,7 @@ Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: ...**#.. ..*..*#. .*....*# *......*
 ```
 ```rozwiazanie
@@ -937,7 +937,7 @@ ZRÓB A
 ```
 
 #### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Masz tylko 10 kart.
+Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -950,7 +950,7 @@ Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: s
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *..... ..*... ....*.
 ```
 ```rozwiazanie
@@ -965,7 +965,7 @@ ZRÓB A
 ```
 
 #### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START. Masz tylko 10 kart.
+Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -978,7 +978,7 @@ L . L . L . L . L
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *......* .*...*.. ...**...
 ```
 ```rozwiazanie
@@ -1000,7 +1000,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 5. Kwadraty w kwadratach
-Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8. Masz tylko 10 kart.
+Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8.
 ```plansza
 . . . . . . . . *
 . . . . . . . * .
@@ -1013,7 +1013,7 @@ Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy s
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1029,7 +1029,7 @@ ZRÓB A ×8
 ```
 
 #### 6. Góra z rekurencji
-W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0. Masz tylko 15 kart.
+W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1042,7 +1042,7 @@ L * * L L L * * L
 ^ L L L L L L L *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1056,7 +1056,7 @@ ZRÓB A ×4
 ```
 
 #### 7. Spirala z rekurencji
-Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 10 kart.
+Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy.
 ```plansza
 * . . . . . . . *
 . * . . . . . * .
@@ -1069,7 +1069,7 @@ Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1085,7 +1085,7 @@ ZRÓB A ×8
 ```
 
 #### 8. Drzewo
-Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START. Masz tylko 14 kart.
+Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1098,7 +1098,7 @@ L L L L . L L L L
 L L L L ^ L L L L
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1120,7 +1120,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 9. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0.
 ```plansza
 * . . . . . . * .
 . . . . . . . . .
@@ -1133,7 +1133,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1146,7 +1146,7 @@ ZRÓB A ×8
 ```
 
 #### 10. Płatek śniegu
-Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Masz tylko 13 kart.
+Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START.
 ```plansza
 L L L L * L L L L
 L L L L . L L L L
@@ -1159,7 +1159,7 @@ L L L L . L L L L
 L L L L * L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1174,7 +1174,7 @@ ZRÓB A ×2
 ```
 
 #### 11. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3…
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1187,7 +1187,7 @@ L * . . L L L L L
 > . . . . L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1201,7 +1201,7 @@ ZRÓB A ×4
 ```
 
 #### 12. Dolina
-Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Masz tylko 19 kart.
+Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1214,7 +1214,7 @@ L L L L L L L L L
 > . . . . . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1235,7 +1235,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 13. Za róg tyle samo
-Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Masz tylko 9 kart.
+Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę.
 ```plansza
 ? . . . . . . . .
 . . . . . . . ? .
@@ -1248,7 +1248,7 @@ Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB 
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 9
+najlepiej: 9
 warianty: ...#.* ..#.*. #*....
 ```
 ```rozwiazanie
@@ -1263,7 +1263,7 @@ ZRÓB A
 ```
 
 #### 14. Schody i z powrotem
-Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Masz tylko 14 kart.
+Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -1276,7 +1276,7 @@ Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: #.*... .#.*.. ....#*
 ```
 ```rozwiazanie
@@ -1291,7 +1291,7 @@ ZRÓB A
 ```
 
 #### 15. Powrót po śladach
-Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Masz tylko 16 kart.
+Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START.
 ```plansza
 L L L L L L L L L
 . . ? . ? . . L L
@@ -1304,7 +1304,7 @@ L L L L L L L L L
 ^ L L L L L L L L
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: ..* .*. *..
 ```
 ```rozwiazanie
@@ -1323,7 +1323,7 @@ ZRÓB A
 ```
 
 #### 16. Ślady w lewo
-Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Masz tylko 16 kart.
+Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START.
 ```plansza
 L . . . . ? . . .
 L . L L L L L L .
@@ -1336,7 +1336,7 @@ L L L L L L L L .
 L L L L L L L L ^
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: ..* .*. *..
 ```
 ```rozwiazanie
@@ -1364,7 +1364,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 1. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0.
 ```plansza
 * . . . . . . . . * .
 . . . . . . . . . . .
@@ -1379,7 +1379,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1392,7 +1392,7 @@ ZRÓB A ×10
 ```
 
 #### 2. Płatek śniegu
-Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Masz tylko 13 kart.
+Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START.
 ```plansza
 L L L L L L L L L L L
 L L L L L * L L L L L
@@ -1407,7 +1407,7 @@ L L L L L * L L L L L
 L L L L L L L L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1422,7 +1422,7 @@ ZRÓB A ×2
 ```
 
 #### 3. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3…
 ```plansza
 L L L L L L L L L L L
 L L L L L L L L L L L
@@ -1437,7 +1437,7 @@ L * . . . . L L L L L
 > . . . . . . L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1451,7 +1451,7 @@ ZRÓB A ×6
 ```
 
 #### 4. Dolina
-Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Masz tylko 19 kart.
+Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej.
 ```plansza
 L L L L L L L L L L L
 L L L L L L L L L L L
@@ -1466,7 +1466,7 @@ L L L L L L L L L L L
 > . . . . . . . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1487,7 +1487,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 5. Za róg tyle samo
-Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Masz tylko 9 kart.
+Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę.
 ```plansza
 ? . . . . . . . . . .
 . . . . . . . . . ? .
@@ -1502,7 +1502,7 @@ Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB 
 ^ . . . . . . . . . .
 ```
 ```ustawienia
-limit: 9
+najlepiej: 9
 warianty: ....#* #*.... ..#*..
 ```
 ```rozwiazanie
@@ -1517,7 +1517,7 @@ ZRÓB A
 ```
 
 #### 6. Schody i z powrotem
-Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Masz tylko 14 kart.
+Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START.
 ```plansza
 . . . . . . . . . . .
 . . . . . . . . ? . .
@@ -1532,7 +1532,7 @@ Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają
 ^ . . . . . . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ..#.*. ...#.* #*....
 ```
 ```rozwiazanie
@@ -1547,7 +1547,7 @@ ZRÓB A
 ```
 
 #### 7. Powrót po śladach
-Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Masz tylko 16 kart.
+Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START.
 ```plansza
 . . . . . . . . . L L
 . L L L L L L L . L L
@@ -1562,7 +1562,7 @@ Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za sk
 ^ L L L L L L L L L L
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: .*. ..* *..
 ```
 ```rozwiazanie
@@ -1581,7 +1581,7 @@ ZRÓB A
 ```
 
 #### 8. Ślady w lewo
-Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Masz tylko 16 kart.
+Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START.
 ```plansza
 L ? . . . ? . . . . .
 L . L L L L L L L L .
@@ -1596,7 +1596,7 @@ L L L L L L L L L L .
 L L L L L L L L L L ^
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: .*. *.. ..*
 ```
 ```rozwiazanie
@@ -1625,7 +1625,7 @@ parametr: tak
 wymagaj: rekurencja
 
 #### 1. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0.
 ```plansza
 * . . . . . . . . . . * .
 . . . . . . . . . . . . .
@@ -1642,7 +1642,7 @@ Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz
 ^ . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 8
+najlepiej: 8
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1655,7 +1655,7 @@ ZRÓB A ×12
 ```
 
 #### 2. Płatek śniegu
-Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Masz tylko 13 kart.
+Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START.
 ```plansza
 L L L L L L * L L L L L L
 L L L L L L . L L L L L L
@@ -1672,7 +1672,7 @@ L L L L L L . L L L L L L
 L L L L L L * L L L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1687,7 +1687,7 @@ ZRÓB A ×2
 ```
 
 #### 3. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3…
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -1704,7 +1704,7 @@ L * . . . . . . L L L L L
 > . . . . . . . . L L L L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1718,7 +1718,7 @@ ZRÓB A ×8
 ```
 
 #### 4. Dolina
-Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Masz tylko 19 kart.
+Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej.
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -1735,7 +1735,7 @@ L L L L L L L L L L L L L
 > . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 ```
 ```rozwiazanie
 PRZEPIS A
@@ -1756,7 +1756,7 @@ rekurencja: tak
 wymagaj: rekurencja
 
 #### 5. Za róg tyle samo
-Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Masz tylko 9 kart.
+Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę.
 ```plansza
 ? . . . . . . . . . . . .
 . . . . . . . . . . . ? .
@@ -1773,7 +1773,7 @@ Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB 
 ^ . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 9
+najlepiej: 9
 warianty: ..#*.. #*.... ....#*
 ```
 ```rozwiazanie
@@ -1788,7 +1788,7 @@ ZRÓB A
 ```
 
 #### 6. Schody i z powrotem
-Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Masz tylko 14 kart.
+Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START.
 ```plansza
 . . . . . . . . . . . . .
 . . . . . . . . . . ? . .
@@ -1805,7 +1805,7 @@ Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają
 ^ . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ....#* ..#*.. #*....
 ```
 ```rozwiazanie
@@ -1820,7 +1820,7 @@ ZRÓB A
 ```
 
 #### 7. Powrót po śladach
-Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Masz tylko 16 kart.
+Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START.
 ```plansza
 L L L L L L L L L L L L L
 . . . . . . . . . . ? L L
@@ -1837,7 +1837,7 @@ L L L L L L L L L L L L L
 ^ L L L L L L L L L L L L
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: .*. *.. ..*
 ```
 ```rozwiazanie
@@ -1856,7 +1856,7 @@ ZRÓB A
 ```
 
 #### 8. Ślady w lewo
-Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Masz tylko 16 kart.
+Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START.
 ```plansza
 L L . . . . . . . . . . .
 L L . L L L L L L L L L .
@@ -1873,7 +1873,7 @@ L L L L L L L L L L L L .
 L L L L L L L L L L L L ^
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: *.. .*. ..*
 ```
 ```rozwiazanie

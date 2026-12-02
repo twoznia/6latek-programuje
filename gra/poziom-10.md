@@ -11,7 +11,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 1. Kałuża, lawa albo nic
-Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź. Masz tylko 15 kart.
+Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź.
 ```plansza
 . . . * .
 . . . ? .
@@ -20,7 +20,7 @@ Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA
 . . . ^ .
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: L. .L .K
 ```
 ```rozwiazanie
@@ -36,7 +36,7 @@ KONIEC
 ```
 
 #### 2. Prosto, w lewo albo w prawo
-JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania. Masz tylko 10 kart.
+JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania.
 ```plansza
 L L . . .
 L . ? L .
@@ -45,7 +45,7 @@ L . L L ?
 ^ L L L L
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *. .*
 ```
 ```rozwiazanie
@@ -62,7 +62,7 @@ IDŹ
 ```
 
 #### 3. Z lewej, z prawej albo wcale
-Czasem skarbu nie ma. JEŚLI w lewo wolne, weź skarb z lewej. A JEŚLI w prawo, z prawej. Masz tylko 16 kart.
+Skarb z lewej, z prawej albo wcale. Tu W PRZECIWNYM RAZIE nie trzeba.
 ```plansza
 . . ? . ?
 . . ? . ?
@@ -71,7 +71,7 @@ Czasem skarbu nie ma. JEŚLI w lewo wolne, weź skarb z lewej. A JEŚLI w prawo,
 . . . ^ .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: LLL*L*L* L*LLL*LL *L*LL*LL
 ```
 ```rozwiazanie
@@ -86,7 +86,7 @@ KONIEC
 ```
 
 #### 4. Kałuża, klocek albo droga
-Jak gra 13 z poziomu 9, ale z A JEŚLI. Ile kart KONIEC oszczędzasz? Masz tylko 15 kart.
+Jak gra 13 z poziomu 9, ale z A JEŚLI.
 ```plansza
 . . # . .
 . . . . .
@@ -95,7 +95,7 @@ L . . . .
 > ? ? ? *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: ..# .K. K..
 ```
 ```rozwiazanie
@@ -115,7 +115,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 5. Kręta ścieżka z kałużami
-Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Masz tylko 12 kart.
+Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo.
 ```plansza
 . . ? L L
 . L ? L L
@@ -124,7 +124,7 @@ L . . L L
 > . L L L
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: .K* *K.
 ```
 ```rozwiazanie
@@ -143,7 +143,7 @@ IDŹ
 ```
 
 #### 6. Ślimak z kałużami
-Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Masz tylko 10 kart.
+Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo.
 ```plansza
 . . . . .
 . L L L .
@@ -152,7 +152,7 @@ Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Masz
 . . . . <
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: K .
 ```
 ```rozwiazanie
@@ -169,7 +169,7 @@ IDŹ
 ```
 
 #### 7. Ślimak w lewo z kałużami
-Ślimak kręci się w lewo. Którą kartę trzeba zmienić? Masz tylko 10 kart.
+Ślimak kręci się w lewo. Którą kartę trzeba zmienić?
 ```plansza
 . . . . <
 . L L L L
@@ -178,7 +178,7 @@ IDŹ
 . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: K .
 ```
 ```rozwiazanie
@@ -195,7 +195,7 @@ IDŹ
 ```
 
 #### 8. Długa kręta ścieżka
-Dłuższa ścieżka, a program ten sam co w grze 2. Masz tylko 10 kart.
+Dłuższa ścieżka, a program ten sam co w grze 2.
 ```plansza
 L . . . .
 L ? L L .
@@ -204,7 +204,7 @@ L . . L L
 > . L L L
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: .* *.
 ```
 ```rozwiazanie
@@ -225,7 +225,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 9. Skarby nad, pod albo wcale
-Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma. Masz tylko 16 kart.
+Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma.
 ```plansza
 . . . . #
 . ? ? ? ?
@@ -234,7 +234,7 @@ Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma. Masz tylko 16 kart
 . . . . .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: LLLL*LL* *LLLL**L LL*L**LL
 ```
 ```rozwiazanie
@@ -249,7 +249,7 @@ KONIEC
 ```
 
 #### 10. Pułapki na drodze
-Więcej pułapek i więcej prób. Ten sam program co w grze 1. Masz tylko 15 kart.
+Więcej pułapek i więcej prób. Ten sam program co w grze 1.
 ```plansza
 . . * . .
 . . ? . .
@@ -258,7 +258,7 @@ L . . . .
 . . ^ . .
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: LL KK .L ..
 ```
 ```rozwiazanie
@@ -274,7 +274,7 @@ KONIEC
 ```
 
 #### 11. Więcej prób
-Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w każdej próbie. Masz tylko 16 kart.
+Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w każdej próbie.
 ```plansza
 . . ? . ?
 L . ? . ?
@@ -283,7 +283,7 @@ L . ? . ?
 . . . ^ .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: LLL*LLLL L**LL*LL LLL*L*L*
 ```
 ```rozwiazanie
@@ -298,7 +298,7 @@ KONIEC
 ```
 
 #### 12. Kałuże i klocki
-Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek. Masz tylko 15 kart.
+Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek.
 ```plansza
 . . # . .
 . # . # #
@@ -307,7 +307,7 @@ Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek. M
 > ? ? ? *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: K.# .#. K.K #.#
 ```
 ```rozwiazanie
@@ -327,7 +327,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 13. Labirynt prawej ręki
-Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej. Masz tylko 14 kart.
+Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej.
 ```plansza
 . . . . .
 . # # # .
@@ -336,7 +336,7 @@ Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć 
 > . . ? *
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: # .
 ```
 ```rozwiazanie
@@ -355,7 +355,7 @@ IDŹ
 ```
 
 #### 14. Labirynt lewej ręki
-Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach. Masz tylko 14 kart.
+Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach.
 ```plansza
 . . . . .
 ? # . # .
@@ -364,7 +364,7 @@ Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach. Masz tylko
 ^ # * . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: # .
 ```
 ```rozwiazanie
@@ -383,7 +383,7 @@ IDŹ
 ```
 
 #### 15. Labirynt z drzwiami
-Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb w każdym labiryncie. Masz tylko 14 kart.
+Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb w każdym labiryncie.
 ```plansza
 . . . . .
 . # ? # .
@@ -392,7 +392,7 @@ Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb
 ^ # . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ## #. .#
 ```
 ```rozwiazanie
@@ -411,7 +411,7 @@ IDŹ
 ```
 
 #### 16. Wielka zagadka
-Cztery różne labirynty i jeden program. Którą ręką do ściany? Masz tylko 14 kart.
+Cztery różne labirynty i jeden program. Którą ręką do ściany?
 ```plansza
 . . . . .
 . # . # #
@@ -420,7 +420,7 @@ Cztery różne labirynty i jeden program. Którą ręką do ściany? Masz tylko 
 > . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ## #. .# ..
 ```
 ```rozwiazanie
@@ -445,7 +445,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 1. Kałuża, lawa albo nic
-Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź. Masz tylko 15 kart.
+Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź.
 ```plansza
 * . . . . . .
 ? . L . # . .
@@ -456,7 +456,7 @@ Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA
 ^ . . L . . .
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: .KL ..K K.K
 ```
 ```rozwiazanie
@@ -472,7 +472,7 @@ KONIEC
 ```
 
 #### 2. Prosto, w lewo albo w prawo
-JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania. Masz tylko 10 kart.
+JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania.
 ```plansza
 L L L L . . .
 L L L L ? L .
@@ -483,7 +483,7 @@ L L L . . L .
 ^ L L L L L ?
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: .* *.
 ```
 ```rozwiazanie
@@ -500,7 +500,7 @@ IDŹ
 ```
 
 #### 3. Z lewej, z prawej albo wcale
-Czasem skarbu nie ma. JEŚLI w lewo wolne, weź skarb z lewej. A JEŚLI w prawo, z prawej. Masz tylko 16 kart.
+Skarb z lewej, z prawej albo wcale. Tu W PRZECIWNYM RAZIE nie trzeba.
 ```plansza
 . . . . ? . ?
 . . . . . . .
@@ -511,7 +511,7 @@ L . . . ? . ?
 . . L . . ^ .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: L**LLL *LL*LL LL*LL*
 ```
 ```rozwiazanie
@@ -526,7 +526,7 @@ KONIEC
 ```
 
 #### 4. Kałuża, klocek albo droga
-Jak gra 13 z poziomu 9, ale z A JEŚLI. Ile kart KONIEC oszczędzasz? Masz tylko 15 kart.
+Jak gra 13 z poziomu 9, ale z A JEŚLI.
 ```plansza
 . . . . . L .
 . . . . . . .
@@ -537,7 +537,7 @@ Jak gra 13 z poziomu 9, ale z A JEŚLI. Ile kart KONIEC oszczędzasz? Masz tylko
 > ? ? ? ? ? *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: .#.K. K..#. ..#..
 ```
 ```rozwiazanie
@@ -557,7 +557,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 5. Kręta ścieżka z kałużami
-Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Masz tylko 12 kart.
+Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo.
 ```plansza
 L L L L . ? .
 L L L . . L .
@@ -568,7 +568,7 @@ L . ? . . L L
 ^ L L L L L L
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: K.*. .*.K ..*K
 ```
 ```rozwiazanie
@@ -587,7 +587,7 @@ IDŹ
 ```
 
 #### 6. Ślimak z kałużami
-Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Masz tylko 10 kart.
+Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo.
 ```plansza
 . . . . . L v
 . L L L . L .
@@ -598,7 +598,7 @@ Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Masz
 . . . ? . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: K. .K KK
 ```
 ```rozwiazanie
@@ -615,7 +615,7 @@ IDŹ
 ```
 
 #### 7. Ślimak w lewo z kałużami
-Ślimak kręci się w lewo. Którą kartę trzeba zmienić? Masz tylko 10 kart.
+Ślimak kręci się w lewo. Którą kartę trzeba zmienić?
 ```plansza
 . . . . . . .
 . L L L L L .
@@ -626,7 +626,7 @@ IDŹ
 . . ? . . L ^
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: KK K. ..
 ```
 ```rozwiazanie
@@ -643,7 +643,7 @@ IDŹ
 ```
 
 #### 8. Długa kręta ścieżka
-Dłuższa ścieżka, a program ten sam co w grze 2. Masz tylko 10 kart.
+Dłuższa ścieżka, a program ten sam co w grze 2.
 ```plansza
 . . . . . L L
 . L L L . . L
@@ -654,7 +654,7 @@ L L . L L L L
 > . . L L L L
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: .* *.
 ```
 ```rozwiazanie
@@ -675,7 +675,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 9. Skarby nad, pod albo wcale
-Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma. Masz tylko 16 kart.
+Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma.
 ```plansza
 . . ? . ? . ?
 > . . . . . .
@@ -686,7 +686,7 @@ L # # . . . #
 . L . . . . .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: *LLLL* LL*L*L L*LLLL
 ```
 ```rozwiazanie
@@ -701,7 +701,7 @@ KONIEC
 ```
 
 #### 10. Pułapki na drodze
-Więcej pułapek i więcej prób. Ten sam program co w grze 1. Masz tylko 15 kart.
+Więcej pułapek i więcej prób. Ten sam program co w grze 1.
 ```plansza
 . . . * . . .
 . . . ? . L .
@@ -712,7 +712,7 @@ L . . ? . . L
 . . . ^ . . L
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: .KK KL. ..K .LL
 ```
 ```rozwiazanie
@@ -728,7 +728,7 @@ KONIEC
 ```
 
 #### 11. Więcej prób
-Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w każdej próbie. Masz tylko 16 kart.
+Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w każdej próbie.
 ```plansza
 . ? . ? . . .
 . . . . . . .
@@ -739,7 +739,7 @@ Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w
 . . ^ . . . .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: L*LLLL L*LLL* LLLLL* L**LLL
 ```
 ```rozwiazanie
@@ -754,7 +754,7 @@ KONIEC
 ```
 
 #### 12. Kałuże i klocki
-Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek. Masz tylko 15 kart.
+Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek.
 ```plansza
 # . . . . . #
 L L . . . . .
@@ -765,7 +765,7 @@ L . . . . . .
 > ? ? ? ? ? *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: K..#. K.... ..K.. ...#.
 ```
 ```rozwiazanie
@@ -785,7 +785,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 13. Labirynt prawej ręki
-Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej. Masz tylko 14 kart.
+Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej.
 ```plansza
 . . . . . . *
 . # # # # # #
@@ -796,7 +796,7 @@ Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć 
 > . . . . ? .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ## #.
 ```
 ```rozwiazanie
@@ -815,7 +815,7 @@ IDŹ
 ```
 
 #### 14. Labirynt lewej ręki
-Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach. Masz tylko 14 kart.
+Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach.
 ```plansza
 . . . . . . *
 . # ? # # # #
@@ -826,7 +826,7 @@ Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach. Masz tylko
 ^ # . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ## #.
 ```
 ```rozwiazanie
@@ -845,7 +845,7 @@ IDŹ
 ```
 
 #### 15. Labirynt z drzwiami
-Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb w każdym labiryncie. Masz tylko 14 kart.
+Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb w każdym labiryncie.
 ```plansza
 . . . . . . .
 . # . # # # .
@@ -856,7 +856,7 @@ Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb
 > . . ? * . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ### ##. #.#
 ```
 ```rozwiazanie
@@ -875,7 +875,7 @@ IDŹ
 ```
 
 #### 16. Wielka zagadka
-Cztery różne labirynty i jeden program. Którą ręką do ściany? Masz tylko 14 kart.
+Cztery różne labirynty i jeden program. Którą ręką do ściany?
 ```plansza
 . . . . . . .
 . # # # ? # .
@@ -886,7 +886,7 @@ Cztery różne labirynty i jeden program. Którą ręką do ściany? Masz tylko 
 ^ ? . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: #### ##.# #.## .###
 ```
 ```rozwiazanie
@@ -911,7 +911,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 1. Kałuża, lawa albo nic
-Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź. Masz tylko 15 kart.
+Na polach ? jest kałuża, lawa albo nic. JEŚLI KAŁUŻA?, SKOCZ. A JEŚLI LAWA?, obejdź ją z prawej. W PRZECIWNYM RAZIE IDŹ ×2. Robot robi tylko pierwszą pasującą gałąź.
 ```plansza
 L . * . . . L . L
 . . ? . . . . # .
@@ -924,7 +924,7 @@ L . * . . . L . L
 . . ^ . . L . . .
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: KLK. .LK. KKLK KKK.
 ```
 ```rozwiazanie
@@ -940,7 +940,7 @@ KONIEC
 ```
 
 #### 2. Prosto, w lewo albo w prawo
-JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania. Masz tylko 10 kart.
+JEŚLI WOLNE?, IDŹ. A JEŚLI WOLNE W LEWO?, skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Jedna karta KONIEC zamyka wszystkie pytania.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -953,7 +953,7 @@ L . L . L . . L .
 > . L . . . L L ?
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: .* *.
 ```
 ```rozwiazanie
@@ -970,7 +970,7 @@ IDŹ
 ```
 
 #### 3. Z lewej, z prawej albo wcale
-Czasem skarbu nie ma. JEŚLI w lewo wolne, weź skarb z lewej. A JEŚLI w prawo, z prawej. Masz tylko 16 kart.
+Skarb z lewej, z prawej albo wcale. Tu W PRZECIWNYM RAZIE nie trzeba.
 ```plansza
 # . . . ? . ? . L
 . . . L . . . L .
@@ -983,7 +983,7 @@ L . . . ? . ? . .
 . . . L . ^ . . .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: LLL**LLL *LL*L*LL LL*LLLLL
 ```
 ```rozwiazanie
@@ -998,7 +998,7 @@ KONIEC
 ```
 
 #### 4. Kałuża, klocek albo droga
-Jak gra 13 z poziomu 9, ale z A JEŚLI. Ile kart KONIEC oszczędzasz? Masz tylko 15 kart.
+Jak gra 13 z poziomu 9, ale z A JEŚLI.
 ```plansza
 . L . . . . . . .
 # . . . . . . . .
@@ -1011,7 +1011,7 @@ Jak gra 13 z poziomu 9, ale z A JEŚLI. Ile kart KONIEC oszczędzasz? Masz tylko
 > ? ? ? ? ? ? ? *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: ..#.K.. K.K..#. .#.K...
 ```
 ```rozwiazanie
@@ -1031,7 +1031,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 5. Kręta ścieżka z kałużami
-Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Masz tylko 12 kart.
+Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo.
 ```plansza
 L . . . L L L L L
 L . L . . . . L L
@@ -1044,7 +1044,7 @@ L L L L L L L L .
 ^ L . . . ? . L L
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: .K*. *..K .K*K *K.K
 ```
 ```rozwiazanie
@@ -1063,7 +1063,7 @@ IDŹ
 ```
 
 #### 6. Ślimak z kałużami
-Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Masz tylko 10 kart.
+Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo.
 ```plansza
 . . . . . . ? . .
 . L L L L L L L .
@@ -1076,7 +1076,7 @@ Kałuża? SKOCZ. A JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Masz
 . . . . . . . . <
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: KK .. K. .K
 ```
 ```rozwiazanie
@@ -1093,7 +1093,7 @@ IDŹ
 ```
 
 #### 7. Ślimak w lewo z kałużami
-Ślimak kręci się w lewo. Którą kartę trzeba zmienić? Masz tylko 10 kart.
+Ślimak kręci się w lewo. Którą kartę trzeba zmienić?
 ```plansza
 . . ? . . . . . <
 . L L L L L L L L
@@ -1106,7 +1106,7 @@ IDŹ
 . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: K. .K KK ..
 ```
 ```rozwiazanie
@@ -1123,7 +1123,7 @@ IDŹ
 ```
 
 #### 8. Długa kręta ścieżka
-Dłuższa ścieżka, a program ten sam co w grze 2. Masz tylko 10 kart.
+Dłuższa ścieżka, a program ten sam co w grze 2.
 ```plansza
 L . . . . . L L L
 . . L L L . L L L
@@ -1136,7 +1136,7 @@ L L . . . L . . .
 ^ L L L L L L L L
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *. .*
 ```
 ```rozwiazanie
@@ -1157,7 +1157,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 9. Skarby nad, pod albo wcale
-Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma. Masz tylko 16 kart.
+Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma.
 ```plansza
 . # . . . . # . .
 . # . . L L . . .
@@ -1170,7 +1170,7 @@ Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma. Masz tylko 16 kart
 . # . . . . . . .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: *LLLLL*L LLL***LL L**LLLL* *LL*LL*L
 ```
 ```rozwiazanie
@@ -1185,7 +1185,7 @@ KONIEC
 ```
 
 #### 10. Pułapki na drodze
-Więcej pułapek i więcej prób. Ten sam program co w grze 1. Masz tylko 15 kart.
+Więcej pułapek i więcej prób. Ten sam program co w grze 1.
 ```plansza
 * . . . # # L . .
 ? . . . # # . L .
@@ -1198,7 +1198,7 @@ Więcej pułapek i więcej prób. Ten sam program co w grze 1. Masz tylko 15 kar
 ^ . . . . L . # .
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: LKK. .L.. K.LK .LLK .KK.
 ```
 ```rozwiazanie
@@ -1214,7 +1214,7 @@ KONIEC
 ```
 
 #### 11. Więcej prób
-Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w każdej próbie. Masz tylko 16 kart.
+Skarb leży z lewej, z prawej albo go nie ma. Ten sam program musi zadziałać w każdej próbie.
 ```plansza
 . . . . ? . ? . #
 . . . L . . . # .
@@ -1227,7 +1227,7 @@ L . . . ? . ? . L
 # . . L . ^ . . .
 ```
 ```ustawienia
-limit: 16
+najlepiej: 16
 warianty: *LL*LLLL LLL*LLL* L*L**LLL L*LL*LLL LL*LLLL*
 ```
 ```rozwiazanie
@@ -1242,7 +1242,7 @@ KONIEC
 ```
 
 #### 12. Kałuże i klocki
-Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek. Masz tylko 15 kart.
+Dłuższy tor przeszkód. Kolejność pytań: najpierw kałuża, potem klocek.
 ```plansza
 L . . . # . . L .
 . . . . . . L . .
@@ -1255,7 +1255,7 @@ L . L # . . . . .
 > ? ? ? ? ? ? ? *
 ```
 ```ustawienia
-limit: 15
+najlepiej: 15
 warianty: .#...#. ....#.. K...... ....K.K ..#.#..
 ```
 ```rozwiazanie
@@ -1275,7 +1275,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, A JEŚLI, W PRZECIWNYM RAZIE
 pytania: WOLNE?, NIE WOLNE?, WOLNE W LEWO?, WOLNE W PRAWO?, SKARB?, NIE SKARB?, NIE ŚCIANA?, KAŁUŻA?, LAWA?, KLOCEK?
 
 #### 13. Labirynt prawej ręki
-Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej. Masz tylko 14 kart.
+Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej.
 ```plansza
 * . . . . . . . .
 # # # # . # # # .
@@ -1288,7 +1288,7 @@ Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć 
 > . . # . . . # .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ### #.#
 ```
 ```rozwiazanie
@@ -1307,7 +1307,7 @@ IDŹ
 ```
 
 #### 14. Labirynt lewej ręki
-Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach. Masz tylko 14 kart.
+Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach.
 ```plansza
 . # . . . . . # .
 . # . # . # . # .
@@ -1320,7 +1320,7 @@ Teraz lewa ręka na ścianie. Zamień strony w pytaniach i skrętach. Masz tylko
 > . . . . # * . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ### #.#
 ```
 ```rozwiazanie
@@ -1339,7 +1339,7 @@ IDŹ
 ```
 
 #### 15. Labirynt z drzwiami
-Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb w każdym labiryncie. Masz tylko 14 kart.
+Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb w każdym labiryncie.
 ```plansza
 . . . # . . . . .
 . # . # . # # # .
@@ -1352,7 +1352,7 @@ Na polach ? są drzwi: raz otwarte, raz zamknięte. Program musi znaleźć skarb
 ^ ? . . . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: #### ###. ##.#
 ```
 ```rozwiazanie
@@ -1371,7 +1371,7 @@ IDŹ
 ```
 
 #### 16. Wielka zagadka
-Cztery różne labirynty i jeden program. Którą ręką do ściany? Masz tylko 14 kart.
+Cztery różne labirynty i jeden program. Którą ręką do ściany?
 ```plansza
 . . . . . . . # *
 . # # # # # . # .
@@ -1384,7 +1384,7 @@ Cztery różne labirynty i jeden program. Którą ręką do ściany? Masz tylko 
 > . . . . . . . .
 ```
 ```ustawienia
-limit: 14
+najlepiej: 14
 warianty: ###.# ##.## ##.#. #.###
 ```
 ```rozwiazanie

@@ -1,4 +1,4 @@
-// Pomoc w grze online: jak działa każda karta, pytanie i pole, z przykładami dla poziomów 1-10.
+// Pomoc w grze online: jak działa każda karta, pytanie i pole, z przykładami dla poziomów 1-10 i Free Style.
 // Plik pisany ręcznie (nie generowany). Każdy przykład to mała gra: przycisk „Wypróbuj” otwiera ją
 // z gotowym programem, a narzedzia/test_online.js sprawdza, że każdy przykład kończy się BRAWO.
 // Format przykładu jak gra w gra/gry.js: plansza (kwadrat), program/przepis jako karty [nazwa, liczba|pytanie].
@@ -76,7 +76,7 @@
           przyklad: { id: "monety", tytul: "Razem 5", wynik: "2 + 3 = 5. Dokładnie tyle trzeba!", karty: R, suma: 5,
             plansza: [". 3 .", ". 2 .", ". ^ ."], program: [["IDŹ", 2]] } },
         { pole: "?", nazwa: "Niespodzianka", tekst: "Pole ? przy każdej próbie może być inne. Program musi zadziałać za każdym razem. Pomaga karta JEŚLI." },
-        { limit: true, nazwa: "Limit kart", tekst: "„Karty: 4 z 6” znaczy: masz najwyżej 6 kart. Za mało? Pomoże POWTÓRZ albo przepis." }
+        { najlepiej: true, nazwa: "Najlepsze rozwiązanie i gwiazdki", tekst: "„Karty: 5 · najlepiej 4” znaczy: twój program ma 5 kart, a najlepsze rozwiązanie ma 4. Możesz użyć więcej kart. Za 4 karty (albo mniej) są 3 gwiazdki, za 5 lub 6 kart 2 gwiazdki, a za więcej 1. Chcesz krócej? Pomoże POWTÓRZ albo przepis." }
       ]
     },
     {
@@ -162,7 +162,7 @@
     {
       poziom: 7,
       dla: "trudny",
-      wstep: "Rekurencja: przepis woła sam siebie. Do tego META i ogólne algorytmy z limitem kart.",
+      wstep: "Rekurencja: przepis woła sam siebie. Do tego META i ogólne algorytmy w jak najmniejszej liczbie kart.",
       rzeczy: [
         { karta: "ZRÓB A", nazwa: "Rekurencja", tekst: "Na tym poziomie kartę ZRÓB A można położyć w samym przepisie A. Wtedy przepis zaczyna się od nowa, a potem wraca i kończy to, co zostało. Potrzebne jest pytanie, które zatrzyma wołanie.",
           przyklad: { id: "rekurencja", tytul: "Tam i z powrotem", wynik: "Każde IDŹ za ZRÓB A czeka na powrót. Robot idzie do ściany, odwraca się i wraca na START.", karty: K7,
@@ -230,6 +230,25 @@
           przyklad: { id: "kolejnosc", tytul: "Trzy drogi", wynik: "Robot przy każdym polu pyta po kolei i sam znajduje krętą drogę do skarbu.", karty: K10, pytania: P9,
             plansza: ["L . *", ". . L", "^ L L"],
             program: [["DOPÓKI", "NIE SKARB?"], ["JEŚLI", "WOLNE?"], ["IDŹ", 1], ["A JEŚLI", "WOLNE W LEWO?"], ["SKRĘĆ W LEWO", 1], ["W PRZECIWNYM RAZIE", 1], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1], ["KONIEC", 1], ["IDŹ", 1]] } }
+      ]
+    },
+    {
+      poziom: 0, nazwa: "Free Style",
+      wstep: "Free Style to pusta plansza do rysowania: bez ścian, lawy i skarbów, bez zadania i bez punktów. Robot startuje na środku i zostawia za sobą pomarańczową kreskę. Ułóż dowolny program i zobacz, co narysuje. Nad planszą widać, ile kresek już jest. Wybierz Free Style na stronie startowej.",
+      rzeczy: [
+        { pole: "^", nazwa: "Plansze i karty", tekst: "Im większa plansza, tym więcej kart. 5 × 5: IDŹ, SKRĘĆ i OBRÓĆ SIĘ. 7 × 7: dochodzi pętla POWTÓRZ. 9 × 9: JEŚLI i przepis A. 11 × 11: pętla DOPÓKI i zmienna N. 13 × 13: druga zmienna M, META, pytania złożone i przepis, który woła sam siebie. Plansze 11 × 11 i 13 × 13 są tylko na komputerze. Brzeg planszy to jedyna przeszkoda: tam robot się zatrzymuje." },
+        { karta: "POWTÓRZ", nazwa: "Kwadrat", tekst: "Bok i skręt, cztery razy: tak rysuje się kwadrat. Spróbuj zmienić liczbę kroków albo kierunek skrętu.",
+          przyklad: { id: "free-kwadrat", tytul: "Kwadrat", wynik: "Cztery boki po dwa kroki: kwadrat!", karty: K2, freestyle: true,
+            plansza: [". . . . .", ". . . . .", ". . ^ . .", ". . . . .", ". . . . ."],
+            program: [["POWTÓRZ", 4], ["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1]] } },
+        { karta: "DOPÓKI", nazwa: "Do brzegu", tekst: "DOPÓKI WOLNE? IDŹ prowadzi robota aż do brzegu planszy, na każdej planszy tak samo.",
+          przyklad: { id: "free-ramka", tytul: "Ramka", wynik: "Do brzegu i w prawo, cztery razy: robot obszedł całą planszę.", karty: K3, freestyle: true, pytania: ["WOLNE?"],
+            plansza: [". . . . .", ". . . . .", ". . ^ . .", ". . . . .", ". . . . ."],
+            program: [["POWTÓRZ", 4], ["DOPÓKI", "WOLNE?"], ["IDŹ", 1], ["KONIEC", 1], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1]] } },
+        { karta: "N +", nazwa: "Spirala", tekst: "IDŹ ×N, skręt i N + 1: każdy bok jest o jeden krok dłuższy. Tak powstaje spirala.",
+          przyklad: { id: "free-spirala", tytul: "Spirala", wynik: "Boki 1, 2, 3, 4, 5: spirala!", karty: K4, freestyle: true,
+            plansza: [". . . . . . .", ". . . . . . .", ". . . . . . .", ". . . ^ . . .", ". . . . . . .", ". . . . . . .", ". . . . . . ."],
+            program: [["N =", 1], ["POWTÓRZ", 5], ["IDŹ", "N"], ["SKRĘĆ W PRAWO", 1], ["N +", 1], ["KONIEC", 1]] } }
       ]
     }
   ];

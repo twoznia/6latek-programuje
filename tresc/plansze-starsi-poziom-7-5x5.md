@@ -1,9 +1,9 @@
 # Plansze 5 × 5 dla starszych, poziom 7 (trudny) (1/4)
 
-Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie.
+Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
 ### 1. Tam i z powrotem
-Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START. Masz tylko 8 kart. Warianty pól ?: 1) S #; 2) · S. Przepis A musi wołać sam siebie.
+Bez zmiennej i bez liczenia! Przepis A: jeśli wolne, IDŹ, ZRÓB A (cały przepis jeszcze raz), IDŹ. Jeśli nie, OBRÓĆ SIĘ. Każde IDŹ po ZRÓB A czeka, aż wróci wywołanie, więc robot wraca tyle samo kroków. Wróć na START. Warianty pól ?: 1) S #; 2) · S. Przepis A musi wołać sam siebie. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 . . . . .
 . L . . .
@@ -23,7 +23,7 @@ ZRÓB A
 ```
 
 ### 2. Wczesny powrót
-Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START. Masz tylko 10 kart. Warianty pól ?: 1) · S S #; 2) S · · S. Przepis A musi wołać sam siebie.
+Przepis zaczyna od strażnika: jeśli przed robotem nie jest wolne, OBRÓĆ SIĘ i META (powrót z tego wywołania). Po każdym powrocie robot robi 2 kroki, więc dochodzi dwa razy dalej, do drugiego skarbu za START. Warianty pól ?: 1) · S S #; 2) S · · S. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . .
 . . . . .
@@ -43,7 +43,7 @@ ZRÓB A
 ```
 
 ### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Masz tylko 10 kart. Warianty pól ?: 1) S ·; 2) · S. Przepis A musi wołać sam siebie.
+Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Warianty pól ?: 1) S ·; 2) · S. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . .
 . . . . .
@@ -63,7 +63,7 @@ ZRÓB A
 ```
 
 ### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START. Masz tylko 10 kart. Warianty pól ?: 1) S · · S; 2) · S S ·; 3) · S · S. Przepis A musi wołać sam siebie.
+Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START. Warianty pól ?: 1) S · · S; 2) · S S ·; 3) · S · S. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . .
 L . L . L
@@ -87,7 +87,7 @@ ZRÓB A ×2
 # Plansze 5 × 5 dla starszych, poziom 7 (trudny) (2/4)
 
 ### 5. Kwadraty w kwadratach
-Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×4. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
+Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×4. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . *
 . . . * .
@@ -109,7 +109,7 @@ ZRÓB A ×4
 ```
 
 ### 6. Góra z rekurencji
-W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0. Masz tylko 15 kart. Przepis A musi wołać sam siebie.
+W drodze w górę robot robi schodki przed ZRÓB A, a w drodze w dół te karty, które leżą po ZRÓB A. Szczyt to moment, gdy N = 0. Przepis A musi wołać sam siebie. Najlepiej: 15 kart = ★★★, 16–17 = ★★.
 ```plansza
 L L L L L
 L L L L L
@@ -129,7 +129,7 @@ ZRÓB A ×2
 ```
 
 ### 7. Spirala z rekurencji
-Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Masz tylko 10 kart. Przepis A musi wołać sam siebie.
+Dwa boki po N pól i wywołanie z N − 1. Robot kończy w środku planszy. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 * . . . *
 . * . * .
@@ -151,7 +151,7 @@ ZRÓB A ×4
 ```
 
 ### 8. Drzewo
-Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START. Masz tylko 14 kart. Przepis A musi wołać sam siebie.
+Pień o długości N, a na jego końcu dwie gałęzie: mniejsze drzewa z N − 1, w lewo i w prawo. Każdy liść to skarb. Robot wraca pod pień. Wróć na START. Przepis A musi wołać sam siebie. Najlepiej: 14 kart = ★★★, 15–16 = ★★.
 ```plansza
 L L L L L
 L L L L L
@@ -176,7 +176,7 @@ ZRÓB A ×2
 # Plansze 5 × 5 dla starszych, poziom 7 (trudny) (3/4)
 
 ### 9. Ślimak z rekurencji
-Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Masz tylko 8 kart. Przepis A musi wołać sam siebie.
+Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Przepis A musi wołać sam siebie. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 * . . * .
 . . . . .
@@ -195,7 +195,7 @@ ZRÓB A ×4
 ```
 
 ### 10. Płatek śniegu
-Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Masz tylko 13 kart. Przepis A musi wołać sam siebie.
+Plus, a na końcu każdego ramienia mniejszy plus. Robot wraca do środka. Wróć na START. Przepis A musi wołać sam siebie. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 L L * L L
 L * * * L
@@ -216,7 +216,7 @@ ZRÓB A ×2
 ```
 
 ### 11. Słupki rosną
-Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Masz tylko 13 kart. Przepis A musi wołać sam siebie.
+Przepis najpierw woła sam siebie z N − 1, a dopiero potem stawia słupek o wysokości N. Dlatego słupki rosną: 1, 2, 3… Przepis A musi wołać sam siebie. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 L L L L L
 L L * L L
@@ -236,7 +236,7 @@ ZRÓB A ×3
 ```
 
 ### 12. Dolina
-Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Masz tylko 19 kart. Przepis A musi wołać sam siebie.
+Te same karty przed wywołaniem i po nim: słupki maleją w drodze w dół rekurencji i rosną w drodze powrotnej. Przepis A musi wołać sam siebie. Najlepiej: 19 kart = ★★★, 20–21 = ★★.
 ```plansza
 L L L L L
 L L L L L
@@ -261,7 +261,7 @@ ZRÓB A ×2
 # Plansze 5 × 5 dla starszych, poziom 7 (trudny) (4/4)
 
 ### 13. Za róg tyle samo
-Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Masz tylko 9 kart. Warianty pól ?: 1) · # · · S ·; 2) · · · # · S; 3) # · S · · ·. Przepis A musi wołać sam siebie.
+Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Warianty pól ?: 1) · # · · S ·; 2) · · · # · S; 3) # · S · · ·. Przepis A musi wołać sam siebie. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
 ```plansza
 ? . . . .
 ? . . ? .
@@ -281,7 +281,7 @@ ZRÓB A
 ```
 
 ### 14. Schody i z powrotem
-Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Masz tylko 14 kart. Warianty pól ?: 1) · # · · S ·; 2) · · · # · S; 3) # · S · · ·. Przepis A musi wołać sam siebie.
+Schodkami w górę, aż nad robotem stanie klocek. Karty po ZRÓB A sprowadzają robota tą samą drogą. Wróć na START. Warianty pól ?: 1) · # · · S ·; 2) · · · # · S; 3) # · S · · ·. Przepis A musi wołać sam siebie. Najlepiej: 14 kart = ★★★, 15–16 = ★★.
 ```plansza
 . . . ? .
 . . ? ? .
@@ -301,7 +301,7 @@ ZRÓB A
 ```
 
 ### 15. Powrót po śladach
-Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Masz tylko 16 kart. Warianty pól ?: 1) · S ·; 2) · · S; 3) S · ·. Przepis A musi wołać sam siebie.
+Przepis zapamiętuje drogę: każde IDŹ i każdy skręt czeka na powrót. Za skarbem robot zawraca i idzie tą samą drogą. Wróć na START. Warianty pól ?: 1) · S ·; 2) · · S; 3) S · ·. Przepis A musi wołać sam siebie. Najlepiej: 16 kart = ★★★, 17–18 = ★★.
 ```plansza
 . ? ? . L
 . L L L L
@@ -325,7 +325,7 @@ ZRÓB A
 ```
 
 ### 16. Ślady w lewo
-Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Masz tylko 16 kart. Warianty pól ?: 1) · S ·; 2) · · S; 3) S · ·. Przepis A musi wołać sam siebie.
+Ta sama sztuczka, ale ścieżka skręca w lewo. Zmień w przepisie strony skrętów. Wróć na START. Warianty pól ?: 1) · S ·; 2) · · S; 3) S · ·. Przepis A musi wołać sam siebie. Najlepiej: 16 kart = ★★★, 17–18 = ★★.
 ```plansza
 L ? . . .
 L . L L ?

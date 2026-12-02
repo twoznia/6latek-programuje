@@ -11,7 +11,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 1. Pół wieży w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Masz tylko 10 kart.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają?
 ```plansza
 # . . . .
 ? . ? . .
@@ -20,7 +20,7 @@ Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki 
 ^ . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: ..#.* .*..# #..*#
 ```
 ```rozwiazanie
@@ -34,7 +34,7 @@ KONIEC
 ```
 
 #### 2. Prostokąt z pomiaru
-Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Masz tylko 13 kart.
+Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach.
 ```plansza
 # . . . .
 ? . ? # .
@@ -43,7 +43,7 @@ Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ �
 ^ . * . .
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: **.... #.**.. ..#.**
 ```
 ```rozwiazanie
@@ -58,7 +58,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 3. Druga ulica w lewo
-M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Masz tylko 12 kart.
+M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki.
 ```plansza
 L L L L L
 L L L L ?
@@ -67,7 +67,7 @@ L L . L .
 > . . . .
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: L* *.
 ```
 ```rozwiazanie
@@ -86,7 +86,7 @@ KONIEC
 ```
 
 #### 4. Różnica
-Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Masz tylko 20 kart.
+Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot?
 ```plansza
 . . . . .
 # . . . .
@@ -95,7 +95,7 @@ Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na S
 ^ . . ? #
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: ## ..
 ```
 ```rozwiazanie
@@ -117,7 +117,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, N > 0? I M > 0?, KAŁUŻA? I M > 0?, (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)
 
 #### 5. Głosowanie
-Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Masz tylko 17 kart.
+Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok.
 ```plansza
 L L L L L
 L ? ? ? ?
@@ -126,7 +126,7 @@ L ? ? . ?
 L L L L L
 ```
 ```ustawienia
-limit: 17
+najlepiej: 17
 warianty: .L.*.LL L.L.L.*
 ```
 ```rozwiazanie
@@ -150,7 +150,7 @@ IDŹ
 ```
 
 #### 6. Kto pierwszy do zera
-N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Masz tylko 21 kart.
+N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca.
 ```plansza
 L L L L L
 L ? ? L ?
@@ -159,7 +159,7 @@ L ? L ? L
 L L L ? L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: L....* .L*LLL
 ```
 ```rozwiazanie
@@ -186,7 +186,7 @@ KONIEC
 ```
 
 #### 7. Zapas skoków
-Robot ma siłę tylko na 1 skok (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Masz tylko 20 kart.
+Robot ma siłę tylko na 1 skok (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą.
 ```plansza
 . L . . .
 . . . . .
@@ -195,7 +195,7 @@ Robot ma siłę tylko na 1 skok (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy sił
 . . . . L
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: . K
 ```
 ```rozwiazanie
@@ -215,7 +215,7 @@ IDŹ
 ```
 
 #### 8. Wąż z flagą
-M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Masz tylko 19 kart.
+M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie.
 ```plansza
 L L L L L
 ? . ? . ?
@@ -224,7 +224,7 @@ L L L L L
 > ? ? ? .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: LLL.*.* **.*.*.
 ```
 ```rozwiazanie
@@ -248,7 +248,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 9. Jedna trzecia
-Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi. Masz tylko 10 kart.
+Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi.
 ```plansza
 # . . . .
 ? ? . . .
@@ -257,7 +257,7 @@ Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Rob
 ^ . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: #.* .*.
 ```
 ```rozwiazanie
@@ -271,7 +271,7 @@ KONIEC
 ```
 
 #### 10. Prostokąt nad lawą
-Ten sam pomiar co w grze „Prostokąt z pomiaru”, ale zamiast klocków jest lawa. Wróć na START. Masz tylko 13 kart.
+Ten sam pomiar co w grze „Prostokąt z pomiaru”, ale zamiast klocków jest lawa. Wróć na START.
 ```plansza
 L . . . .
 ? . . ? L
@@ -280,7 +280,7 @@ L . . . .
 ^ . . ? ?
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: L.**L*. LL*.*.* **...*.
 ```
 ```rozwiazanie
@@ -295,7 +295,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 11. Druga ulica w prawo
-Główna ulica idzie górą, a uliczki w dół. M = 2. Licz uliczki po prawej w N, a gdy N = M, skręć w prawo. Masz tylko 12 kart.
+Główna ulica idzie górą, a uliczki w dół. M = 2. Licz uliczki po prawej w N, a gdy N = M, skręć w prawo.
 ```plansza
 > . . . .
 L . L L .
@@ -304,7 +304,7 @@ L L L L ?
 L L L L ?
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: *LL ..*
 ```
 ```rozwiazanie
@@ -323,7 +323,7 @@ KONIEC
 ```
 
 #### 12. Różnica w górę
-Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w górę, dopóki N > M. Masz tylko 20 kart.
+Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w górę, dopóki N > M.
 ```plansza
 # . . . .
 . . . . .
@@ -332,7 +332,7 @@ Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w g
 ^ . ? # .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .*. *.#
 ```
 ```rozwiazanie
@@ -354,7 +354,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, WOLNE W LEWO? I NIE WOLNE W PRAWO?, WOLNE W PRAWO? I NIE WOLNE W LEWO?, N > 0? I M > 0?, NIE (WOLNE? LUB KAŁUŻA? I M > 0?), (M = 0? I WOLNE W PRAWO?) LUB (M > 0? I WOLNE W LEWO?)
 
 #### 13. Remis
-Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył. Masz tylko 23 kart.
+Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył.
 ```plansza
 L L L L L
 L ? ? ? ?
@@ -363,7 +363,7 @@ L L ? ? ?
 L L L L L
 ```
 ```ustawienia
-limit: 23
+najlepiej: 23
 warianty: .L.*.LLL .LLL...* L.L.*L..
 ```
 ```rozwiazanie
@@ -390,7 +390,7 @@ KONIEC
 ```
 
 #### 14. Nierówne liczniki
-N = 1, M = 2. Kto pierwszy do zera? Gdy N = 0, skręć w lewo, a jeśli nie, w prawo. Masz tylko 21 kart.
+N = 1, M = 2. Kto pierwszy do zera? Gdy N = 0, skręć w lewo, a jeśli nie, w prawo.
 ```plansza
 L L L L L
 L L ? L L
@@ -399,7 +399,7 @@ L ? ? L ?
 L . L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: L.L* *L..
 ```
 ```rozwiazanie
@@ -426,7 +426,7 @@ KONIEC
 ```
 
 #### 15. NIE (wolne LUB kałuża i siła)
-Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każdym innym razie kałuża to SKOCZ, a wolne pole to IDŹ. Masz tylko 20 kart.
+Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każdym innym razie kałuża to SKOCZ, a wolne pole to IDŹ.
 ```plansza
 . . . . .
 . . L . L
@@ -435,7 +435,7 @@ Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każ
 L . . . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: . L
 ```
 ```rozwiazanie
@@ -455,7 +455,7 @@ IDŹ
 ```
 
 #### 16. Wąż w kolumnach
-Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dół, kolumna po kolumnie. Flaga M mówi, w którą stronę skręcić. Masz tylko 19 kart.
+Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dół, kolumna po kolumnie. Flaga M mówi, w którą stronę skręcić.
 ```plansza
 . ? ? ? .
 . . ? . .
@@ -464,7 +464,7 @@ Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dó�
 ^ ? ? . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: .*.**.* *.L.L*.
 ```
 ```rozwiazanie
@@ -490,7 +490,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 1. Pół wieży w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Masz tylko 10 kart.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają?
 ```plansza
 # . . . . . .
 . . . ? . . .
@@ -501,7 +501,7 @@ Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki 
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: .#.*. ..#.* *...#
 ```
 ```rozwiazanie
@@ -515,7 +515,7 @@ KONIEC
 ```
 
 #### 2. Prostokąt z pomiaru
-Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Masz tylko 13 kart.
+Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach.
 ```plansza
 # . . . . . .
 ? ? # . . . .
@@ -526,7 +526,7 @@ Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ �
 ^ ? . . ? . .
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: ..#**...* **.....*. ...#.***.
 ```
 ```rozwiazanie
@@ -541,7 +541,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 3. Druga ulica w lewo
-M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Masz tylko 12 kart.
+M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki.
 ```plansza
 L L L L L L L
 L L L L ? L L
@@ -552,7 +552,7 @@ L ? L ? ? . L
 > . . . . . .
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: L..*L L*L.L *L.L.
 ```
 ```rozwiazanie
@@ -571,7 +571,7 @@ KONIEC
 ```
 
 #### 4. Różnica
-Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Masz tylko 20 kart.
+Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot?
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -582,7 +582,7 @@ Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na S
 ^ . . ? ? # .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .##. .... #..#
 ```
 ```rozwiazanie
@@ -604,7 +604,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, N > 0? I M > 0?, KAŁUŻA? I M > 0?, (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)
 
 #### 5. Głosowanie
-Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Masz tylko 17 kart.
+Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -615,7 +615,7 @@ L L L L L L L
 L L L L L L L
 ```
 ```ustawienia
-limit: 17
+najlepiej: 17
 warianty: LLLLL...* .L..*.L.L L..L*L.L.
 ```
 ```rozwiazanie
@@ -639,7 +639,7 @@ IDŹ
 ```
 
 #### 6. Kto pierwszy do zera
-N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Masz tylko 21 kart.
+N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -650,7 +650,7 @@ L . L L L L L
 L . L L L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: .L*L.. .LLL.* L.L*L.
 ```
 ```rozwiazanie
@@ -677,7 +677,7 @@ KONIEC
 ```
 
 #### 7. Zapas skoków
-Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Masz tylko 20 kart.
+Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą.
 ```plansza
 . . . . . . .
 . . . L . . .
@@ -688,7 +688,7 @@ L . . . . . .
 L . . . . . L
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .#. K.K L.#
 ```
 ```rozwiazanie
@@ -708,7 +708,7 @@ IDŹ
 ```
 
 #### 8. Wąż z flagą
-M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Masz tylko 19 kart.
+M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie.
 ```plansza
 L L L L L L L
 . . . . ? . ?
@@ -719,7 +719,7 @@ L L L L L L L
 > ? . . . ? .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: LL*....*. *..*..... LLLLL**.*
 ```
 ```rozwiazanie
@@ -743,7 +743,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 9. Jedna trzecia
-Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi. Masz tylko 10 kart.
+Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi.
 ```plansza
 # . . . . . .
 . . ? . . . .
@@ -754,7 +754,7 @@ Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Rob
 ^ . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *.... .#.*. ..#.*
 ```
 ```rozwiazanie
@@ -768,7 +768,7 @@ KONIEC
 ```
 
 #### 10. Prostokąt nad lawą
-Ten sam pomiar co w grze „Prostokąt z pomiaru”, ale zamiast klocków jest lawa. Wróć na START. Masz tylko 13 kart.
+Ten sam pomiar co w grze „Prostokąt z pomiaru”, ale zamiast klocków jest lawa. Wróć na START.
 ```plansza
 L . . . . . .
 ? ? L . . . .
@@ -779,7 +779,7 @@ L . . . . . .
 ^ ? ? . . ? L
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: ..L**....*L ...L.L**..* **......*..
 ```
 ```rozwiazanie
@@ -794,7 +794,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 11. Trzecia ulica w prawo
-Główna ulica idzie górą, a uliczki w dół. M = 3. Licz uliczki po prawej w N, a gdy N = M, skręć w prawo. Masz tylko 12 kart.
+Główna ulica idzie górą, a uliczki w dół. M = 3. Licz uliczki po prawej w N, a gdy N = M, skręć w prawo.
 ```plansza
 > . . . . . .
 L ? ? ? ? ? .
@@ -805,7 +805,7 @@ L . L L L L ?
 L L L L L L L
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: L.L.L*LLL .LL.L.L.* .L.L.L*LL
 ```
 ```rozwiazanie
@@ -824,7 +824,7 @@ KONIEC
 ```
 
 #### 12. Różnica w górę
-Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w górę, dopóki N > M. Masz tylko 20 kart.
+Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w górę, dopóki N > M.
 ```plansza
 # . . . . . .
 ? . . . . . .
@@ -835,7 +835,7 @@ Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w g
 ^ . ? ? # . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: #.*..# .*..#. ##.*..
 ```
 ```rozwiazanie
@@ -857,7 +857,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, WOLNE W LEWO? I NIE WOLNE W PRAWO?, WOLNE W PRAWO? I NIE WOLNE W LEWO?, N > 0? I M > 0?, NIE (WOLNE? LUB KAŁUŻA? I M > 0?), (M = 0? I WOLNE W PRAWO?) LUB (M > 0? I WOLNE W LEWO?)
 
 #### 13. Remis
-Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył. Masz tylko 23 kart.
+Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył.
 ```plansza
 L L L L L L L
 L L L L L L L
@@ -868,7 +868,7 @@ L L L L L L L
 L L L L L L L
 ```
 ```ustawienia
-limit: 23
+najlepiej: 23
 warianty: L..*.LLL. LLLL..L.* .L.L*L..L
 ```
 ```rozwiazanie
@@ -895,7 +895,7 @@ KONIEC
 ```
 
 #### 14. Nierówne liczniki
-N = 1, M = 2. Kto pierwszy do zera? Gdy N = 0, skręć w lewo, a jeśli nie, w prawo. Masz tylko 21 kart.
+N = 1, M = 2. Kto pierwszy do zera? Gdy N = 0, skręć w lewo, a jeśli nie, w prawo.
 ```plansza
 L L L L L L L
 L L L ? L L L
@@ -906,7 +906,7 @@ L L L L L L L
 L L L L L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: L*..LL LLLL.* *L..L.
 ```
 ```rozwiazanie
@@ -933,7 +933,7 @@ KONIEC
 ```
 
 #### 15. NIE (wolne LUB kałuża i siła)
-Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każdym innym razie kałuża to SKOCZ, a wolne pole to IDŹ. Masz tylko 20 kart.
+Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każdym innym razie kałuża to SKOCZ, a wolne pole to IDŹ.
 ```plansza
 L . . . . . .
 . L . . L . .
@@ -944,7 +944,7 @@ L . L L . . .
 . . . . . . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: L . K
 ```
 ```rozwiazanie
@@ -964,7 +964,7 @@ IDŹ
 ```
 
 #### 16. Wąż w kolumnach
-Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dół, kolumna po kolumnie. Flaga M mówi, w którą stronę skręcić. Masz tylko 19 kart.
+Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dół, kolumna po kolumnie. Flaga M mówi, w którą stronę skręcić.
 ```plansza
 ? . . . . ? L
 . . . . . . L
@@ -975,7 +975,7 @@ Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dó�
 ^ . ? ? . . L
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: ...*....**.* .L...***...* *L*L*L.LLLLL
 ```
 ```rozwiazanie
@@ -1001,7 +1001,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 1. Pół wieży w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Masz tylko 10 kart.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają?
 ```plansza
 . . . . . . . . .
 # . . . . . . . .
@@ -1014,7 +1014,7 @@ Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki 
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *.... .#*.. ..##*
 ```
 ```rozwiazanie
@@ -1028,7 +1028,7 @@ KONIEC
 ```
 
 #### 2. Prostokąt z pomiaru
-Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Masz tylko 13 kart.
+Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach.
 ```plansza
 . . . . . . . . .
 # . . . . . . . .
@@ -1041,7 +1041,7 @@ Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ �
 ^ . . . ? . . . ?
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: **......*. ..#**....* .....#***.
 ```
 ```rozwiazanie
@@ -1056,7 +1056,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 3. Druga ulica w lewo
-M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Masz tylko 12 kart.
+M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki.
 ```plansza
 L L L ? L L L L L
 L L L . L L L L L
@@ -1069,7 +1069,7 @@ L ? ? ? L ? . . L
 > . . . . . . . .
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: LL*.LLL *LL.L.. L*LL.L.
 ```
 ```rozwiazanie
@@ -1088,7 +1088,7 @@ KONIEC
 ```
 
 #### 4. Różnica
-Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Masz tylko 20 kart.
+Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot?
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -1101,7 +1101,7 @@ Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na S
 ^ . . . . ? . . #
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: #...*. .#*..# ...*..
 ```
 ```rozwiazanie
@@ -1123,7 +1123,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, N > 0? I M > 0?, KAŁUŻA? I M > 0?, (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)
 
 #### 5. Głosowanie
-Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Masz tylko 17 kart.
+Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1136,7 +1136,7 @@ L L L L L L L L L
 L L L L L L L L L
 ```
 ```ustawienia
-limit: 17
+najlepiej: 17
 warianty: LL.L.L.L.LL* ..L.L.*..LLL LLL.LLL.L..*
 ```
 ```rozwiazanie
@@ -1160,7 +1160,7 @@ IDŹ
 ```
 
 #### 6. Kto pierwszy do zera
-N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Masz tylko 21 kart.
+N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1173,7 +1173,7 @@ L L L L L ? L L L
 L L L L L L L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: .LL.L.L* .*LL.LLL LL.LLL*L
 ```
 ```rozwiazanie
@@ -1200,7 +1200,7 @@ KONIEC
 ```
 
 #### 7. Zapas skoków
-Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Masz tylko 20 kart.
+Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą.
 ```plansza
 . . . . L L . . .
 . . . . . . . L .
@@ -1213,7 +1213,7 @@ Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy si�
 L . . . . . . . L
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .K.K ..#. L...
 ```
 ```rozwiazanie
@@ -1233,7 +1233,7 @@ IDŹ
 ```
 
 #### 8. Wąż z flagą
-M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Masz tylko 19 kart.
+M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie.
 ```plansza
 L L L L L L L L L
 . . . . . . . . ?
@@ -1246,7 +1246,7 @@ L L L L L L L L L
 > . . . . . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: LLL...*.*... ...*.*.*.*.. L.*.*.....**
 ```
 ```rozwiazanie
@@ -1270,7 +1270,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 9. Jedna trzecia
-Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi. Masz tylko 10 kart.
+Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi.
 ```plansza
 # . . . . . . . .
 ? . . ? . . . . .
@@ -1283,7 +1283,7 @@ Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Rob
 ^ . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: ...#* #.*.. .*...
 ```
 ```rozwiazanie
@@ -1297,7 +1297,7 @@ KONIEC
 ```
 
 #### 10. Prostokąt nad lawą
-Ten sam pomiar co w grze „Prostokąt z pomiaru”, ale zamiast klocków jest lawa. Wróć na START. Masz tylko 13 kart.
+Ten sam pomiar co w grze „Prostokąt z pomiaru”, ale zamiast klocków jest lawa. Wróć na START.
 ```plansza
 L . . . . . . . .
 ? . ? L . . . . .
@@ -1310,7 +1310,7 @@ L . . . . . . . .
 ^ . ? . . . . ? .
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: L.L**...*. ....LL**.* **......*.
 ```
 ```rozwiazanie
@@ -1325,7 +1325,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 11. Trzecia ulica w prawo
-Główna ulica idzie górą, a uliczki w dół. M = 3. Licz uliczki po prawej w N, a gdy N = M, skręć w prawo. Masz tylko 12 kart.
+Główna ulica idzie górą, a uliczki w dół. M = 3. Licz uliczki po prawej w N, a gdy N = M, skręć w prawo.
 ```plansza
 > . . . . . . . .
 L ? ? ? L ? ? . L
@@ -1338,7 +1338,7 @@ L L L L L . ? L L
 L L L L L ? L L L
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: L.L.L*LL .L..LLL* .L.L.L*L
 ```
 ```rozwiazanie
@@ -1357,7 +1357,7 @@ KONIEC
 ```
 
 #### 12. Różnica w górę
-Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w górę, dopóki N > M. Masz tylko 20 kart.
+Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w górę, dopóki N > M.
 ```plansza
 # . . . . . . . .
 . . . . . . . . .
@@ -1370,7 +1370,7 @@ Teraz wieża jest wyższa niż rząd. Po pomiarach zrób krok w prawo i idź w g
 ^ . . ? ? . . # .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .*..# *..#. ..*..
 ```
 ```rozwiazanie
@@ -1392,7 +1392,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, WOLNE W LEWO? I NIE WOLNE W PRAWO?, WOLNE W PRAWO? I NIE WOLNE W LEWO?, N > 0? I M > 0?, NIE (WOLNE? LUB KAŁUŻA? I M > 0?), (M = 0? I WOLNE W PRAWO?) LUB (M > 0? I WOLNE W LEWO?)
 
 #### 13. Remis
-Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył. Masz tylko 23 kart.
+Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył.
 ```plansza
 L L L L L L L L L
 L L L L L L L L L
@@ -1405,7 +1405,7 @@ L L L L L L L L L
 L L L L L L L L L
 ```
 ```ustawienia
-limit: 23
+najlepiej: 23
 warianty: L.LLLL.L.L.LL.* .L..L*.LLLL..L. .LL...*....LL.L
 ```
 ```rozwiazanie
@@ -1432,7 +1432,7 @@ KONIEC
 ```
 
 #### 14. Nierówne liczniki
-N = 1, M = 3. Kto pierwszy do zera? Gdy N = 0, skręć w lewo, a jeśli nie, w prawo. Masz tylko 21 kart.
+N = 1, M = 3. Kto pierwszy do zera? Gdy N = 0, skręć w lewo, a jeśli nie, w prawo.
 ```plansza
 L L L L L L L L L
 L ? L L L L L L L
@@ -1445,7 +1445,7 @@ L L L L L L L L L
 L L L L L L L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: LL*L. LLL.* *.LLL
 ```
 ```rozwiazanie
@@ -1472,7 +1472,7 @@ KONIEC
 ```
 
 #### 15. NIE (wolne LUB kałuża i siła)
-Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każdym innym razie kałuża to SKOCZ, a wolne pole to IDŹ. Masz tylko 20 kart.
+Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każdym innym razie kałuża to SKOCZ, a wolne pole to IDŹ.
 ```plansza
 . . L . L . . . .
 . . . . L L L . L
@@ -1485,7 +1485,7 @@ Jedno pytanie mówi, kiedy obejść: NIE (WOLNE? LUB KAŁUŻA? I M > 0?). W każ
 . . L . . . L L .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .K.K K.K. ..K.
 ```
 ```rozwiazanie
@@ -1505,7 +1505,7 @@ IDŹ
 ```
 
 #### 16. Wąż w kolumnach
-Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dół, kolumna po kolumnie. Flaga M mówi, w którą stronę skręcić. Masz tylko 19 kart.
+Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dół, kolumna po kolumnie. Flaga M mówi, w którą stronę skręcić.
 ```plansza
 . ? . ? . L L L L
 ? ? . . ? L L L L
@@ -1518,7 +1518,7 @@ Pokój ma za każdym razem inną szerokość. Robot idzie w górę, potem w dó�
 ^ . . . ? L L L L
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: *.*.L.**.L .L.*L*.L.L ....*...*.
 ```
 ```rozwiazanie
@@ -1544,7 +1544,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 1. Pół wieży w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Masz tylko 10 kart.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają?
 ```plansza
 . . . . . . . . . . .
 # . . . . . . . . . .
@@ -1559,7 +1559,7 @@ Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki 
 ^ . . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: ...#* *.... .#*..
 ```
 ```rozwiazanie
@@ -1573,7 +1573,7 @@ KONIEC
 ```
 
 #### 2. Prostokąt z pomiaru
-Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Masz tylko 13 kart.
+Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach.
 ```plansza
 . . . . . . . . . . .
 . . . . . . . . . . .
@@ -1588,7 +1588,7 @@ Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ �
 ^ ? ? ? . . . . . . .
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: ..#..#**#.*. **.........* ..#**....*..
 ```
 ```rozwiazanie
@@ -1603,7 +1603,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 3. Druga ulica w lewo
-M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Masz tylko 12 kart.
+M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki.
 ```plansza
 L L L L L L L L L L L
 L L L L L L L L L L L
@@ -1618,7 +1618,7 @@ L ? ? L . L L L L L .
 > . . . . . . . . . .
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: L*.L. LL*L. *...L
 ```
 ```rozwiazanie
@@ -1637,7 +1637,7 @@ KONIEC
 ```
 
 #### 4. Różnica
-Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Masz tylko 20 kart.
+Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot?
 ```plansza
 . . . . . . . . . . .
 . . . . . . . . . . .
@@ -1652,7 +1652,7 @@ Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na S
 ^ . . . ? . # . . . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: #...*. ..*... .#.*.#
 ```
 ```rozwiazanie
@@ -1674,7 +1674,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, N > 0? I M > 0?, KAŁUŻA? I M > 0?, (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)
 
 #### 5. Głosowanie
-Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Masz tylko 17 kart.
+Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok.
 ```plansza
 L L L L L L L L L L L
 L L L L L L L L L L L
@@ -1689,7 +1689,7 @@ L L L L L L L L L L L
 L L L L L L L L L L L
 ```
 ```ustawienia
-limit: 17
+najlepiej: 17
 warianty: .LLLL.....L..* LL...L.*L..LLL L...LLL..L.LL*
 ```
 ```rozwiazanie
@@ -1713,7 +1713,7 @@ IDŹ
 ```
 
 #### 6. Kto pierwszy do zera
-N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Masz tylko 21 kart.
+N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca.
 ```plansza
 L L L L L L L L L L L
 L . L L L L L L L L L
@@ -1728,7 +1728,7 @@ L L L L L L L L L L .
 L L L L L L L L L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: L*L.L LLL.* *L.LL
 ```
 ```rozwiazanie
@@ -1755,7 +1755,7 @@ KONIEC
 ```
 
 #### 7. Zapas skoków
-Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Masz tylko 20 kart.
+Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą.
 ```plansza
 . . . L L . . . . . .
 . . L . . . . . . . L
@@ -1770,7 +1770,7 @@ L . . . . . . L . L .
 L . . . . . . L . . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .#..K.# K..K.L. ..#....
 ```
 ```rozwiazanie
@@ -1790,7 +1790,7 @@ IDŹ
 ```
 
 #### 8. Wąż z flagą
-M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Masz tylko 19 kart.
+M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie.
 ```plansza
 L L L L L L L L L L L
 . . . . . . . . . . ?
@@ -1805,7 +1805,7 @@ L L L L L L L L L L L
 > . . . . ? . . . ? .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: .*.*.......* LLLLLLL*.**. L.*.**..*...
 ```
 ```rozwiazanie
@@ -1831,7 +1831,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, NIE N = M?
 
 #### 1. Pół wieży w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Masz tylko 10 kart.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają?
 ```plansza
 . . . . . . . . . . . . .
 # . . . . . . . . . . . .
@@ -1848,7 +1848,7 @@ Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki 
 ^ . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 10
+najlepiej: 10
 warianty: *.... ..##* .#*..
 ```
 ```rozwiazanie
@@ -1862,7 +1862,7 @@ KONIEC
 ```
 
 #### 2. Prostokąt z pomiaru
-Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Masz tylko 13 kart.
+Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach.
 ```plansza
 # . . . . . . . . . . . .
 ? . ? ? . . . . . . . . ?
@@ -1879,7 +1879,7 @@ Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ �
 ^ . ? . . . . . . . ? . ?
 ```
 ```ustawienia
-limit: 13
+najlepiej: 13
 warianty: *..*.....* ....#**.*. **#....*..
 ```
 ```rozwiazanie
@@ -1894,7 +1894,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 #### 3. Druga ulica w lewo
-M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Masz tylko 12 kart.
+M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki.
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -1911,7 +1911,7 @@ L L L ? ? ? ? ? . L L . L
 > . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 12
+najlepiej: 12
 warianty: LL*.LL.L *LLLL.LL L*LL.LL.
 ```
 ```rozwiazanie
@@ -1930,7 +1930,7 @@ KONIEC
 ```
 
 #### 4. Różnica
-Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Masz tylko 20 kart.
+Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot?
 ```plansza
 . . . . . . . . . . . . .
 . . . . . . . . . . . . .
@@ -1947,7 +1947,7 @@ Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na S
 ^ . . . ? . ? . . . # . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: .#.*#. #..*.# ..*...
 ```
 ```rozwiazanie
@@ -1969,7 +1969,7 @@ karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, M =, M +, M −
 pytania: WOLNE?, NIE WOLNE?, SKARB?, NIE SKARB?, KAŁUŻA?, WOLNE W LEWO?, WOLNE W PRAWO?, N > 0?, N = 0?, M > 0?, M = 0?, N = M?, N > M?, N < M?, N > 0? I M > 0?, KAŁUŻA? I M > 0?, (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)
 
 #### 5. Głosowanie
-Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Masz tylko 17 kart.
+Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok.
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -1986,7 +1986,7 @@ L L L L L L L L L L L L L
 L L L L L L L L L L L L L
 ```
 ```ustawienia
-limit: 17
+najlepiej: 17
 warianty: .L..LL..*L.L.LL.LL L.LL...L.......L.* .L.LL.LLLLLLLLLL.*
 ```
 ```rozwiazanie
@@ -2010,7 +2010,7 @@ IDŹ
 ```
 
 #### 6. Kto pierwszy do zera
-N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Masz tylko 21 kart.
+N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca.
 ```plansza
 L L L L L L L L L L L L L
 L L L L L L L L L L L L L
@@ -2027,7 +2027,7 @@ L L L . L L L L L L L L L
 L L L ? L L L L L L L L L
 ```
 ```ustawienia
-limit: 21
+najlepiej: 21
 warianty: L.*.L.L LLL.L.* *..L.LL
 ```
 ```rozwiazanie
@@ -2054,7 +2054,7 @@ KONIEC
 ```
 
 #### 7. Zapas skoków
-Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Masz tylko 20 kart.
+Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą.
 ```plansza
 . L . . . L L . . . L L .
 . L . . . . . . . . . L .
@@ -2071,7 +2071,7 @@ L L . L . . L . . . . . .
 . L L L . . . . . . . . .
 ```
 ```ustawienia
-limit: 20
+najlepiej: 20
 warianty: L#.K. KK..L #.LL.
 ```
 ```rozwiazanie
@@ -2091,7 +2091,7 @@ IDŹ
 ```
 
 #### 8. Wąż z flagą
-M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Masz tylko 19 kart.
+M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie.
 ```plansza
 . . . . ? . . . . . . . .
 . . . . . . . . . . . . ?
@@ -2108,7 +2108,7 @@ M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma z
 > . . . . . . . . . . . .
 ```
 ```ustawienia
-limit: 19
+najlepiej: 19
 warianty: *..*...... LL*..*..*. LLLLL.**.*
 ```
 ```rozwiazanie

@@ -105,8 +105,8 @@ IDŹ ×3, SKRĘĆ W PRAWO, IDŹ ×4
 ```
 Na końcu robot ma iść 4 pola, a nie 5.
 
-### 24. Tylko 3 karty
-Programista może położyć najwyżej 3 karty.
+### 24. Trzy karty
+Da się to zrobić 3 kartami. Najlepsze rozwiązanie: 3 karty. ★★★ za 3, ★★ za 4–5, ★ za więcej.
 ```plansza
 . . . . .
 . * . . .

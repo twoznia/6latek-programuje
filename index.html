@@ -64,6 +64,15 @@ header .spacer{flex:1}
 .postep{color:var(--muted);font-weight:700}
 .tylko-komputer{color:var(--muted);font-weight:700;margin:-6px 0 12px}
 .tab[hidden]{display:none}
+/* Free Style: pusta plansza do rysowania */
+.free{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--panel);border-radius:18px;padding:12px 14px;margin:0 0 16px;box-shadow:0 0 0 2px #e8590c inset}
+.free-opis{flex:1 1 260px;min-width:0}
+.free h3{font-family:var(--display);font-size:22px;margin:0;line-height:1.1;color:#c2410c}
+.free p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.free .tabs{margin:0}
+.free-tab{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 14px}
+.free-tab small{font-weight:700;font-size:12px;color:var(--muted)}
+.free-tab:hover{box-shadow:0 0 0 2px #e8590c inset}
 
 /* ekran gry */
 .gra-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
@@ -143,6 +152,7 @@ label.glos:has(input:focus-visible){outline:3px solid var(--accent);outline-offs
 .licznik span{display:inline-flex;align-items:center;gap:4px;background:var(--panel);border-radius:10px;padding:3px 10px;font-weight:800;font-size:15px;box-shadow:0 0 0 1.5px var(--line) inset}
 .licznik span.zle{color:var(--bad)}
 .licznik span.zm{color:#6741d9}
+.licznik .pkt,.kafel .pkt,.licznik-pomoc .pkt{color:#e8a800;letter-spacing:1px}
 .licznik span.slowo{letter-spacing:1px}
 .licznik span.slowo b{color:#2f9e44}
 .licznik svg{width:22px;height:22px}
@@ -288,6 +298,13 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
       </div>
       <div class="demo" id="demo" aria-hidden="true"></div>
     </div>
+    <div class="free">
+      <div class="free-opis">
+        <h3>Free Style: rysuj robotem</h3>
+        <p>Pusta plansza bez ścian i lawy, bez zadania i punktów. Ułóż dowolny program, a robot narysuje swoją trasę. Im większa plansza, tym więcej kart.</p>
+      </div>
+      <div class="tabs" id="freeTaby" aria-label="Free Style: wybierz planszę"></div>
+    </div>
     <div class="tabs poziomy" role="tablist" aria-label="Poziom">
       <span class="tabs" id="poziomyTaby" style="margin:0"></span>
       <span class="opis-poziomu" id="opisPoziomu"></span>
@@ -355,7 +372,7 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
 
 <div class="brawo" id="brawo" hidden>
   <div class="karta-brawo">
-    <div class="gw">★ ★ ★</div>
+    <div class="gw" id="brawoGw" role="img" aria-label="3 gwiazdki">★★★</div>
     <h2>BRAWO!</h2>
     <p id="brawoTekst">Robot doszedł do skarbu.</p>
     <div class="rzad">

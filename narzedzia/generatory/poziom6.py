@@ -5,8 +5,7 @@ from budowa import auto, sledz, pusta, S
 KART = "karty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −, ZRÓB A\npytania: WOLNE?, NIE ŚCIANA?, NIE SKARB?, SKARB?, N > 0?, N = 0?\nparametr: tak\n"
 
 def blok(nr, tytul, opis, plansza, ustaw, prog):
-    lim = [l for l in ustaw.splitlines() if l.startswith("limit")][0].split(":")[1].strip()
-    return f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} kart.\n```plansza\n{plansza.strip()}\n```\n```ustawienia\n{ustaw.strip()}\n```\n```rozwiazanie\n{prog.strip()}\n```\n"
+    return f"#### {nr}. {tytul}\n{opis}\n```plansza\n{plansza.strip()}\n```\n```ustawienia\n{ustaw.strip()}\n```\n```rozwiazanie\n{prog.strip()}\n```\n"
 
 def zrob(lista):
     return ", ".join(f"ZRÓB A ×{k}" for k in lista)
@@ -64,7 +63,7 @@ Nowe na tym poziomie: **przepis z parametrem** (ustawienie `parametr: tak`). Lic
         for (y, x) in q: b[y][x] = "?"
         pl = "\n".join(" ".join(r) for r in b)
         lim = len(S.czytaj_program(prog.splitlines())[0]) + len(S.czytaj_program(prog.splitlines())[1])
-        out.append(blok(5, "Kwadrat jak odległość", "Idź do klocka i licz kroki w N. Potem skręć w lewo i narysuj kwadrat o boku N: ZRÓB A ×N przekazuje N do przepisu. Klocek za każdym razem stoi gdzie indziej.", pl, f"limit: {lim}\nwarianty: {' '.join(war)}", prog))
+        out.append(blok(5, "Kwadrat jak odległość", "Idź do klocka i licz kroki w N. Potem skręć w lewo i narysuj kwadrat o boku N: ZRÓB A ×N przekazuje N do przepisu. Klocek za każdym razem stoi gdzie indziej.", pl, f"najlepiej: {lim}\nwarianty: {' '.join(war)}", prog))
         # 6 odliczanie w przepisie
         od = {5: [4], 7: [3, 2], 9: [4, 3]}[n]
         p = "PRZEPIS A\n  DOPÓKI N > 0?\n    IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, N − 1\n  KONIEC\nKONIEC\n" + "\nSKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO\n".join(f"ZRÓB A ×{k}" for k in od)
