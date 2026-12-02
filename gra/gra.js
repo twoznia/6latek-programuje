@@ -101,7 +101,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var stan = {
     przebieg: 0, odpowiedz: null, gra: null, biegnie: false, robot: null, trasa: [], rozmiar: 5, poziom: 1, N: 0,
-    obszary: { program: [], przepis: [] }, obszar: "program", wybrana: { program: -1, przepis: -1 }, nowyId: 1
+    obszary: { program: [], przepis: [] }, obszar: "program", wybrana: { program: -1, przepis: -1 }, kursor: { program: null, przepis: null }, nowyId: 1
   };
 
   // ---------- pamięć w przeglądarce (gwiazdki i wybrany poziom) ----------
@@ -339,14 +339,14 @@
   function przywrocSchowek(gra) {
     var s = stan.schowek;
     if (s && s.id === gra.id) {
-      stan.obszary = s.obszary; stan.wybrana = s.wybrana; stan.obszar = s.obszar; stan.schowek = null;
+      stan.obszary = s.obszary; stan.wybrana = s.wybrana; stan.kursor = s.kursor || { program: null, przepis: null }; stan.obszar = s.obszar; stan.schowek = null;
       rysujProgram(); naStart();
       if (s.pomoc) otworzPomoc(s.poziom);
     }
   }
   function otworzGre(gra) {
     przerwij();
-    stan.gra = gra; stan.obszary = { program: [], przepis: [] }; stan.obszar = "program"; stan.wybrana = { program: -1, przepis: -1 };
+    stan.gra = gra; stan.obszary = { program: [], przepis: [] }; stan.obszar = "program"; stan.wybrana = { program: -1, przepis: -1 }; stan.kursor = { program: null, przepis: null };
     if (!gra.przyklad && !gra.freestyle) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
     $("ekranStart").hidden = true; $("ekranGra").hidden = false; $("doListy").hidden = false; document.body.classList.add("w-grze");
     stan.N = 0; stan.M = 0;
@@ -439,29 +439,40 @@
     return '<svg viewBox="0 0 20 20" aria-hidden="true">' + rysujPole(t, 0, 0) + "</svg>";
   }
   // Karty jako rząd chipów; POWTÓRZ…KONIEC i JEŚLI…KONIEC w ramce. obszar "x" = tylko do oglądania.
-  function rysujKarty(lista, obszar, w) {
-    var kursor = '<span class="kursor" aria-hidden="true"></span>', html = "";
+  // W programie między kartami są szczeliny: dotknięcie stawia tam kursor, a nowe karty wstawiają się w tym miejscu.
+  // k = miejsce kursora (0 = przed pierwszą kartą), -1 = bez kursora.
+  function rysujKarty(lista, obszar, w, k) {
+    var html = "", edycja = obszar !== "x";
+    function szczelina(i) {
+      return '<button class="szczelina' + (i === k ? " jest" : "") + '" data-miejsce="' + i + '" data-a="' + obszar + '" aria-label="Wstaw ' +
+        (i < lista.length ? "przed kartą " + lista[i].k : "na końcu") + '">' + (i === k ? '<span class="kursor" aria-hidden="true"></span>' : "") + "</button>";
+    }
     lista.forEach(function (c, i) {
       var otw = !!OTWIERA[c.k];
       if (otw) html += '<span class="grupa" style="--c:' + KOLOR[c.k] + '">';
       html += chip(c, obszar, i === w);
       if ((c.k === "JEŚLI" || c.k === "A JEŚLI") && i !== w) html += '<span class="tak" aria-hidden="true">' + ikona("TAK") + "TAK</span>";
+      // szczelina przed KONIEC zostaje w ramce, szczelina po KONIEC jest już za ramką
       if (c.k === "KONIEC") html += "</span>";
-      if (i === w && obszar !== "x") html += '<button class="usun" data-usun="' + i + '" data-a="' + obszar + '" aria-label="Usuń kartę ' + c.k + '">✕</button>' + (i < lista.length - 1 ? kursor : "");
+      if (i === w && edycja) html += '<button class="usun" data-usun="' + i + '" data-a="' + obszar + '" aria-label="Usuń kartę ' + c.k + '">✕</button>';
+      if (edycja) html += szczelina(i + 1);
     });
     return html;
   }
+  // miejsce, w które wejdzie następna karta: kursor postawiony w szczelinie albo zaraz za wybraną kartą
+  function miejsce(ob) { var k = stan.kursor[ob]; return k !== null ? k : stan.wybrana[ob] + 1; }
   function rysujObszar(obszar) {
-    var p = stan.obszary[obszar], w = stan.wybrana[obszar], aktywny = stan.obszar === obszar;
-    var kursor = '<span class="kursor" aria-hidden="true"></span>';
-    var html = '<button class="poczatek' + (aktywny && w < 0 ? " wybrana" : "") + (obszar === "przepis" ? " pa" : "") + '" data-i="-1" data-a="' + obszar + '" aria-label="Wstaw na początek ' + (obszar === "przepis" ? "przepisu A" : "programu") + '">' + (obszar === "przepis" ? "A" : "▶") + "</button>" +
-      (aktywny && w < 0 && p.length ? kursor : "");
-    html += rysujKarty(p, obszar, aktywny ? w : -2);
+    var p = stan.obszary[obszar], w = stan.wybrana[obszar], aktywny = stan.obszar === obszar, m = miejsce(obszar);
+    // na końcu programu kursora nie rysujemy, chyba że dziecko samo go tam postawiło
+    var k = !aktywny || !p.length || (m === p.length && stan.kursor[obszar] === null) ? -1 : m;
+    var html = '<button class="poczatek' + (aktywny && m === 0 ? " wybrana" : "") + (obszar === "przepis" ? " pa" : "") + '" data-miejsce="0" data-a="' + obszar + '" aria-label="Wstaw na początek ' + (obszar === "przepis" ? "przepisu A" : "programu") + '">' + (obszar === "przepis" ? "A" : "▶") + "</button>" +
+      (k === 0 ? '<span class="kursor" aria-hidden="true"></span>' : "");
+    html += rysujKarty(p, obszar, aktywny ? w : -2, k);
     if (!p.length) html += '<span class="pusto">' + (obszar === "przepis" ? "Przepis A: dotknij tu, potem karty." : "Dotknij karty poniżej.") + "</span>";
     var el = $(obszar === "przepis" ? "przepis" : "program");
     el.innerHTML = html;
     el.closest(".box").classList.toggle("aktywny", aktywny && ma("ZRÓB A"));
-    pokazWProgramie(el, el.querySelector(".wybrana"));
+    pokazWProgramie(el, el.querySelector(".wybrana") || el.querySelector(".szczelina.jest"));
   }
   function rysujProgram() {
     rysujObszar("program");
@@ -498,6 +509,14 @@
   function wybierz(obszar, i) {
     stan.obszar = obszar;
     stan.wybrana[obszar] = Math.max(-1, Math.min(i, stan.obszary[obszar].length - 1));
+    stan.kursor[obszar] = null;
+    rysujProgram();
+  }
+  // dotknięcie szczeliny między kartami: kursor staje tam, żadna karta nie jest wybrana
+  function postawKursor(obszar, k) {
+    stan.obszar = obszar;
+    stan.kursor[obszar] = Math.max(0, Math.min(k, stan.obszary[obszar].length));
+    stan.wybrana[obszar] = -1;
     rysujProgram();
   }
   function usun(obszar, i) {
@@ -508,6 +527,7 @@
     var nowa = do_usuniecia[do_usuniecia.length - 1] - 1;
     stan.obszar = obszar;
     stan.wybrana[obszar] = Math.min(nowa < 0 && p.length ? 0 : nowa, p.length - 1);
+    stan.kursor[obszar] = null;
     if (c) powiedz("usuwam");
     rysujProgram(); naStart(); komunikat("", "");
   }
@@ -527,9 +547,9 @@
     else nowe = [{ k: nazwa, n: 1 }];
     if (ileKart() + nowe.length > maxKart()) { komunikat("Program jest już bardzo długi.", "zle"); return; }
     nowe.forEach(function (c) { c.id = stan.nowyId++; });
-    var w = stan.wybrana[ob] + 1;
+    var w = miejsce(ob);
     Array.prototype.splice.apply(p, [w, 0].concat(nowe));
-    stan.wybrana[ob] = w;
+    stan.wybrana[ob] = w; stan.kursor[ob] = null;
     powiedz(tekstKarty(nowe[0])); rysujProgram(); naStart(); komunikat("", "");
   }
   function liczba(n) {
@@ -767,7 +787,10 @@
         c.usunieta = true;
         ["program", "przepis"].forEach(function (ob) {
           var p = stan.obszary[ob], i = p.indexOf(c);
-          if (i >= 0) { p.splice(i, 1); stan.wybrana[ob] = Math.min(stan.wybrana[ob], p.length - 1); }
+          if (i >= 0) {
+            p.splice(i, 1); stan.wybrana[ob] = Math.min(stan.wybrana[ob], p.length - 1);
+            var k = stan.kursor[ob]; if (k !== null) stan.kursor[ob] = Math.min(k > i ? k - 1 : k, p.length);
+          }
         });
         rysujProgram();
         await czekaj(700);
@@ -988,6 +1011,7 @@
     if (r.liczba) return '<span class="liczba mala">' + (typeof r.liczba === "string" ? r.liczba : "3") + "</span>";
     if (r.pytanie) return '<span class="pytanie">' + ikonaPytania(r.pytanie) + "<span>" + r.pytanie + "</span></span>";
     if (r.pole) return '<span class="pole-ikona">' + ikonaPola(r.pole) + "</span>";
+    if (r.kursor) return '<span class="kursor-pomoc" aria-hidden="true"><span class="poczatek">▶</span><span class="kursor"></span></span>';
     if (r.najlepiej) return '<span class="licznik-pomoc">Karty: 5 · najlepiej 4 <b class="pkt">★★☆</b></span>';
     return "";
   }
@@ -1051,14 +1075,14 @@
   function otworzPrzyklad(g) {
     otworzGre(g);
     stan.obszary = { program: g.rozwiazanie.program.map(tokenZDanych), przepis: (g.rozwiazanie.przepis || []).map(tokenZDanych) };
-    stan.wybrana = { program: stan.obszary.program.length - 1, przepis: -1 }; stan.obszar = "program";
+    stan.wybrana = { program: stan.obszary.program.length - 1, przepis: -1 }; stan.kursor = { program: null, przepis: null }; stan.obszar = "program";
     rysujProgram(); naStart();
     komunikat("Program jest gotowy. Naciśnij START!", "");
   }
   function wyprobuj(id, poziom) {
     var g = stan.gra && !stan.gra.przyklad ? stan.gra : null;
     if (!stan.gra || !stan.gra.przyklad) {
-      stan.schowek = g ? { id: g.id, obszary: stan.obszary, wybrana: stan.wybrana, obszar: stan.obszar, hash: g.freestyle ? g.id : "gra-" + g.id, poziom: poziom, pomoc: false }
+      stan.schowek = g ? { id: g.id, obszary: stan.obszary, wybrana: stan.wybrana, kursor: stan.kursor, obszar: stan.obszar, hash: g.freestyle ? g.id : "gra-" + g.id, poziom: poziom, pomoc: false }
                        : { id: null, hash: "", poziom: poziom, pomoc: false };
     } else if (stan.schowek) stan.schowek.poziom = poziom;
     zamknijPomoc();
@@ -1106,8 +1130,10 @@
       var u = e.target.closest(".usun"); if (u) { usun(u.dataset.a, +u.dataset.usun); return; }
       var b = e.target.closest("[data-a]");
       var ob = e.currentTarget.id === "przepis" ? "przepis" : "program";
-      if (b && b.dataset.i !== undefined) { wybierz(ob, +b.dataset.i); return; }
+      if (b && b.dataset.miejsce !== undefined) { postawKursor(ob, +b.dataset.miejsce); return; }
       if (b && b.dataset.id) { var i = stan.obszary[ob].map(function (c) { return String(c.id); }).indexOf(b.dataset.id); wybierz(ob, i); return; }
+      // puste miejsce za kartami: kursor na koniec
+      if (e.target === e.currentTarget || e.target.classList.contains("pusto")) { postawKursor(ob, stan.obszary[ob].length); return; }
       if (stan.obszar !== ob) { stan.obszar = ob; rysujProgram(); }
     }
     $("program").addEventListener("click", klikProgram);
@@ -1118,7 +1144,7 @@
     $("odNowa").addEventListener("click", function () { if (stan.odpowiedz || stan.biegnie) przerwij(); naStart(); rysujProgram(); komunikat("", ""); });
     $("wyczysc").addEventListener("click", function () {
       if (stan.odpowiedz || stan.biegnie) przerwij();
-      stan.obszary = { program: [], przepis: [] }; stan.wybrana = { program: -1, przepis: -1 }; stan.obszar = "program";
+      stan.obszary = { program: [], przepis: [] }; stan.wybrana = { program: -1, przepis: -1 }; stan.kursor = { program: null, przepis: null }; stan.obszar = "program";
       rysujProgram(); naStart(); komunikat("", "");
     });
     $("pokazRozw").addEventListener("click", function () { $("rozw").hidden = !$("rozw").hidden; if (!$("rozw").hidden) { stan.pomoc = true; rysujLicznik(); } });
@@ -1163,7 +1189,7 @@
     ustawTempo: function (t) { tempo = t; },
     ustawProgram: function (rozw) {
       stan.obszary = { program: rozw.program.map(tokenZDanych), przepis: (rozw.przepis || []).map(tokenZDanych) };
-      stan.wybrana = { program: stan.obszary.program.length - 1, przepis: -1 }; stan.obszar = "program";
+      stan.wybrana = { program: stan.obszary.program.length - 1, przepis: -1 }; stan.kursor = { program: null, przepis: null }; stan.obszar = "program";
       rysujProgram(); naStart();
     },
     stan: stan,

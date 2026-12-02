@@ -24,6 +24,7 @@
           przyklad: { id: "idz", tytul: "Trzy kroki", wynik: "Trzy kroki i skarb!", karty: R,
             plansza: [". * . .", ". . . .", ". . . .", ". ^ . ."], program: [["IDŹ", 3]] } },
         { liczba: true, nazwa: "Liczba", tekst: "Liczba mówi, ile razy. IDŹ ×3 to to samo, co IDŹ, IDŹ, IDŹ." },
+        { kursor: true, nazwa: "Wstawianie w środek", tekst: "Nowa karta nie musi iść na koniec. Dotknij miejsca między kartami: pojawi się mrugająca kreska. Następna karta wskoczy właśnie tam. ▶ to miejsce przed pierwszą kartą. Działa też w środku POWTÓRZ i JEŚLI. Dotknij samej karty, żeby zmienić jej liczbę albo ją usunąć ✕. Nowa karta pójdzie wtedy zaraz za nią." },
         { karta: "SKRĘĆ W PRAWO", tekst: "Robot obraca się w prawo. Stoi na tym samym polu.",
           przyklad: { id: "prawo", tytul: "Skręt w prawo", wynik: "Obrót w prawo, potem dwa kroki.", karty: R,
             plansza: [". . .", ". . .", "^ . *"], program: [["SKRĘĆ W PRAWO", 1], ["IDŹ", 2]] } },
