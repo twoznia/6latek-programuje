@@ -76,7 +76,7 @@
           przyklad: { id: "monety", tytul: "Razem 5", wynik: "2 + 3 = 5. Dokładnie tyle trzeba!", karty: R, suma: 5,
             plansza: [". 3 .", ". 2 .", ". ^ ."], program: [["IDŹ", 2]] } },
         { pole: "?", nazwa: "Niespodzianka", tekst: "Pole ? przy każdej próbie może być inne. Program musi zadziałać za każdym razem. Pomaga karta JEŚLI." },
-        { najlepiej: true, nazwa: "Najlepsze rozwiązanie i gwiazdki", tekst: "„Karty: 5 · najlepiej 4” znaczy: twój program ma 5 kart, a najlepsze rozwiązanie ma 4. Możesz użyć więcej kart. Za 4 karty (albo mniej) są 3 gwiazdki, za 5 lub 6 kart 2 gwiazdki, a za więcej 1. Chcesz krócej? Pomoże POWTÓRZ albo przepis." }
+        { najlepiej: true, nazwa: "Najlepsze rozwiązanie i gwiazdki", tekst: "„Karty: 5 · najlepiej 4” znaczy: twój program ma 5 kart, a najlepsze rozwiązanie ma 4. Możesz użyć więcej kart. Za 4 karty (albo mniej) są 3 gwiazdki, za 5 lub 6 kart 2 gwiazdki, a za więcej 1. Chcesz krócej? Pomoże POWTÓRZ albo przepis. Gdy podejrzysz rozwiązanie (żarówka po 2 nieudanych próbach), w tej grze jest tylko 1 gwiazdka." }
       ]
     },
     {

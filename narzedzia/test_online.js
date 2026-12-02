@@ -57,6 +57,22 @@ const path = require("path");
     }
   }
   console.log(`Gwiazdki za dłuższe programy: sprawdzone ${doGwiazdek.length} gry`);
+  // pomoc: po podejrzeniu rozwiązania (żarówka) nawet najlepszy program dostaje tylko ★☆☆
+  for (const g of [doGwiazdek[0], gry.find((x) => !x.najlepiej && !x.w)]) {
+    await page.evaluate(() => { location.hash = ""; });
+    await page.evaluate((id) => { location.hash = "gra-" + id; }, g.id);
+    await page.waitForFunction((id) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === id && window.RobotGra.stan.pomoc === false, g.id);
+    await page.evaluate(() => { document.getElementById("pokazRozw").hidden = false; });  // jak po 2 nieudanych próbach
+    await page.click("#pokazRozw");
+    await page.evaluate((r) => window.RobotGra.ustawProgram(r), g.rozw);
+    await page.click("#start");
+    await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    await page.waitForTimeout(5);
+    const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, gw: document.getElementById("brawoGw").textContent, t: document.getElementById("brawoTekst").textContent }));
+    if (!w.brawo || w.gw !== "★☆☆" || !w.t.includes("podejrzane rozwiązanie")) bledy.push(`${g.id} z pomocą: ${w.gw} „${w.t}”`);
+    await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+  }
+  console.log("Pomoc (podejrzane rozwiązanie): sprawdzone 2 gry");
   // przykłady z pomocy (gra/pomoc.js): „Wypróbuj” wkłada gotowy program, START musi dać BRAWO
   const przyklady = await page.evaluate(() => window.RobotGra.przyklady());
   let okP = 0;

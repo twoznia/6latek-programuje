@@ -353,7 +353,7 @@
     $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : gra.freestyle ? "Free Style " + gra.size + " × " + gra.size + ": rysuj robotem" : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
     $("graOpis").textContent = gra.opis;
     $("rozw").hidden = true;
-    stan.nieudane = 0; $("pokazRozw").hidden = true;
+    stan.nieudane = 0; stan.pomoc = false; $("pokazRozw").hidden = true;
     var r = gra.rozwiazanie;
     $("rozw").innerHTML = (r.przepis ? '<div class="rz"><b>Przepis A:</b> ' + rysujKarty(r.przepis.map(tokenZDanych), "x") + "</div>" : "") +
       '<div class="rz">' + (r.przepis ? "<b>Program:</b> " : "") + rysujKarty(r.program.map(tokenZDanych), "x") + "</div>";
@@ -389,7 +389,7 @@
     var g = stan.gra, h = [];
     if (!g) return;
     if (g.freestyle) h.push("<span>Kreski: " + stan.trasa.length + "</span>");
-    if (g.najlepiej) h.push('<span class="karty-pkt" title="3 gwiazdki za ' + g.najlepiej + " " + slowoKarty(g.najlepiej) + ', 2 za ' + (g.najlepiej + 1) + "–" + (g.najlepiej + 2) + ', 1 za więcej">Karty: ' + ileKart() + " · najlepiej " + g.najlepiej + (ileKart() ? ' <b class="pkt">' + gwiazdki(punkty(g, ileKart())) + "</b>" : "") + "</span>");
+    if (g.najlepiej) h.push('<span class="karty-pkt" title="3 gwiazdki za ' + g.najlepiej + " " + slowoKarty(g.najlepiej) + ', 2 za ' + (g.najlepiej + 1) + "–" + (g.najlepiej + 2) + ', 1 za więcej">Karty: ' + ileKart() + " · najlepiej " + g.najlepiej + (ileKart() ? ' <b class="pkt">' + gwiazdki(stan.pomoc ? 1 : punkty(g, ileKart())) + "</b>" : "") + "</span>");
     if (g.plansza.some(function (r) { return r.indexOf("@") >= 0; })) h.push('<span><svg viewBox="0 0 20 20" aria-hidden="true">' + klucz(0, 0) + "</svg> " + stan.klucze + "</span>");
     if (g.suma) h.push("<span>Suma: " + stan.suma + " z " + g.suma + "</span>");
     if (g.slowo) h.push('<span class="slowo">Słowo: ' + g.slowo.split("").map(function (l, i) { return i < stan.litery.length ? "<b>" + l + "</b>" : "_"; }).join(" ") + "</span>");
@@ -930,7 +930,12 @@
     if (g.slowo) co = "Robot ułożył słowo " + g.slowo + "!";
     if (g.warianty) co = "Program zadziałał za każdym razem!";
     var tekst = co + " Twój program ma " + n + " " + karty + ".", p = g.przyklad ? 0 : punkty(g, n);
-    if (p) {
+    // podejrzane rozwiązanie („Rozwiązanie” po 2 nieudanych próbach) to pomoc: najwyżej 1 gwiazdka w tej grze
+    if (stan.pomoc && !g.przyklad) {
+      p = 1;
+      if (g.najlepiej) zapiszPunkty(g.id, p);
+      tekst += " Było podejrzane rozwiązanie, więc tym razem jest 1 gwiazdka. Następnym razem spróbuj bez pomocy!";
+    } else if (p) {
       zapiszPunkty(g.id, p);
       tekst += n < g.najlepiej ? " To mniej niż nasze najlepsze rozwiązanie (" + g.najlepiej + ")! Super!"
         : n === g.najlepiej ? " Tyle samo, co najlepsze rozwiązanie!"
@@ -1025,7 +1030,7 @@
         "<li>Czerwony ✕ przy wybranej karcie usuwa ją. Przycisk ▶ na początku wstawia kartę na sam początek.</li>" +
         "<li><b>START</b> uruchamia robota. <b>Na start</b> stawia go z powrotem. <b>Wyczyść</b> zabiera wszystkie karty.</li>" +
         "<li><b>Czytaj</b>: robot czyta karty na głos. <b>Debug</b>: robot idzie karta po karcie, a ty mówisz ✓ zostaw albo ✗ usuń.</li>" +
-        "<li>Po dwóch nieudanych próbach pojawia się żarówka z rozwiązaniem dla dorosłego.</li></ul>";
+        "<li>Po dwóch nieudanych próbach pojawia się żarówka z rozwiązaniem dla dorosłego. Kto je podejrzy, dostaje w tej grze tylko 1 gwiazdkę.</li></ul>";
     }
     $("pomocTresc").innerHTML = h;
     $("pomocTresc").querySelectorAll("svg.mini").forEach(function (svg) {
@@ -1116,7 +1121,7 @@
       stan.obszary = { program: [], przepis: [] }; stan.wybrana = { program: -1, przepis: -1 }; stan.obszar = "program";
       rysujProgram(); naStart(); komunikat("", "");
     });
-    $("pokazRozw").addEventListener("click", function () { $("rozw").hidden = !$("rozw").hidden; });
+    $("pokazRozw").addEventListener("click", function () { $("rozw").hidden = !$("rozw").hidden; if (!$("rozw").hidden) { stan.pomoc = true; rysujLicznik(); } });
     $("lista").addEventListener("click", function (e) { var b = e.target.closest(".kafel"); if (b) location.hash = "gra-" + b.dataset.id; });
     ROZMIARY.forEach(function (r) { $("tab" + r).addEventListener("click", function () { stan.rozmiar = r; zapiszWybor(); rysujListe(); }); });
     $("poziomyTaby").addEventListener("click", function (e) { var b = e.target.closest(".tab[data-poziom]"); if (b) { stan.poziom = +b.dataset.poziom; zapiszWybor(); rysujListe(); } });
