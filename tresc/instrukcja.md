@@ -83,7 +83,7 @@ Za każdy skarb dokładacie do jednej wspólnej wieży **3 klocki**, jeśli prog
 - **Dojdź do skarbu** (zwykła gra). Gdy skarbów jest kilka, Robot musi stanąć na każdym. „Wróć na START” znaczy, że program kończy się na polu startowym.
 - **Gdzie stanie robot?** Program już jest na karcie. Programista kładzie figurkę tam, gdzie według niego stanie Robot, a Robot idzie i sprawdza.
 - **Znajdź błąd.** Program na karcie ma jedną złą albo brakującą kartę. Robot go wykonuje, a Programista szuka błędu.
-- **Najlepsze rozwiązanie i gwiazdki.** Karta gry podaje, ile kart ma najlepszy program, np. „Najlepsze rozwiązanie: 5 kart”. Wolno położyć więcej. Po udanej grze Robot liczy karty: tyle samo (albo mniej) to ★★★, o 1–2 karty więcej to ★★, a jeszcze więcej to ★. Można spróbować jeszcze raz, krócej.
+- **Najlepsze rozwiązanie i gwiazdki.** Karta gry podaje, ile kart ma najlepszy program, np. „Najlepsze rozwiązanie: 5 kart”. Wolno położyć więcej. Po udanej grze Robot liczy karty: tyle samo (albo mniej) to ★★★, o 1–2 karty więcej to ★★, a jeszcze więcej to ★. Można spróbować jeszcze raz, krócej. Kto podejrzał rozwiązanie na dole karty, dostaje tylko ★.
 - **Pół na pół, Na zmianę, Dyktando, Wyścig.** Gry dla dwóch Programistów: zamiana w połowie drogi, kładzenie kart na zmianę, program mówiony na głos albo dwa programy i liczenie kart.
 - **Twoja misja, Pułapka.** Pusta plansza: dziecko wymyśla ją dla dorosłego, a potem sprawdza jego program.
 
