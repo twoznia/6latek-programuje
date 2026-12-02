@@ -323,7 +323,7 @@
     var html = "";
     Object.keys(zest).sort().forEach(function (z) {
       var tyt = nazwy[z] ? z + ". " + nazwy[z] : (z ? "Zestaw " + z : "");
-      html += '<div class="zestaw">' + (tyt ? "<h3>" + tyt + "</h3>" : "") + '<div class="lista">';
+      html += '<div class="zestaw" id="zestaw-' + stan.poziom + "-" + z + '">' + (tyt ? "<h3>" + tyt + "</h3>" : "") + '<div class="lista">';
       zest[z].forEach(function (g) {
         var done = gw.indexOf(g.id) >= 0, pk = g.najlepiej && pun[g.id];
         html += '<button class="kafel' + (done ? " done" : "") + '" data-id="' + g.id + '"><span class="nr">' + g.nr + '</span><span class="t">' + g.tytul + '</span><span class="s">' + (pk ? '<span class="pkt">' + gwiazdki(pk) + "</span>" : done ? "★ zrobione" : "") + "</span></button>";
@@ -340,6 +340,11 @@
     $("tylkoKomputer").hidden = KOMPUTER.matches || !DUZE.some(maGry);
     document.querySelectorAll(".tab[data-poziom]").forEach(function (b) { b.setAttribute("aria-selected", stan.poziom === +b.dataset.poziom); });
     $("opisPoziomu").textContent = OPIS_POZIOMU[stan.poziom] || "";
+    // skrót „Dwa roboty”: plansze, na których jest zestaw z dwoma robotami
+    $("dwaTaby").innerHTML = ROZMIARY.filter(function (r) { return dozwolony(r) && GRY.some(function (g) { return g.dwa && g.size === r; }); }).map(function (r) {
+      var gry = GRY.filter(function (g) { return g.dwa && g.size === r; });
+      return '<button class="tab free-tab" data-dwa="' + r + '">' + r + " × " + r + "<small>" + gry.length + " gier</small></button>";
+    }).join("");
     $("freeTaby").innerHTML = ROZMIARY.filter(dozwolony).map(function (r) {
       return '<button class="tab free-tab" data-free="' + r + '">' + r + " × " + r + "<small>" + FREE_KROTKO[r] + "</small></button>";
     }).join("");
@@ -1226,6 +1231,15 @@
     ROZMIARY.forEach(function (r) { $("tab" + r).addEventListener("click", function () { stan.rozmiar = r; zapiszWybor(); rysujListe(); }); });
     $("poziomyTaby").addEventListener("click", function (e) { var b = e.target.closest(".tab[data-poziom]"); if (b) { stan.poziom = +b.dataset.poziom; zapiszWybor(); rysujListe(); } });
     $("doListy").addEventListener("click", function () { location.hash = ""; });
+    // Dwa roboty: poziom 1, wybrana plansza i przewinięcie do zestawu z dwoma robotami
+    $("dwaTaby").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-dwa]"); if (!b) return;
+      var r = +b.dataset.dwa, g = GRY.filter(function (x) { return x.dwa && x.size === r; })[0];
+      if (!g) return;
+      stan.poziom = g.poziom; stan.rozmiar = r; zapiszWybor(); rysujListe();
+      var el = $("zestaw-" + g.poziom + "-" + g.zestaw);
+      if (el) { el.classList.add("wyroznij"); if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
     $("freeTaby").addEventListener("click", function (e) { var b = e.target.closest("[data-free]"); if (b) location.hash = "free-" + b.dataset.free; });
     $("grajTeraz").addEventListener("click", function () {
       var gw = wczytajGw();
