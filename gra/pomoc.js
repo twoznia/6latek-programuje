@@ -42,14 +42,18 @@
             plansza: [". . . .", ". o t .", ". k . .", ". ^ . ."], program: [["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 1]] } },
         { pole: "3", nazwa: "Monety", tekst: "Robot zbiera monetę, gdy na niej stanie. Dodaj liczby z monet. Razem ma być dokładnie tyle, ile mówi zadanie. Nad planszą widać sumę.",
           przyklad: { id: "monety1", tytul: "Razem 7", wynik: "3 + 4 = 7. Moneta 5 dałaby za dużo!", karty: R, suma: 7,
-            plansza: [". 4 5 .", ". . . .", ". 3 . .", ". ^ . ."], program: [["IDŹ", 3]] } }
+            plansza: [". 4 5 .", ". . . .", ". 3 . .", ". ^ . ."], program: [["IDŹ", 3]] } },
+        { pole: "N", nazwa: "Dwa roboty", tekst: "W zestawie „Dwa roboty” jeden program prowadzi dwa roboty naraz: niebieski (kółko) i pomarańczowy (kwadrat). Każda karta działa na oba. Robot, który ma przed sobą klocek albo brzeg planszy, stoi i czeka. Roboty nie mogą się zderzyć. Na końcu każdy stoi na fladze w swoim kolorze.",
+          przyklad: { id: "dwa-roboty", tytul: "Klocek czeka", wynik: "Niebieski doszedł do swojej flagi, a pomarańczowy po jednym kroku czekał przy klocku.", karty: ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ"],
+            plansza: [". . . .", "X . # .", ". . Y .", "^ . N ."], program: [["IDŹ", 2]] } }
       ],
       pola: [
         { pole: "^", nazwa: "Robot", tekst: "Tu robot zaczyna. Trójkąt pokazuje, gdzie patrzy." },
         { pole: "*", nazwa: "Skarb", tekst: "Tu idzie robot. Zbierz wszystkie gwiazdki." },
         { pole: "L", nazwa: "Lawa", tekst: "Nie wolno wejść ani skakać. Obejdź ją." },
         { pole: "K", nazwa: "Kałuża", tekst: "Przeskocz ją kartą SKOCZ." },
-        { pole: "#", nazwa: "Klocek", tekst: "Tu nie wolno wejść." }
+        { pole: "#", nazwa: "Klocek", tekst: "Tu nie wolno wejść." },
+        { pole: "X", nazwa: "Meta", tekst: "W grze z dwoma robotami: niebieski robot idzie do niebieskiej flagi, a pomarańczowy do pomarańczowej." }
       ],
       przyciski: true
     },

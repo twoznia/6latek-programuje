@@ -5,6 +5,8 @@
 // (NIE, I, LUB, czujniki w lewo i w prawo), przepis z parametrem, rekurencja i META.
 // Poziom 8: druga zmienna M (M =, M +, M −, M w okienku), pytania N = M?, N > M?, N < M? i nawiasy.
 // Poziomy 9 i 10: karta W PRZECIWNYM RAZIE (else, zamiast NIE) i A JEŚLI (else if: JEŚLI … A JEŚLI … KONIEC).
+// Dwa roboty (zestaw I poziomu 1): N E S W to drugi, pomarańczowy robot, X i Y to mety obu robotów.
+// Każda karta działa na oba roboty; robot przed klockiem albo brzegiem stoi i czeka (narzedzia/dwa_roboty.py).
 // Ta sama logika jest w narzedzia/symulator.py (sprawdzanie rozwiązań).
 (function () {
   "use strict";
@@ -50,7 +52,10 @@
   var SLOWO = { 1: "raz", 2: "dwa", 3: "trzy", 4: "cztery", 5: "pięć", 6: "sześć", 7: "siedem", 8: "osiem", 9: "dziewięć", 10: "dziesięć", 11: "jedenaście", 12: "dwanaście" };
   // najwyższa liczba w panelu: 6, a na większych planszach rozmiar − 1 (9 × 9 → 8, 13 × 13 → 12)
   function maxLiczba(g) { return Math.max(6, ((g && g.size) || 5) - 1); }
-  var KIER = "^>v<";
+  var KIER = "^>v<", KIER2 = "NESW";
+  var KOLOR2 = "#e8590c", KOLOR_METY = { X: "#2b6fd6", Y: "#e8590c" };
+  function dwa() { return !!(stan.gra && stan.gra.dwa); }
+  function maDwaRoboty(g) { return g.plansza.some(function (r) { return r.split(" ").some(function (t) { return KIER2.indexOf(t) >= 0 && t.length === 1; }); }); }
   var DXY = { "^": [-1, 0], ">": [0, 1], "v": [1, 0], "<": [0, -1] };
   var S = 20, O = 4; // rozmiar pola w SVG i margines
   var MAX = 30, MAX_KROKOW = 600;
@@ -63,7 +68,7 @@
   var ZMIENNA = { "N =": 1, "N +": 1, "N −": 1, "M =": 1, "M +": 1, "M −": 1 };
   var NIE_WOLNO = { "L": 1, "K": 1, "#": 1, "SCIANA": 1, "D": 1 };
   var OPIS_POZIOMU = {
-    1: "Karty IDŹ, SKRĘĆ, OBRÓĆ SIĘ i SKOCZ. Liczba mówi, ile razy. Na końcu listy: G. Słowa z liter (robot układa słowo) i H. Liczenie na trasie (monety razem do 10).",
+    1: "Karty IDŹ, SKRĘĆ, OBRÓĆ SIĘ i SKOCZ. Liczba mówi, ile razy. Na końcu listy: G. Słowa z liter (robot układa słowo), H. Liczenie na trasie (monety razem do 10) i I. Dwa roboty (jeden program prowadzi dwa roboty naraz).",
     2: "Nowe karty i pola: pętla POWTÓRZ, klucz i drzwi, monety do liczenia, pytanie JEŚLI i przepis A. W każdym zestawie gry idą od najłatwiejszej. Na planszy 9 × 9 są też dłuższe słowa i sumy do 20.",
     3: "Dla 8-latka: pętla w pętli i nowa pętla DOPÓKI, która kręci się tak długo, jak odpowiedź brzmi TAK. Na planszach 11 × 11 i 13 × 13 (na komputerze) są długie słowa, zagadki i sumy do 40.",
     4: "Dla 12-latka: zmienna N. Robot pamięta liczbę N, może ją zmieniać i używać w okienku karty (IDŹ ×N).",
@@ -186,6 +191,14 @@
     return '<g transform="translate(' + px + "," + py + ')"><circle cx="6.5" cy="10" r="3.6" fill="none" stroke="#c99700" stroke-width="2.2"/>' +
       '<path d="M10 10 H17 M14.5 10 V13.5 M17 10 V13" stroke="#c99700" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>';
   }
+  // meta robota w grze z dwoma robotami: flaga w kolorze robota (niebieska z kółkiem, pomarańczowa z kwadratem)
+  function meta(px, py, t) {
+    var k = KOLOR_METY[t], znak = t === "X" ? '<circle cx="' + (px + 12.2) + '" cy="' + (py + 7.2) + '" r="2" fill="#fff"/>' : '<rect x="' + (px + 10.2) + '" y="' + (py + 5.2) + '" width="4" height="4" fill="#fff"/>';
+    return '<rect x="' + (px + 1.5) + '" y="' + (py + 1.5) + '" width="' + (S - 3) + '" height="' + (S - 3) + '" rx="3" fill="' + k + '" fill-opacity=".16" stroke="' + k + '" stroke-width="1"/>' +
+      '<path d="M' + (px + 6) + " " + (py + 17) + " V" + (py + 3) + '" stroke="#495057" stroke-width="1.4"/><path d="M' + (px + 6.7) + " " + (py + 3) + " L" + (px + 17) + " " + (py + 7.2) + " L" + (px + 6.7) + " " + (py + 11.4) + ' Z" fill="' + k + '"/>' + znak;
+  }
+  // drugi robot: pomarańczowy kwadrat (pierwszy jest niebieskim kółkiem), też gdy ktoś drukuje bez kolorów
+  function ksztaltRobota2() { return '<rect x="-7.4" y="-7.4" width="14.8" height="14.8" rx="3" fill="' + KOLOR2 + '"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/>'; }
   // jedno pole planszy (px, py = lewy górny róg)
   function rysujPole(t, px, py) {
     if (t === "L") return '<rect x="' + (px + 1) + '" y="' + (py + 1) + '" width="' + (S - 2) + '" height="' + (S - 2) + '" rx="2" fill="#e03131"/>' + fale(px, py, "#ffa94d");
@@ -198,6 +211,7 @@
     if (t === "_") return '<rect x="' + (px + 3) + '" y="' + (py + 1.5) + '" width="' + (S - 6) + '" height="' + (S - 3) + '" rx="2" fill="none" stroke="#8d5524" stroke-width="1" stroke-dasharray="2 1.5"/>';
     if (t === "?") return '<rect x="' + (px + 1.5) + '" y="' + (py + 1.5) + '" width="' + (S - 3) + '" height="' + (S - 3) + '" rx="4" fill="#e5dbff" stroke="#7048e8" stroke-width="1"/>' +
       '<text x="' + (px + S / 2) + '" y="' + (py + 15) + '" text-anchor="middle" font-size="14" font-weight="800" font-family="Arial,sans-serif" fill="#7048e8">?</text>';
+    if (t === "X" || t === "Y") return meta(px, py, t);
     if (/^[a-z]$/.test(t)) return '<rect x="' + (px + 2) + '" y="' + (py + 2) + '" width="' + (S - 4) + '" height="' + (S - 4) + '" rx="3" fill="#fff" stroke="#2f9e44" stroke-width="1.3"/>' +
       '<text x="' + (px + S / 2) + '" y="' + (py + 14.6) + '" text-anchor="middle" font-size="12.5" font-weight="800" font-family="Arial,sans-serif" fill="#1b5e20">' + t.toUpperCase() + "</text>";
     if (/^[1-9]$/.test(t)) return '<circle cx="' + (px + S / 2) + '" cy="' + (py + S / 2) + '" r="8.2" fill="#ffd43b" stroke="#e8a400" stroke-width="1.3"/>' +
@@ -209,10 +223,11 @@
     var n = rows.length, w = n * S + 2 * O;
     var h = ['<rect x="0" y="0" width="' + w + '" height="' + w + '" rx="6" fill="#e9dcc6"/>'];
     for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if ((i + j) % 2) h.push('<rect x="' + (O + j * S) + '" y="' + (O + i * S) + '" width="' + S + '" height="' + S + '" fill="#e2d3b9"/>');
-    var start = null;
+    var start = null, start2 = null;
     rows.forEach(function (r, y) {
       r.forEach(function (t, x) {
         if (KIER.indexOf(t) >= 0) { start = { y: y, x: x, d: t }; return; }
+        if (t.length === 1 && KIER2.indexOf(t) >= 0) { start2 = { y: y, x: x, d: KIER.charAt(KIER2.indexOf(t)) }; return; }
         var zb = t === "*" && zebrane && zebrane[y + "-" + x];
         h.push('<g id="' + (zRobotem ? "p-" + y + "-" + x : "") + '"' + (zb ? ' class="zebrany"' : "") + ">" + rysujPole(t, O + x * S, O + y * S) + "</g>");
       });
@@ -222,26 +237,34 @@
       h.push('<rect x="' + (O + k * S - 0.9) + '" y="' + (O - 0.9) + '" width="1.8" height="' + (n * S + 1.8) + '" fill="#f7e7a8" stroke="#d9c477" stroke-width=".3"/>');
       h.push('<rect x="' + (O - 0.9) + '" y="' + (O + k * S - 0.9) + '" width="' + (n * S + 1.8) + '" height="1.8" fill="#f7e7a8" stroke="#d9c477" stroke-width=".3"/>');
     }
+    if (start2) {
+      h.push('<rect x="' + (O + start2.x * S + 1.6) + '" y="' + (O + start2.y * S + 1.6) + '" width="' + (S - 3.2) + '" height="' + (S - 3.2) + '" rx="3" fill="none" stroke="' + KOLOR2 + '" stroke-width="1" stroke-dasharray="2 1.6"/>');
+      if (!zRobotem) h.push('<g transform="translate(' + (O + start2.x * S + S / 2) + "," + (O + start2.y * S + S / 2) + ') rotate(' + KIER.indexOf(start2.d) * 90 + ')">' + ksztaltRobota2() + "</g>");
+    }
     if (start) {
       h.push('<circle cx="' + (O + start.x * S + S / 2) + '" cy="' + (O + start.y * S + S / 2) + '" r="8.6" fill="none" stroke="#2b6fd6" stroke-width="1" stroke-dasharray="2 1.6"/>');
-      if (zRobotem) h.push('<g id="trasa" aria-hidden="true"></g><g id="robot"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g>');
+      if (zRobotem) h.push('<g id="trasa" aria-hidden="true"></g>' + (start2 ? '<g id="robot2" class="robot">' + ksztaltRobota2() + "</g>" : "") + '<g id="robot" class="robot"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g>');
       else h.push('<g transform="translate(' + (O + start.x * S + S / 2) + "," + (O + start.y * S + S / 2) + ') rotate(' + KIER.indexOf(start.d) * 90 + ')"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g>');
     }
     svg.setAttribute("viewBox", "0 0 " + w + " " + w);
     svg.innerHTML = h.join("");
-    return { start: start, n: n };
+    return { start: start, start2: start2, n: n };
   }
   function ustawRobota(skok) {
-    var r = stan.robot, g = $("robot");
-    if (!g) return;
+    if (stan.robot2) ustawJednego(stan.robot2, $("robot2"), false);
+    ustawJednego(stan.robot, $("robot"), skok);
+  }
+  function ustawJednego(r, g, skok) {
+    if (!g || !r) return;
     g.classList.toggle("skok", !!skok);
     g.style.transform = "translate(" + (O + r.x * S + S / 2) + "px," + (O + r.y * S + S / 2) + "px) rotate(" + r.kat + "deg)" + (skok ? " scale(1.25)" : "");
     if (skok) setTimeout(function () { g.style.transform = g.style.transform.replace(" scale(1.25)", ""); }, 260);
   }
   function robotBezAnimacji() {
-    var g = $("robot"); if (!g) return;
-    g.style.transition = "none"; ustawRobota(false);
-    g.getBoundingClientRect(); g.style.transition = "";
+    var gs = [$("robot"), $("robot2")].filter(Boolean); if (!gs.length) return;
+    gs.forEach(function (g) { g.style.transition = "none"; });
+    ustawRobota(false);
+    gs.forEach(function (g) { g.getBoundingClientRect(); g.style.transition = ""; });
   }
   function odswiezPole(y, x) {
     var g = document.getElementById("p-" + y + "-" + x); if (!g) return;
@@ -252,7 +275,7 @@
   // Każdy ruch robota to odcinek od środka pola do środka pola. Gdy robot znowu idzie
   // tą samą krawędzią (w którąkolwiek stronę), nowy odcinek jest przesunięty w bok:
   // 0, +1, -1, +2, -2, +3, -3 (razy PRZESUN), żeby każde przejście było widać osobno.
-  var PRZESUN = 2.4, KOLOR_TRASY = "#2b6fd6", KOLOR_RYSUNKU = "#e8590c";
+  var PRZESUN = 2.4, KOLOR_TRASY_1 = "#2b6fd6", KOLOR_RYSUNKU = "#e8590c";
   function krawedz(y1, x1, y2, x2) { return y1 < y2 || (y1 === y2 && x1 < x2) ? y1 + "-" + x1 + "-" + y2 + "-" + x2 : y2 + "-" + x2 + "-" + y1 + "-" + x1; }
   function przesuniecie(i) { i = i % 7; return (i % 2 ? 1 : -1) * Math.ceil(i / 2) * PRZESUN; }
   // policz przesunięcia wszystkich odcinków po kolei (skok przez 2 pola liczy obie krawędzie)
@@ -273,6 +296,7 @@
     // strzałki kolejnych przejść stoją w różnych miejscach odcinka, żeby się nie zlewały
     // Free Style: trasa to rysunek, więc pełna gruba kreska bez strzałek
     if (wolny()) return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + KOLOR_RYSUNKU + '" stroke-width="3" stroke-linecap="round"/>';
+    var KOLOR_TRASY = o.kto === 2 ? KOLOR2 : KOLOR_TRASY_1;
     var mx = x1 + (x2 - x1) * s.t, my = y1 + (y2 - y1) * s.t, kat = Math.atan2(s.dy, s.dx) * 180 / Math.PI;
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + KOLOR_TRASY + '" stroke-width=".9" stroke-dasharray="2.2 1.6" stroke-linecap="round"/>' +
       '<polygon points="2.4,0 -1.6,-2 -1.6,2" fill="' + KOLOR_TRASY + '" transform="translate(' + mx + "," + my + ") rotate(" + kat + ')"/>';
@@ -281,8 +305,8 @@
     var g = $("trasa"); if (!g) return;
     g.innerHTML = odcinkiTrasy().map(rysujOdcinek).join("");
   }
-  function dodajOdcinek(y1, x1, y2, x2) {
-    stan.trasa.push({ y1: y1, x1: x1, y2: y2, x2: x2 });
+  function dodajOdcinek(y1, x1, y2, x2, kto) {
+    stan.trasa.push({ y1: y1, x1: x1, y2: y2, x2: x2, kto: kto || 1 });
     var g = $("trasa"); if (!g) return;
     var wszystkie = odcinkiTrasy();
     g.insertAdjacentHTML("beforeend", rysujOdcinek(wszystkie[wszystkie.length - 1]));
@@ -346,6 +370,7 @@
   }
   function otworzGre(gra) {
     przerwij();
+    if (gra.dwa === undefined) gra.dwa = maDwaRoboty(gra);
     stan.gra = gra; stan.obszary = { program: [], przepis: [] }; stan.obszar = "program"; stan.wybrana = { program: -1, przepis: -1 }; stan.kursor = { program: null, przepis: null };
     if (!gra.przyklad && !gra.freestyle && !gra.wlasna) { stan.poziom = gra.poziom; stan.rozmiar = gra.size; }
     $("ekranStart").hidden = true; $("ekranEdytor").hidden = true; $("ekranGra").hidden = false; $("doListy").hidden = false; document.body.classList.add("w-grze");
@@ -382,6 +407,7 @@
     var info = rysujPlansze($("plansza"), stan.pola, true, stan.zebrane);
     stan.info = info;
     stan.robot = { y: info.start.y, x: info.start.x, d: info.start.d, kat: KIER.indexOf(info.start.d) * 90 };
+    stan.robot2 = info.start2 ? { y: info.start2.y, x: info.start2.x, d: info.start2.d, kat: KIER.indexOf(info.start2.d) * 90 } : null;
     robotBezAnimacji();
     rysujLicznik();
   }
@@ -665,7 +691,7 @@
     if (tak) pokazWProgramie(el.closest(".program"), el);
   }
   function stanRobota() {
-    return { robot: Object.assign({}, stan.robot), zebrane: Object.assign({}, stan.zebrane), pola: stan.pola.map(function (r) { return r.slice(); }), klucze: stan.klucze, suma: stan.suma, litery: stan.litery, N: stan.N, M: stan.M, trasa: stan.trasa.slice() };
+    return { robot: Object.assign({}, stan.robot), robot2: stan.robot2 && Object.assign({}, stan.robot2), zebrane: Object.assign({}, stan.zebrane), pola: stan.pola.map(function (r) { return r.slice(); }), klucze: stan.klucze, suma: stan.suma, litery: stan.litery, N: stan.N, M: stan.M, trasa: stan.trasa.slice() };
   }
   // robot wraca do stanu sprzed usuniętej karty (tryb debug)
   // (pozycja, kierunek, skarby, klucze, drzwi i monety). Robot widocznie cofa się na stare miejsce.
@@ -674,8 +700,8 @@
     rysujPlansze($("plansza"), stan.pola, true, stan.zebrane);
     rysujTrase();
     robotBezAnimacji();          // nowy rysunek: robot najpierw stoi tam, gdzie skończył
-    stan.robot = przed.robot;
-    var g = $("robot"); if (g) g.classList.add("cofa");
+    stan.robot = przed.robot; stan.robot2 = przed.robot2;
+    [$("robot"), $("robot2")].forEach(function (g) { if (g) g.classList.add("cofa"); });
     ustawRobota(false);          // ...i wraca na miejsce sprzed karty
     rysujLicznik();
   }
@@ -795,7 +821,7 @@
         });
         rysujProgram();
         await czekaj(700);
-        var rob = $("robot"); if (rob) rob.classList.remove("cofa");
+        [$("robot"), $("robot2")].forEach(function (g) { if (g) g.classList.remove("cofa"); });
         komunikat("", "");
         await sprawdzPrzebieg(ctx.przebieg);
         return;
@@ -849,7 +875,7 @@
       if (!(e instanceof Blad)) throw e;
       koniecBiegu();
       nieudana();
-      var r = $("robot"); if (r) { r.classList.add("potrzasnij"); setTimeout(function () { r.classList.remove("potrzasnij"); }, 500); }
+      [$("robot"), $("robot2")].forEach(function (r) { if (r) { r.classList.add("potrzasnij"); setTimeout(function () { r.classList.remove("potrzasnij"); }, 500); } });
       komunikat(e.tekst + (wolny() ? " Zmień program i spróbuj jeszcze raz." : " Popraw program i spróbuj jeszcze raz."), "zle");
       return;
     }
@@ -864,6 +890,7 @@
   function ocen() {
     var g = stan.gra, gw = 0;
     stan.pola.forEach(function (r) { r.forEach(function (t) { if (t === "*") gw++; }); });
+    if (g.dwa) return ocenDwa();
     var mam = Object.keys(stan.zebrane).length;
     var naStarcie = stan.robot.y === stan.info.start.y && stan.robot.x === stan.info.start.x;
     if (mam < gw) return mam ? "Jest " + mam + " z " + gw + " skarbów. Robot musi iść dalej!" : "Robot stanął, ale skarb jest dalej.";
@@ -875,6 +902,15 @@
     if (g.wymagaj === "rekurencja" && !stan.obszary.przepis.some(function (c) { return c.k === "ZRÓB A"; }))
       return "Skarby są, ale tu trzeba rekurencji: połóż ZRÓB A w samym przepisie A.";
     return null;
+  }
+  // dwa roboty: na końcu każdy stoi na swojej mecie
+  function ocenDwa() {
+    function na(r, m) { return stan.pola[r.y][r.x] === m; }
+    var a = na(stan.robot, "X"), b = na(stan.robot2, "Y");
+    if (a && b) return null;
+    if (a) return "Niebieski robot jest na mecie, ale pomarańczowy jeszcze nie.";
+    if (b) return "Pomarańczowy robot jest na mecie, ale niebieski jeszcze nie.";
+    return "Oba roboty muszą stanąć na swoich flagach.";
   }
   // ---------- tryb debug ----------
   function zapytaj() {
@@ -891,7 +927,34 @@
     stan.przebieg++; koniecBiegu();
     $("debugPytanie").hidden = true; stan.odpowiedz = null;
   }
+  // Dwa roboty: karta działa na oba naraz. Klocek albo brzeg zatrzymuje robota (czeka), lawa i zderzenie to błąd.
+  function krokDwa(nazwa) {
+    var a = stan.robot, b = stan.robot2, obr = { "SKRĘĆ W PRAWO": 1, "SKRĘĆ W LEWO": 3, "OBRÓĆ SIĘ": 2 }[nazwa];
+    if (obr) {
+      [a, b].forEach(function (r) { r.d = KIER[(KIER.indexOf(r.d) + obr) % 4]; r.kat += obr === 3 ? -90 : obr * 90; });
+      ustawRobota(); return null;
+    }
+    if (nazwa !== "IDŹ") return "Tu roboty tylko chodzą i skręcają.";
+    function cel(r) {
+      var d = DXY[r.d], y = r.y + d[0], x = r.x + d[1], t = pole(y, x);
+      return t === "#" || t === "SCIANA" ? { y: r.y, x: r.x, czeka: true, t: "" } : { y: y, x: x, t: t };
+    }
+    var ca = cel(a), cb = cel(b);
+    if (ca.t === "L" || cb.t === "L") return "Auć! " + (ca.t === "L" ? "Niebieski" : "Pomarańczowy") + " robot wszedłby na lawę. Trzeba ją obejść.";
+    if (ca.t === "K" || cb.t === "K") return "Plusk! " + (ca.t === "K" ? "Niebieski" : "Pomarańczowy") + " robot wszedłby do kałuży.";
+    if (ca.y === cb.y && ca.x === cb.x) return "Bum! Roboty się zderzyły. Nie mogą stanąć na tym samym polu.";
+    if (ca.y === b.y && ca.x === b.x && cb.y === a.y && cb.x === a.x) return "Bum! Roboty się zderzyły. Nie mogą przejść przez siebie.";
+    [[a, ca, 1, "robot"], [b, cb, 2, "robot2"]].forEach(function (z) {
+      var r = z[0], c = z[1];
+      if (c.czeka) { var g = $(z[3]); if (g) { g.classList.add("czeka"); setTimeout(function () { g.classList.remove("czeka"); }, 400); } return; }
+      dodajOdcinek(r.y, r.x, c.y, c.x, z[2]);
+      r.y = c.y; r.x = c.x;
+    });
+    ustawRobota(false);
+    return null;
+  }
   function krok(nazwa) {
+    if (dwa()) return krokDwa(nazwa);
     var r = stan.robot;
     if (nazwa === "SKRĘĆ W PRAWO") { r.d = KIER[(KIER.indexOf(r.d) + 1) % 4]; r.kat += 90; ustawRobota(); return null; }
     if (nazwa === "SKRĘĆ W LEWO") { r.d = KIER[(KIER.indexOf(r.d) + 3) % 4]; r.kat -= 90; ustawRobota(); return null; }
@@ -946,13 +1009,14 @@
       return;
     }
     if (!g.przyklad) zapiszGw(g.id);
-    komunikat("Brawo! Robot ma skarb!", "dobrze");
+    komunikat(g.dwa ? "Brawo! Oba roboty są na metach!" : "Brawo! Robot ma skarb!", "dobrze");
     powiedz(g.slowo ? "brawo! " + g.slowo : "brawo");
     var n = ileKart();
     var karty = n === 1 ? "kartę" : slowoKarty(n);
     var co = g.suma ? "Robot zebrał monety: razem " + g.suma + "." : "Robot zebrał skarb.";
     if (g.slowo) co = "Robot ułożył słowo " + g.slowo + "!";
     if (g.warianty) co = "Program zadziałał za każdym razem!";
+    if (g.dwa) co = "Jeden program doprowadził oba roboty do mety!";
     var tekst = co + " Twój program ma " + n + " " + karty + ".", p = g.przyklad ? 0 : punkty(g, n);
     // podejrzane rozwiązanie („Rozwiązanie” po 2 nieudanych próbach) to pomoc: najwyżej 1 gwiazdka w tej grze
     if (stan.pomoc && !g.przyklad) {
@@ -1000,6 +1064,7 @@
   var NAZWA_POLA = { "@": "klucz", "D": "drzwi", "?": "niespodzianka" };
   function ikonaPola(t) {
     if (KIER.indexOf(t) >= 0) return '<svg viewBox="0 0 20 20" aria-hidden="true"><g transform="translate(10,10)"><circle r="7.6" fill="#2b6fd6"/><polygon points="0,-5.7 3.8,2.7 -3.8,2.7" fill="#fff"/></g></svg>';
+    if (t.length === 1 && KIER2.indexOf(t) >= 0) return '<svg viewBox="0 0 20 20" aria-hidden="true"><g transform="translate(10,10)">' + ksztaltRobota2() + "</g></svg>";
     if (t === "@") return '<svg viewBox="0 0 40 20" aria-hidden="true">' + klucz(0, 0) + rysujPole("D", 20, 0) + "</svg>";
     return '<svg viewBox="0 0 20 20" aria-hidden="true">' + rysujPole(t, 0, 0) + "</svg>";
   }

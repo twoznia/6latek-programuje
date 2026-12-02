@@ -14,7 +14,8 @@ Specjalne bloki w plikach .md (w ```):
     karty      lista kart do wycięcia, np. "IDŹ ×6", "LICZBY 1-6 ×2", "LAWA ×4"
     legenda    "NAZWA: opis" - legenda poleceń z ikonami
     plansza    siatka pól: . puste, ^ > v < robot, * skarb, # klocek, L lawa, K kałuża, ? niewiadoma,
-               małe litery a-z (bez v) to litery do zebrania, cyfry 1-9 to monety
+               małe litery a-z (bez v) to litery do zebrania, cyfry 1-9 to monety,
+               N E S W drugi (pomarańczowy) robot, X i Y mety niebieskiego i pomarańczowego robota
     ustawienia ustawienia gry (slowo: KOT, suma: 7, ukryte: tak) - nie drukuje się, czyta je sprawdz.py i gra online
     program    program; wcięcie 2 spacje = wnętrze POWTÓRZ/JEŚLI; "A, B, C" w jednej linii = karty w rzędzie
     rozwiazanie  jak program, ale rysowane na dole karty gry jako rozwiązanie ("```rozwiazanie tekst": tekstem)
@@ -149,9 +150,33 @@ def robot(cx, cy, r, dirn):
     return (f'<g transform="rotate({ang} {cx} {cy})"><circle cx="{cx}" cy="{cy}" r="{r}" fill="#2b6fd6"/>'
             f'<polygon points="{cx},{cy-r*0.75} {cx+r*0.5},{cy+r*0.35} {cx-r*0.5},{cy+r*0.35}" fill="#fff"/></g>')
 
+ROBOT2 = "#e8590c"
+METY = {"X": "#2b6fd6", "Y": ROBOT2}
+
+def robot2(cx, cy, r, dirn):
+    """Drugi robot (gra „Dwa roboty”): pomarańczowy kwadrat, żeby na czarno-białym wydruku też się różnił."""
+    ang = {"N":0, "E":90, "S":180, "W":270}[dirn]
+    return (f'<g transform="rotate({ang} {cx} {cy})"><rect x="{cx-r}" y="{cy-r}" width="{2*r}" height="{2*r}" rx="{r*0.35:.1f}" fill="{ROBOT2}"/>'
+            f'<polygon points="{cx},{cy-r*0.75} {cx+r*0.5},{cy+r*0.35} {cx-r*0.5},{cy+r*0.35}" fill="#fff"/></g>')
+
+def flaga(x, y, s, t):
+    """Meta robota: flaga w jego kolorze, z kółkiem (niebieski) albo kwadratem (pomarańczowy)."""
+    k = METY[t]
+    znak = (f'<circle cx="{x+12.2}" cy="{y+7.2}" r="2" fill="#fff"/>' if t == "X"
+            else f'<rect x="{x+10.2}" y="{y+5.2}" width="4" height="4" fill="#fff"/>')
+    return (f'<rect x="{x+1.5}" y="{y+1.5}" width="{s-3}" height="{s-3}" rx="3" fill="{k}" fill-opacity=".16" stroke="{k}" stroke-width="1"/>'
+            f'<path d="M{x+6} {y+17} V{y+3}" stroke="#495057" stroke-width="1.4"/>'
+            f'<path d="M{x+6.7} {y+3} L{x+17} {y+7.2} L{x+6.7} {y+11.4} Z" fill="{k}"/>' + znak)
+
 def big_tile(kind):
     if kind == "start":
         return f'<div class="card tile"><svg viewBox="0 0 100 90" width="70mm" height="63mm">{robot(50,45,32,"^")}</svg><div class="lbl" style="color:#2b6fd6">START</div></div>'
+    if kind == "start2":
+        return f'<div class="card tile"><svg viewBox="0 0 100 90" width="70mm" height="63mm">{robot2(50,45,30,"N")}</svg><div class="lbl" style="color:{ROBOT2}">START</div></div>'
+    if kind in ("meta1", "meta2"):
+        t = "X" if kind == "meta1" else "Y"
+        return (f'<div class="card tile"><svg viewBox="0 0 20 20" width="63mm" height="63mm">{flaga(0, 0, 20, t)}</svg>'
+                f'<div class="lbl" style="color:{METY[t]}">META</div></div>')
     if kind == "skarb":
         return f'<div class="card tile"><svg viewBox="0 0 100 90" width="70mm" height="63mm">{star(50,45,36)}</svg><div class="lbl" style="color:#b88f00">SKARB</div></div>'
     if kind == "robot":
@@ -179,7 +204,7 @@ def split_count(t):
     m = COUNT_RE.match(t.strip())
     return (m.group(1).strip(), m.group(2)) if m else (t.strip(), None)
 
-TILES = {"START":"start","SKARB":"skarb","LAWA":"lawa","KAŁUŻA":"kaluza","ROBOT":"robot","PROGRAMISTA":"programista"}
+TILES = {"START POMARAŃCZOWY":"start2","META NIEBIESKA":"meta1","META POMARAŃCZOWA":"meta2","START":"start","SKARB":"skarb","LAWA":"lawa","KAŁUŻA":"kaluza","ROBOT":"robot","PROGRAMISTA":"programista"}
 
 def block_karty(lines):
     cmds, smalls, tiles = [], [], []
@@ -257,6 +282,10 @@ def block_plansza(lines):
                 out.append(star(x+s/2, y+s/2, 8))
             elif t in "^><v":
                 out.append(robot(x+s/2, y+s/2, 7.5, t))
+            elif t in ("N", "E", "S", "W"):
+                out.append(robot2(x+s/2, y+s/2, 7.2, t))
+            elif t in ("X", "Y"):
+                out.append(flaga(x, y, s, t))
             elif len(t) == 1 and "a" <= t <= "z":
                 out.append(f'<rect x="{x+2}" y="{y+2}" width="{s-4}" height="{s-4}" rx="3" fill="#fff" stroke="#2f9e44" stroke-width="1.4"/>'
                            f'<text x="{x+s/2}" y="{y+s/2+4.6}" text-anchor="middle" font-size="13" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="#1b5e20">{t.upper()}</text>')

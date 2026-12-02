@@ -109,6 +109,28 @@ const path = require("path");
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`Złe programy (litery, monety, W PRZECIWNYM RAZIE): sprawdzone ${zle.length}`);
+  // dwa roboty (przykład z pomocy): klocek zatrzymuje robota, zderzenie i brak mety to błąd bez BRAWO
+  const dwa = [
+    { program: [["IDŹ", 1]], tekst: "Pomarańczowy robot jest na mecie, ale niebieski jeszcze nie" },
+    { program: [["SKRĘĆ W PRAWO", 1], ["IDŹ", 3]], tekst: "Roboty się zderzyły" },
+    { program: [["IDŹ", 2]], brawo: true, poz: [1, 0, 2, 2] },
+    { program: [["IDŹ", 6]], tekst: "Pomarańczowy robot jest na mecie", poz: [0, 0, 2, 2] },
+    { program: [["OBRÓĆ SIĘ", 1]], tekst: "Oba roboty muszą stanąć" },
+  ];
+  for (const z of dwa) {
+    await page.evaluate(() => { location.hash = "przyklad-dwa-roboty"; });
+    await page.waitForFunction(() => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === "przyklad-dwa-roboty");
+    await page.evaluate((p) => window.RobotGra.ustawProgram({ program: p }), z.program);
+    await page.click("#start");
+    await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    await page.waitForTimeout(5);
+    const w = await page.evaluate(() => { const s = window.RobotGra.stan; return { brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, poz: [s.robot.y, s.robot.x, s.robot2.y, s.robot2.x] }; });
+    const nazwa = z.program.map((c) => c[0] + "×" + c[1]).join(", ");
+    if (z.brawo ? !w.brawo : w.brawo || w.k.indexOf(z.tekst) < 0) bledy.push(`dwa roboty ${nazwa}: ${w.brawo ? "BRAWO" : w.k}`);
+    if (z.poz && w.poz.join() !== z.poz.join()) bledy.push(`dwa roboty ${nazwa}: roboty w ${w.poz}, a mają być w ${z.poz}`);
+    await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+  }
+  console.log(`Dwa roboty (czekanie, zderzenie, meta): sprawdzone ${dwa.length}`);
   // kursor wstawiania: dotknięcie szczeliny między kartami (także w ramce POWTÓRZ) wstawia nowe karty w tym miejscu
   for (const [szer, dotyk] of [[1280, false], [390, true]]) {
     const ctx = await browser.newContext({ viewport: { width: szer, height: 800 }, hasTouch: dotyk });
@@ -188,7 +210,8 @@ const path = require("path");
   const bfs = await page.evaluate(() => {
     const RUCH = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ", "SKOCZ"], wynik = { gry: [], bledy: [] };
     for (const g of window.GRY) {
-      if (g.poziom > 2 || g.warianty || g.plansza.join("").includes("?")) continue;
+      // gry z dwoma robotami mają własne przeszukiwanie (narzedzia/dwa_roboty.py), edytor ich nie robi
+      if (g.poziom > 2 || g.warianty || g.dwa || g.plansza.join("").includes("?")) continue;
       const w = window.Edytor.rozwiaz(g.plansza.map((r) => r.split(" ").join("")), { slowo: g.slowo, suma: g.suma, powrot: g.powrot });
       if (!w.program) { wynik.bledy.push(`edytor: brak rozwiązania gry ${g.id}`); continue; }
       if (g.najlepiej && g.karty.every((k) => RUCH.includes(k)) && w.program.length !== g.najlepiej) wynik.bledy.push(`edytor: gra ${g.id} ma ${w.program.length} kart, a najlepiej ${g.najlepiej}`);

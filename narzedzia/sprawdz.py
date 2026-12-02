@@ -166,6 +166,15 @@ if __name__ == "__main__":
         for title, board, sol, ust in games(path):
             if not board or not sol or any("?" in l for l in board):
                 print(f"  pomijam   {path}: {title}"); continue
+            if any(t in "NESW" for l in board for t in l.split()):
+                # dwa roboty: osobne zasady (narzedzia/dwa_roboty.py)
+                import dwa_roboty
+                try:
+                    dwa_roboty.sprawdz([l for l in board if l.strip()], [[n[1], n[2]] for n in parse_program(sol)])
+                    print(f"  OK        {path}: {title} (dwa roboty)")
+                except dwa_roboty.Blad as e:
+                    bad += 1; print(f"  BŁĄD      {path}: {title}: {e}")
+                continue
             try:
                 info = {}
                 end = run([l for l in board if l.strip()], parse_program(sol), info=info, slowo=ust.get("slowo"))

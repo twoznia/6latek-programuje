@@ -10,7 +10,8 @@ Wszystkie karty do gry w jednym pliku. Zasady są w instrukcji, a gry w plikach 
 - **Strony 13–15: poziomy 2 i 3.** POWTÓRZ ×3, KONIEC ×5, JEŚLI ×2, STOP i META.
 - **Strona 16: pytania i odpowiedzi poziomu 3.** LAWA?, KAŁUŻA?, SKARB?, ŚCIANA?, TAK, NIE i ∞ ZAWSZE.
 - **Na końcu: karty dla starszych (poziomy 3–10 z gry online).** DOPÓKI ×2 i pytania WOLNE?, NIE ŚCIANA?, NIE SKARB? (poziom 3), a do poziomu 4 zmienna N: USTAW N, N + ×2, N −, karty N i 0 do okienek, liczby od 7 do 12 na duże plansze (9 × 9 potrzebuje do 8, 13 × 13 do 12) oraz pytania N > 0? i N = 0?, a do poziomu 5 czujniki WOLNE W LEWO?, WOLNE W PRAWO?, KLOCEK? i karty I, LUB, NIE do składania pytań. Poziom 8 ma drugą zmienną: USTAW M, M +, M −, karty M do okienek, pytania M > 0?, M = 0?, N = M?, N > M?, N < M? i nawiasy ( ) do pytań. Poziomy 9 i 10 mają karty W PRZECIWNYM RAZIE ×3 i A JEŚLI ×3 (oraz zapasowe JEŚLI i KONIEC). Pytania LAWA? i KLOCEK? są wyżej.
-- **Ostatnie 5 stron: litery i monety** do gier „Słowa z liter” i „Liczenie na trasie”. 36 liter (A i O po 3, K, T, L, M, E, S, I, R, D, N, U, Y, B po 2 albo 1) i 24 monety od 1 do 9. Kładzie się je na polach planszy jak SKARB.
+- **Przedostatnie 5 stron: litery i monety** do gier „Słowa z liter” i „Liczenie na trasie”. 36 liter (A i O po 3, K, T, L, M, E, S, I, R, D, N, U, Y, B po 2 albo 1) i 24 monety od 1 do 9. Kładzie się je na polach planszy jak SKARB.
+- **Ostatnia strona: gra „Dwa roboty”.** START pomarańczowego robota (kwadrat) oraz dwie mety: niebieska flaga z kółkiem i pomarańczowa z kwadratem. Niebieski robot zaczyna na zwykłym polu START.
 
 ## Jak drukować
 
@@ -133,4 +134,12 @@ MONETY 1-9 ×2
 MONETY 2-2 ×2
 MONETY 3-5 ×1
 MONETY 5-5 ×1
+```
+
+---
+
+```karty
+START POMARAŃCZOWY ×1
+META NIEBIESKA ×1
+META POMARAŃCZOWA ×1
 ```
