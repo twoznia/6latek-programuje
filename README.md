@@ -10,7 +10,7 @@ Otwórz [`index.html`](index.html) w przeglądarce (wystarczy podwójne kliknię
 
 **Poziom 2** ma 26 gier na każdą planszę, w pięciu zestawach. Każdy zestaw uczy jednej nowej rzeczy, od najłatwiejszej gry:
 
-- **A. Pętla POWTÓRZ**: karta POWTÓRZ od razu dokłada KONIEC, a karty między nimi robot robi tyle razy, ile mówi liczba. Limit kart („Masz tylko 4 karty”) sprawia, że bez pętli się nie da.
+- **A. Pętla POWTÓRZ**: karta POWTÓRZ od razu dokłada KONIEC, a karty między nimi robot robi tyle razy, ile mówi liczba. Każda gra podaje najlepsze rozwiązanie („Karty: 5 · najlepiej 4”). Kart może być więcej, ale za tyle, ile w najlepszym rozwiązaniu, są 3 gwiazdki, za 1–2 więcej 2, a za więcej 1. Pętla daje krótszy program i więcej gwiazdek.
 - **B. Klucz i drzwi**: robot bierze klucz, gdy na nim stanie. Drzwi otwiera tylko klucz, a każdy klucz otwiera jedne drzwi.
 - **C. Monety i liczenie**: monety mają liczby 1–6. Trzeba zebrać monety, które dają dokładnie podaną sumę. Licznik nad planszą pokazuje sumę i liczbę kart.
 - **D. Pytanie JEŚLI**: na polu ? za każdym razem jest coś innego (kałuża, lawa, skarb albo nic). JEŚLI pyta o pole przed robotem (LAWA?, KAŁUŻA?, SKARB?, ŚCIANA?), a karty przed NIE robot robi, gdy odpowiedź to TAK. Po START robot sprawdza program na każdym wariancie pola ?, więc program musi działać za każdym razem.

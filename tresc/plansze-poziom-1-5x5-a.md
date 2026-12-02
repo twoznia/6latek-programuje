@@ -98,7 +98,7 @@ IDŹ, SKOCZ
 ```
 
 ### 8. Kałuża tuż przed nosem
-Programista ma tylko 2 karty. Wystarczy?
+Uda się 2 kartami? Najlepsze rozwiązanie: 2 karty. ★★★ za 2, ★★ za 3–4, ★ za więcej.
 ```plansza
 . . . . .
 . . * . .

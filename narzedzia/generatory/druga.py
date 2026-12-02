@@ -82,9 +82,9 @@ def losowa(nr, tytul, opis, n, y, x, d, prog, kand=(), sym="#", ile_p=0, gw_kand
         plansza[yy][xx] = "?"
     war = ["".join(w[yy][xx] for (yy, xx) in pyt) for w in warianty]
     lim = ile(prog)
-    ust = f"limit: {lim}\nwarianty: {' '.join(war)}"
+    ust = f"najlepiej: {lim}\nwarianty: {' '.join(war)}"
     pl = "\n".join(" ".join(r) for r in plansza)
-    return (f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} kart.\n```plansza\n{pl}\n```\n"
+    return (f"#### {nr}. {tytul}\n{opis}\n```plansza\n{pl}\n```\n"
             f"```ustawienia\n{ust}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
 
 

@@ -73,7 +73,7 @@
           przyklad: { id: "monety", tytul: "Razem 5", wynik: "2 + 3 = 5. Dokładnie tyle trzeba!", karty: R, suma: 5,
             plansza: [". 3 .", ". 2 .", ". ^ ."], program: [["IDŹ", 2]] } },
         { pole: "?", nazwa: "Niespodzianka", tekst: "Pole ? przy każdej próbie może być inne. Program musi zadziałać za każdym razem. Pomaga karta JEŚLI." },
-        { limit: true, nazwa: "Limit kart", tekst: "„Karty: 4 z 6” znaczy: masz najwyżej 6 kart. Za mało? Pomoże POWTÓRZ albo przepis." }
+        { najlepiej: true, nazwa: "Najlepsze rozwiązanie i gwiazdki", tekst: "„Karty: 5 · najlepiej 4” znaczy: twój program ma 5 kart, a najlepsze rozwiązanie ma 4. Możesz użyć więcej kart. Za 4 karty (albo mniej) są 3 gwiazdki, za 5 lub 6 kart 2 gwiazdki, a za więcej 1. Chcesz krócej? Pomoże POWTÓRZ albo przepis." }
       ]
     },
     {
@@ -159,7 +159,7 @@
     {
       poziom: 7,
       dla: "trudny",
-      wstep: "Rekurencja: przepis woła sam siebie. Do tego META i ogólne algorytmy z limitem kart.",
+      wstep: "Rekurencja: przepis woła sam siebie. Do tego META i ogólne algorytmy w jak najmniejszej liczbie kart.",
       rzeczy: [
         { karta: "ZRÓB A", nazwa: "Rekurencja", tekst: "Na tym poziomie kartę ZRÓB A można położyć w samym przepisie A. Wtedy przepis zaczyna się od nowa, a potem wraca i kończy to, co zostało. Potrzebne jest pytanie, które zatrzyma wołanie.",
           przyklad: { id: "rekurencja", tytul: "Tam i z powrotem", wynik: "Każde IDŹ za ZRÓB A czeka na powrót. Robot idzie do ściany, odwraca się i wraca na START.", karty: K7,

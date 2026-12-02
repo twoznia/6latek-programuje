@@ -1,5 +1,5 @@
 // Robot i Programista - wersja online (poziomy 1-8). Dane gier: gra/gry.js (window.GRY).
-// Poziom 2: pętla POWTÓRZ…KONIEC, klucze (@) i drzwi (D), monety 1-6 z sumą, limit kart,
+// Poziom 2: pętla POWTÓRZ…KONIEC, klucze (@) i drzwi (D), monety 1-6 z sumą, najlepsze rozwiązanie (1-3 gwiazdki),
 // pytanie JEŚLI…NIE…KONIEC z polami ? (warianty planszy) i przepis A z kartą ZRÓB A.
 // Poziom 3+: DOPÓKI…KONIEC, zmienna N (N =, N +, N −, liczba N w okienku), pytania złożone
 // (NIE, I, LUB, czujniki w lewo i w prawo), przepis z parametrem, rekurencja i META.
@@ -65,7 +65,7 @@
     4: "Dla 12-latka: zmienna N. Robot pamięta liczbę N, może ją zmieniać i używać w okienku karty (IDŹ ×N).",
     5: "Dla początkującego programisty: pytania złożone (NIE, I, LUB), czujniki w lewo i w prawo oraz labirynty, które za każdym razem są inne.",
     6: "Dla średniego programisty: przepis z parametrem (ZRÓB A ×3 daje N = 3 w przepisie) i pętle z licznikiem.",
-    7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy z limitem kart.",
+    7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy w jak najmniejszej liczbie kart.",
     8: "Dla eksperta: dwie zmienne N i M oraz naprawdę złożone pytania, np. (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)."
   };
 
@@ -103,6 +103,15 @@
   function zapiszGw(id) {
     var g = wczytajGw(); if (g.indexOf(id) < 0) g.push(id);
     try { localStorage.setItem("rip-gwiazdki", JSON.stringify(g)); } catch (e) { /* bez zapisu */ }
+  }
+  // Gry z „najlepiej: N”: 3 gwiazdki za N kart (albo mniej), 2 za 1-2 karty więcej, 1 za więcej.
+  function punkty(g, n) { return !g.najlepiej ? 0 : n <= g.najlepiej ? 3 : n <= g.najlepiej + 2 ? 2 : 1; }
+  function gwiazdki(p) { return "★★★".slice(0, p) + "☆☆☆".slice(0, 3 - p); }
+  function wczytajPunkty() { try { return JSON.parse(localStorage.getItem("rip-punkty") || "{}") || {}; } catch (e) { return {}; } }
+  function zapiszPunkty(id, p) {
+    var m = wczytajPunkty(); if ((m[id] || 0) >= p) return;
+    m[id] = p;
+    try { localStorage.setItem("rip-punkty", JSON.stringify(m)); } catch (e) { /* bez zapisu */ }
   }
   // ---------- rozmiary plansz (11 × 11 i 13 × 13 tylko na komputerze: szeroki ekran i mysz) ----------
   var ROZMIARY = [5, 7, 9, 11, 13], DUZE = [11, 13];
@@ -274,7 +283,7 @@
 
   // ---------- lista gier ----------
   function rysujListe() {
-    var gw = wczytajGw();
+    var gw = wczytajGw(), pun = wczytajPunkty();
     if (DUZE.indexOf(stan.rozmiar) >= 0 && (!dozwolony(stan.rozmiar) || !maGry(stan.rozmiar))) stan.rozmiar = 5;
     var gry = GRY.filter(function (g) { return g.size === stan.rozmiar && g.poziom === stan.poziom; });
     var zest = {}, nazwy = {};
@@ -284,8 +293,8 @@
       var tyt = nazwy[z] ? z + ". " + nazwy[z] : (z ? "Zestaw " + z : "");
       html += '<div class="zestaw">' + (tyt ? "<h3>" + tyt + "</h3>" : "") + '<div class="lista">';
       zest[z].forEach(function (g) {
-        var done = gw.indexOf(g.id) >= 0;
-        html += '<button class="kafel' + (done ? " done" : "") + '" data-id="' + g.id + '"><span class="nr">' + g.nr + '</span><span class="t">' + g.tytul + '</span><span class="s">' + (done ? "★ zrobione" : "") + "</span></button>";
+        var done = gw.indexOf(g.id) >= 0, pk = g.najlepiej && pun[g.id];
+        html += '<button class="kafel' + (done ? " done" : "") + '" data-id="' + g.id + '"><span class="nr">' + g.nr + '</span><span class="t">' + g.tytul + '</span><span class="s">' + (pk ? '<span class="pkt">' + gwiazdki(pk) + "</span>" : done ? "★ zrobione" : "") + "</span></button>";
       });
       html += "</div></div>";
     });
@@ -372,7 +381,7 @@
     var g = stan.gra, h = [];
     if (!g) return;
     if (g.freestyle) h.push("<span>Kreski: " + stan.trasa.length + "</span>");
-    if (g.limit) h.push('<span class="' + (ileKart() > g.limit ? "zle" : "") + '">Karty: ' + ileKart() + " z " + g.limit + "</span>");
+    if (g.najlepiej) h.push('<span class="karty-pkt" title="3 gwiazdki za ' + g.najlepiej + " " + slowoKarty(g.najlepiej) + ', 2 za ' + (g.najlepiej + 1) + "–" + (g.najlepiej + 2) + ', 1 za więcej">Karty: ' + ileKart() + " · najlepiej " + g.najlepiej + (ileKart() ? ' <b class="pkt">' + gwiazdki(punkty(g, ileKart())) + "</b>" : "") + "</span>");
     if (g.plansza.some(function (r) { return r.indexOf("@") >= 0; })) h.push('<span><svg viewBox="0 0 20 20" aria-hidden="true">' + klucz(0, 0) + "</svg> " + stan.klucze + "</span>");
     if (g.suma) h.push("<span>Suma: " + stan.suma + " z " + g.suma + "</span>");
     if (g.slowo) h.push('<span class="slowo">Słowo: ' + g.slowo.split("").map(function (l, i) { return i < stan.litery.length ? "<b>" + l + "</b>" : "_"; }).join(" ") + "</span>");
@@ -504,9 +513,6 @@
     else if (nazwa === "N =" || nazwa === "M =") nowe = [{ k: nazwa, n: 0 }];
     else nowe = [{ k: nazwa, n: 1 }];
     if (ileKart() + nowe.length > maxKart()) { komunikat("Program jest już bardzo długi.", "zle"); return; }
-    if (stan.gra.limit && ileKart() + nowe.length > stan.gra.limit) {
-      komunikat("Masz tylko " + stan.gra.limit + " " + slowoKarty(stan.gra.limit) + ". " + (ma("ZRÓB A") ? "Może przepis A pomoże?" : ma("DOPÓKI") ? "Może pomoże pętla?" : "Może pomoże POWTÓRZ?"), "zle"); return;
-    }
     nowe.forEach(function (c) { c.id = stan.nowyId++; });
     var w = stan.wybrana[ob] + 1;
     Array.prototype.splice.apply(p, [w, 0].concat(nowe));
@@ -889,7 +895,16 @@
     var co = g.suma ? "Robot zebrał monety: razem " + g.suma + "." : "Robot zebrał skarb.";
     if (g.slowo) co = "Robot ułożył słowo " + g.slowo + "!";
     if (g.warianty) co = "Program zadziałał za każdym razem!";
-    $("brawoTekst").textContent = g.przyklad ? g.wynik : co + " Twój program ma " + n + " " + karty + ".";
+    var tekst = co + " Twój program ma " + n + " " + karty + ".", p = g.przyklad ? 0 : punkty(g, n);
+    if (p) {
+      zapiszPunkty(g.id, p);
+      tekst += n < g.najlepiej ? " To mniej niż nasze najlepsze rozwiązanie (" + g.najlepiej + ")! Super!"
+        : n === g.najlepiej ? " Tyle samo, co najlepsze rozwiązanie!"
+        : " Najlepsze rozwiązanie ma " + g.najlepiej + " " + slowoKarty(g.najlepiej) + ". Spróbuj krócej! " + (ma("ZRÓB A") ? "Może przepis A pomoże?" : ma("DOPÓKI") ? "Może pomoże pętla?" : ma("POWTÓRZ") ? "Może pomoże POWTÓRZ?" : "");
+    }
+    $("brawoGw").textContent = p ? gwiazdki(p) : "★★★";
+    $("brawoGw").setAttribute("aria-label", (p || 3) + " " + (p === 1 ? "gwiazdka" : "gwiazdki"));
+    $("brawoTekst").textContent = g.przyklad ? g.wynik : tekst.trim();
     $("nastepna").textContent = g.przyklad ? "Wróć do pomocy" : "Następna gra";
     $("brawo").hidden = false;
     $("nastepna").focus();
@@ -934,7 +949,7 @@
     if (r.liczba) return '<span class="liczba mala">' + (typeof r.liczba === "string" ? r.liczba : "3") + "</span>";
     if (r.pytanie) return '<span class="pytanie">' + ikonaPytania(r.pytanie) + "<span>" + r.pytanie + "</span></span>";
     if (r.pole) return '<span class="pole-ikona">' + ikonaPola(r.pole) + "</span>";
-    if (r.limit) return '<span class="licznik-pomoc">Karty: 4 z 6</span>';
+    if (r.najlepiej) return '<span class="licznik-pomoc">Karty: 5 · najlepiej 4 <b class="pkt">★★☆</b></span>';
     return "";
   }
   function przykladHTML(p, poziom) {

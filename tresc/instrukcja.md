@@ -83,7 +83,7 @@ Za każdy skarb dokładacie do jednej wspólnej wieży **3 klocki**, jeśli prog
 - **Dojdź do skarbu** (zwykła gra). Gdy skarbów jest kilka, Robot musi stanąć na każdym. „Wróć na START” znaczy, że program kończy się na polu startowym.
 - **Gdzie stanie robot?** Program już jest na karcie. Programista kładzie figurkę tam, gdzie według niego stanie Robot, a Robot idzie i sprawdza.
 - **Znajdź błąd.** Program na karcie ma jedną złą albo brakującą kartę. Robot go wykonuje, a Programista szuka błędu.
-- **Tylko N kart.** Programista może położyć najwyżej tyle kart, ile mówi tytuł. Robot liczy karty przed startem.
+- **Najlepsze rozwiązanie i gwiazdki.** Karta gry podaje, ile kart ma najlepszy program, np. „Najlepsze rozwiązanie: 5 kart”. Wolno położyć więcej. Po udanej grze Robot liczy karty: tyle samo (albo mniej) to ★★★, o 1–2 karty więcej to ★★, a jeszcze więcej to ★. Można spróbować jeszcze raz, krócej.
 - **Pół na pół, Na zmianę, Dyktando, Wyścig.** Gry dla dwóch Programistów: zamiana w połowie drogi, kładzenie kart na zmianę, program mówiony na głos albo dwa programy i liczenie kart.
 - **Twoja misja, Pułapka.** Pusta plansza: dziecko wymyśla ją dla dorosłego, a potem sprawdza jego program.
 
@@ -265,7 +265,7 @@ Dwa zestawy gier, w których robot przy okazji czyta i liczy, z trudnością dob
 
 # Dla starszych: poziomy 3–8
 
-Te same poziomy są w grze online. To inne poziomy niż poziomy 3 i 4 dla 6-latka opisane wyżej, dlatego pliki z planszami mają w nazwie „starsi”, np. `plansze-starsi-poziom-3-5x5`. Zasady ruchu są te same. Każda gra mówi, ile kart wolno użyć („Masz tylko 9 kart”). Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie karty liczb. Na pola ? dorosły przed każdą próbą kładzie to, co podaje jeden z wariantów na karcie gry, i ten sam program musi zadziałać za każdym razem.
+Te same poziomy są w grze online. To inne poziomy niż poziomy 3 i 4 dla 6-latka opisane wyżej, dlatego pliki z planszami mają w nazwie „starsi”, np. `plansze-starsi-poziom-3-5x5`. Zasady ruchu są te same. Każda gra podaje najlepsze rozwiązanie („Najlepsze rozwiązanie: 9 kart”). Wolno użyć więcej kart, ale punkty są za krótki program: ★★★ za tyle kart (albo mniej), ★★ za 1–2 karty więcej, ★ za więcej. Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie karty liczb. Na pola ? dorosły przed każdą próbą kładzie to, co podaje jeden z wariantów na karcie gry, i ten sam program musi zadziałać za każdym razem.
 
 ## Poziom 3 dla 8-latka: pętla w pętli i DOPÓKI
 
@@ -273,7 +273,7 @@ Te same poziomy są w grze online. To inne poziomy niż poziomy 3 i 4 dla 6-latk
 DOPÓKI: pytanie o pole przed robotem; dopóki odpowiedź to TAK, robot powtarza karty aż do KONIEC
 ```
 
-- **Pętla w pętli.** POWTÓRZ może leżeć w środku innego POWTÓRZ. POWTÓRZ ×4 (POWTÓRZ ×2 (schodek), SKRĘĆ W PRAWO) to 4 × 2 = 8 schodków. Limit kart sprawia, że bez drugiej pętli się nie da.
+- **Pętla w pętli.** POWTÓRZ może leżeć w środku innego POWTÓRZ. POWTÓRZ ×4 (POWTÓRZ ×2 (schodek), SKRĘĆ W PRAWO) to 4 × 2 = 8 schodków. Bez drugiej pętli też się uda, ale program jest dłuższy i daje mniej gwiazdek.
 - **DOPÓKI.** W okienko kładziemy kartę pytania: WOLNE? (przed robotem można zrobić IDŹ), NIE ŚCIANA?, NIE SKARB? albo KAŁUŻA?. Robot pyta przed każdym obrotem pętli. Gdy odpowiedź to NIE, idzie za KONIEC.
 - **JEŚLI w pętli.** Karty między JEŚLI a NIE robot robi, gdy odpowiedź to TAK, a karty między NIE a KONIEC, gdy odpowiedź to NIE.
 
