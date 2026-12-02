@@ -83,7 +83,7 @@ Za każdy skarb dokładacie do jednej wspólnej wieży **3 klocki**, jeśli prog
 - **Dojdź do skarbu** (zwykła gra). Gdy skarbów jest kilka, Robot musi stanąć na każdym. „Wróć na START” znaczy, że program kończy się na polu startowym.
 - **Gdzie stanie robot?** Program już jest na karcie. Programista kładzie figurkę tam, gdzie według niego stanie Robot, a Robot idzie i sprawdza.
 - **Znajdź błąd.** Program na karcie ma jedną złą albo brakującą kartę. Robot go wykonuje, a Programista szuka błędu.
-- **Najlepsze rozwiązanie i gwiazdki.** Karta gry podaje, ile kart ma najlepszy program, np. „Najlepsze rozwiązanie: 5 kart”. Wolno położyć więcej. Po udanej grze Robot liczy karty: tyle samo (albo mniej) to ★★★, o 1–2 karty więcej to ★★, a jeszcze więcej to ★. Można spróbować jeszcze raz, krócej.
+- **Najlepsze rozwiązanie i gwiazdki.** Karta gry podaje, ile kart ma najlepszy program, np. „Najlepsze rozwiązanie: 5 kart”. Wolno położyć więcej. Po udanej grze Robot liczy karty: tyle samo (albo mniej) to ★★★, o 1–2 karty więcej to ★★, a jeszcze więcej to ★. Można spróbować jeszcze raz, krócej. Kto podejrzał rozwiązanie na dole karty, dostaje tylko ★.
 - **Pół na pół, Na zmianę, Dyktando, Wyścig.** Gry dla dwóch Programistów: zamiana w połowie drogi, kładzenie kart na zmianę, program mówiony na głos albo dwa programy i liczenie kart.
 - **Twoja misja, Pułapka.** Pusta plansza: dziecko wymyśla ją dla dorosłego, a potem sprawdza jego program.
 
@@ -287,7 +287,7 @@ Programista układa **jeden program**, a słuchają go **dwa roboty naraz**: nie
 
 ---
 
-# Dla starszych: poziomy 3–8
+# Dla starszych: poziomy 3–10
 
 Te same poziomy są w grze online. To inne poziomy niż poziomy 3 i 4 dla 6-latka opisane wyżej, dlatego pliki z planszami mają w nazwie „starsi”, np. `plansze-starsi-poziom-3-5x5`. Zasady ruchu są te same. Każda gra podaje najlepsze rozwiązanie („Najlepsze rozwiązanie: 9 kart”). Wolno użyć więcej kart, ale punkty są za krótki program: ★★★ za tyle kart (albo mniej), ★★ za 1–2 karty więcej, ★ za więcej. Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie karty liczb. Na pola ? dorosły przed każdą próbą kładzie to, co podaje jeden z wariantów na karcie gry, i ten sam program musi zadziałać za każdym razem.
 
@@ -353,3 +353,47 @@ N −: odejmij od N liczbę z okienka
 - **Porównania.** N = M?, N > M?, N < M?, M > 0? i M = 0?. Przykład: robot liczy uliczki po lewej w N i po prawej w M, a na końcu skręca tam, gdzie było ich więcej.
 - **Nawiasy.** Najpierw liczy się to, co w nawiasie. Bez nawiasów NIE łączy najmocniej, potem I, a LUB najsłabiej. NIE (X LUB Y) znaczy: ani X, ani Y. Pytanie układa się z kart: ( M = 0? I WOLNE W LEWO? ) LUB ( M > 0? I WOLNE W PRAWO? ).
 - **M jako flaga.** M = 0 albo M = 1 zapamiętuje, w którą stronę robot idzie (wąż rząd po rzędzie).
+
+---
+
+# Dla starszych: poziomy 9 i 10
+
+## Poziom 9: JEŚLI i W PRZECIWNYM RAZIE
+
+```legenda
+W PRZECIWNYM RAZIE: między JEŚLI a KONIEC; karty po niej robot robi, gdy odpowiedź to NIE
+```
+
+- **W PRZECIWNYM RAZIE** (po angielsku *else*) zastępuje kartę NIE z niższych poziomów. Karty między JEŚLI a W PRZECIWNYM RAZIE robot robi, gdy odpowiedź to TAK, a karty między W PRZECIWNYM RAZIE a KONIEC, gdy NIE. Gdy przy NIE nie ma nic do zrobienia, kartę można pominąć.
+- **Albo, albo.** Robot zawsze robi dokładnie jedną z dwóch gałęzi: most albo objazd, skarb z lewej albo z prawej, SKOCZ albo IDŹ.
+- **Pytanie w pytaniu.** W gałęzi W PRZECIWNYM RAZIE może leżeć kolejne JEŚLI. Każde JEŚLI ma swoje KONIEC, więc program szybko się wydłuża.
+
+```program
+DOPÓKI NIE ŚCIANA?
+  JEŚLI KAŁUŻA?
+    SKOCZ
+  W PRZECIWNYM RAZIE
+    IDŹ
+  KONIEC
+KONIEC
+```
+
+## Poziom 10: A JEŚLI
+
+```legenda
+A JEŚLI: w okienko karta pytania; kolejne pytanie w tym samym JEŚLI, gdy poprzednie odpowiedzi to NIE
+```
+
+- **A JEŚLI** (po angielsku *else if*) kładziemy między JEŚLI a W PRZECIWNYM RAZIE. Robot pyta po kolei i robi tylko pierwszą gałąź z odpowiedzią TAK. Gdy wszędzie jest NIE, robi karty po W PRZECIWNYM RAZIE (jeśli ta karta leży).
+- **Jedno KONIEC.** Cały łańcuch zamyka jedna karta KONIEC. To krócej niż JEŚLI w środku W PRZECIWNYM RAZIE z poziomu 9.
+- **Kolejność ma znaczenie.** W labiryncie prawej ręki najpierw pytamy „wolne w prawo?”, potem „wolne?”, potem „wolne w lewo?”, a na końcu W PRZECIWNYM RAZIE robot się obraca.
+
+```program
+JEŚLI KAŁUŻA?
+  SKOCZ
+A JEŚLI LAWA?
+  SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO
+W PRZECIWNYM RAZIE
+  IDŹ ×2
+KONIEC
+```

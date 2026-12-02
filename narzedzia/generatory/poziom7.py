@@ -137,7 +137,7 @@ Nowe na tym poziomie: **rekurencja** (ustawienie `rekurencja: tak`): karta ZRÓB
             w = ["."] * len(cells); w[i] = "*"; war.append("".join(w))
         war = war[::max(1, len(war) // 3)][:4]
         pl = rzad(n, c, 1, ">", cells, {(c, n - 1): "."})
-        out.append(blok(3, "Po skarb i z powrotem", "Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.", pl, war, PO))
+        out.append(blok(3, "Po skarb i z powrotem", "Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.", pl, war, PO))
         # 4 dwa korytarze: start w środku, skarby po obu stronach
         lewo = list(range(0, c)); prawo = list(range(c + 1, n))
         war = []
@@ -146,7 +146,7 @@ Nowe na tym poziomie: **rekurencja** (ustawienie `rekurencja: tak`): karta ZRÓB
             war.append("".join(wl) + "".join(wp))
         war = sorted(set(war))
         pl = rzad(n, c, c, ">", lewo + prawo, {(c - 1, x): "L" for x in range(0, n, 2)})
-        out.append(blok(4, "Dwa korytarze", "Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.", pl, war, PO.replace("\nZRÓB A", "\nZRÓB A ×2")))
+        out.append(blok(4, "Dwa korytarze", "Skarby po obu stronach. Po pierwszym ZRÓB A robot stoi na START i patrzy w drugą stronę. Wróć na START.", pl, war, PO.replace("\nZRÓB A", "\nZRÓB A ×2")))
         out.append(f"### Zestaw B: Rekurencja z parametrem\n{KB}")
         # 5 kwadraty w kwadratach
         k = n - 1

@@ -31,15 +31,16 @@ COL = {"idz":"#2e9e4f","lewo":"#2b6fd6","prawo":"#f08a1c","obroc":"#8a4fd1","sko
        "powtorz":"#d6336c","koniec":"#495057","jesli":"#b08900","stop":"#e03131","meta":"#212529",
        "przepis_a":"#364fc7","zrob_a":"#364fc7","przepis_b":"#8d5524","zrob_b":"#8d5524",
        "dopoki":"#0b7285","ustawn":"#6741d9","nplus":"#6741d9","nminus":"#6741d9",
-       "ustawm":"#c2255c","mplus":"#c2255c","mminus":"#c2255c"}
+       "ustawm":"#c2255c","mplus":"#c2255c","mminus":"#c2255c","inaczej":"#e03131","ajesli":"#d9480f"}
 LABEL = {"idz":("IDŹ",""),"prawo":("SKRĘĆ","W PRAWO"),"lewo":("SKRĘĆ","W LEWO"),"obroc":("OBRÓĆ","SIĘ"),
          "skocz":("SKOCZ",""),"powtorz":("POWTÓRZ",""),"koniec":("KONIEC",""),"jesli":("JEŚLI",""),
          "stop":("STOP",""),"meta":("META",""),
          "przepis_a":("PRZEPIS","A"),"zrob_a":("ZRÓB","A"),"przepis_b":("PRZEPIS","B"),"zrob_b":("ZRÓB","B"),
          "dopoki":("DOPÓKI",""),"ustawn":("USTAW","N"),"nplus":("N +",""),"nminus":("N −",""),
-         "ustawm":("USTAW","M"),"mplus":("M +",""),"mminus":("M −","")}
+         "ustawm":("USTAW","M"),"mplus":("M +",""),"mminus":("M −",""),
+         "inaczej":("W PRZECIWNYM","RAZIE"),"ajesli":("A JEŚLI","")}
 CMD = {" ".join(x for x in v if x): k for k, v in LABEL.items()}
-SLOT = {"koniec":None, "stop":None, "meta":None, "jesli":"?", "dopoki":"?", "przepis_a":None, "przepis_b":None}
+SLOT = {"koniec":None, "stop":None, "meta":None, "jesli":"?", "dopoki":"?", "inaczej":None, "ajesli":"?", "przepis_a":None, "przepis_b":None}
 COND = {"lawa":("LAWA?","#e03131"),"kaluza":("KAŁUŻA?","#1c7ed6"),"skarb":("SKARB?","#b88f00"),"sciana":("ŚCIANA?","#a0522d")}
 COND_BY_NAME = {v[0]: k for k, v in COND.items()}
 
@@ -60,6 +61,8 @@ ICON = {
  "ustawm":'<rect x="10" y="14" width="80" height="72" rx="14" fill="none" stroke="currentColor" stroke-width="9"/><text x="50" y="70" text-anchor="middle" font-size="54" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">M</text>',
  "mplus":'<text x="34" y="70" text-anchor="middle" font-size="52" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">M</text><path d="M70 34 V72 M51 53 H89" stroke="currentColor" stroke-width="11"/>',
  "mminus":'<text x="34" y="70" text-anchor="middle" font-size="52" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">M</text><path d="M51 53 H89" stroke="currentColor" stroke-width="11"/>',
+ "inaczej":'<circle cx="50" cy="50" r="44" fill="currentColor"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="#fff" stroke-width="13" stroke-linecap="round"/>',
+ "ajesli":'<circle cx="26" cy="26" r="22" fill="currentColor"/><path d="M17 17 L35 35 M35 17 L17 35" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="64" y="90" text-anchor="middle" font-size="80" font-weight="800" font-family="Inter,DejaVu Sans,Arial" fill="currentColor">?</text>',
  "stop":'<polygon points="30,6 70,6 94,30 94,70 70,94 30,94 6,70 6,30" fill="currentColor"/><rect x="24" y="44" width="52" height="12" rx="3" fill="#fff"/>',
  "meta":'<rect x="14" y="6" width="7" height="90" fill="currentColor"/>' + "".join(
      f'<rect x="{21+c*17}" y="{8+r*14}" width="17" height="14" fill="{"currentColor" if (r+c)%2==0 else "#fff"}" stroke="currentColor" stroke-width="1.5"/>'
@@ -335,6 +338,8 @@ def block_program(lines, title=""):
         t = line.strip()
         if t.startswith("JEŚLI "):
             html_ = chip("jesli") + qchip(t[6:])
+        elif t.startswith("A JEŚLI "):
+            html_ = chip("ajesli") + qchip(t[8:])
         elif t.startswith("DOPÓKI "):
             html_ = chip("dopoki") + qchip(t[7:])
         elif t == "NIE":

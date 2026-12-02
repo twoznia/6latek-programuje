@@ -1,9 +1,9 @@
-# Plansze 5 × 5 dla starszych, poziom 4 (dla 12-latka) (1/4)
+# Plansze 5 × 5, poziom 4 dla starszych (1/4)
 
-Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można przed grą zagiąć. „Najlepsze rozwiązanie: N kart” to najkrótszy znany program. Wolno użyć więcej kart, ale za N kart są 3 gwiazdki, za 1–2 karty więcej 2 gwiazdki, a za więcej 1. Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. Pola ?: dorosły przed każdą próbą kładzie na nich to, co podaje jeden z wariantów (pola ? czytamy jak książkę: od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać w każdym wariancie.
+Kółko to START, trójkąt: tam patrzy Robot. Rozwiązanie na dole karty można zagiąć. „Najlepiej: N kart” to najkrótszy znany program (karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie jeden z wariantów (od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). Program ma zadziałać zawsze.
 
 ### 1. Spirala rośnie
-Każdy bok spirali jest o 1 dłuższy. Na początku N = 1, a po każdym boku N + 1. Zbierz skarby. Najlepsze rozwiązanie: 6 kart. ★★★ za 6, ★★ za 7–8, ★ za więcej.
+Każdy bok spirali jest o 1 dłuższy. Na początku N = 1, a po każdym boku N + 1. Zbierz skarby. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 . . . . .
 . L * . *
@@ -19,7 +19,7 @@ KONIEC
 ```
 
 ### 2. Tyle samo w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Tam leży skarb. Warianty pól ?: 1) · · · · # · · S; 2) · · # · · S · ·; 3) # · · S · · · ·; 4) · S · · · · · ·. Najlepsze rozwiązanie: 6 kart. ★★★ za 6, ★★ za 7–8, ★ za więcej.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Tam leży skarb. Warianty pól ?: 1) · · · · # · · S; 2) · · # · · S · ·; 3) # · · S · · · ·; 4) · S · · · · · ·. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 ? . . . ?
 ? . . ? .
@@ -35,7 +35,7 @@ SKRĘĆ W PRAWO, IDŹ ×N
 ```
 
 ### 3. Kwadraty coraz większe
-Wszystkie kwadraty zaczynają się w rogu START, a każdy jest o 1 większy. Najlepsze rozwiązanie: 8 kart. ★★★ za 8, ★★ za 9–10, ★ za więcej.
+Wszystkie kwadraty zaczynają się w rogu START, a każdy jest o 1 większy. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 . . . . *
 . . . * .
@@ -54,7 +54,7 @@ KONIEC
 ```
 
 ### 4. Licz i wracaj
-Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START. Warianty pól ?: 1) S # ·; 2) · S #; 3) · · S. Najlepsze rozwiązanie: 6 kart. ★★★ za 6, ★★ za 7–8, ★ za więcej.
+Licz kroki do skarbu w N, potem wróć: IDŹ ×N. Warianty pól ?: 1) S # ·; 2) · S #; 3) · · S. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 . L . L .
 . . . . .
@@ -71,10 +71,10 @@ OBRÓĆ SIĘ, IDŹ ×N
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 4 (dla 12-latka) (2/4)
+# Plansze 5 × 5, poziom 4 dla starszych (2/4)
 
 ### 5. Lustro
-Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę. Warianty pól ?: 1) · S S #; 2) S · · S. Najlepsze rozwiązanie: 7 kart. ★★★ za 7, ★★ za 8–9, ★ za więcej.
+Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę. Warianty pól ?: 1) · S S #; 2) S · · S. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
 ```plansza
 . . L . .
 . . . . .
@@ -90,7 +90,7 @@ OBRÓĆ SIĘ, IDŹ ×N, IDŹ ×N
 ```
 
 ### 6. Policz skarby
-Idź do końca rzędu i licz skarby w N. Ostatni skarb leży nad końcem rzędu, dokładnie N pól w górę. Warianty pól ?: 1) · · S · S · ·; 2) · S · S · · S; 3) S · · S S · S. Najlepsze rozwiązanie: 9 kart. ★★★ za 9, ★★ za 10–11, ★ za więcej.
+Idź do końca rzędu i licz skarby w N. Ostatni skarb leży nad końcem rzędu, dokładnie N pól w górę. Warianty pól ?: 1) · · S · S · ·; 2) · S · S · · S; 3) S · · S S · S. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
 ```plansza
 . . . . .
 . . L . ?
@@ -110,7 +110,7 @@ SKRĘĆ W LEWO, IDŹ ×N
 ```
 
 ### 7. Policz kałuże
-Przeskocz kałuże do końca rzędu i licz je w N. Skarb leży N pól w górę. Warianty pól ?: 1) · · S · K ·; 2) · S · K · K; 3) · · S · · K. Najlepsze rozwiązanie: 10 kart. ★★★ za 10, ★★ za 11–12, ★ za więcej.
+Przeskocz kałuże do końca rzędu i licz je w N. Skarb leży N pól w górę. Warianty pól ?: 1) · · S · K ·; 2) · S · K · K; 3) · · S · · K. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . .
 . L . . ?
@@ -130,7 +130,7 @@ SKRĘĆ W LEWO, IDŹ ×N
 ```
 
 ### 8. Spirala do środka
-Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku. Najlepsze rozwiązanie: 8 kart. ★★★ za 8, ★★ za 9–10, ★ za więcej.
+Dwa boki po N pól, potem N − 1. I tak, dopóki N > 0. Robot kończy w samym środku. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
 ```plansza
 . . . . *
 . * . . .
@@ -150,10 +150,10 @@ KONIEC
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 4 (dla 12-latka) (3/4)
+# Plansze 5 × 5, poziom 4 dla starszych (3/4)
 
 ### 9. Fale do klocka
-Krok w prawo, N + 1 i fala o wysokości N. Tak, dopóki przed robotem jest wolne. Skarb jest tam, gdzie robot stanie. Warianty pól ?: 1) S # ·; 2) · · S. Najlepsze rozwiązanie: 11 kart. ★★★ za 11, ★★ za 12–13, ★ za więcej.
+Krok w prawo, N + 1 i fala o wysokości N. Tak, dopóki przed robotem jest wolne. Skarb jest tam, gdzie robot stanie. Warianty pól ?: 1) S # ·; 2) · · S. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
 ```plansza
 . . . . .
 . . . . .
@@ -168,7 +168,7 @@ KONIEC
 ```
 
 ### 10. Ślimak
-Pierwszy bok ma 4 pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0. Najlepsze rozwiązanie: 6 kart. ★★★ za 6, ★★ za 7–8, ★ za więcej.
+Pierwszy bok ma 4 pól, a każdy następny o 1 mniej. Pętla kończy się sama, gdy N = 0. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 * . . * .
 . . . . .
@@ -184,7 +184,7 @@ KONIEC
 ```
 
 ### 11. Choinka
-Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka. Najlepsze rozwiązanie: 13 kart. ★★★ za 13, ★★ za 14–15, ★ za więcej.
+Zygzak, rzędy coraz dłuższe. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 L L > * L
 L * . * L
@@ -201,7 +201,7 @@ KONIEC
 ```
 
 ### 12. Kwadrat w kwadracie
-Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Najlepsze rozwiązanie: 12 kart. ★★★ za 12, ★★ za 13–14, ★ za więcej.
+Kwadrat o boku N, krok w środek po skosie i kwadrat o 2 mniejszy. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 * . . . *
 . * . * .
@@ -221,10 +221,10 @@ KONIEC
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 4 (dla 12-latka) (4/4)
+# Plansze 5 × 5, poziom 4 dla starszych (4/4)
 
 ### 13. Zmierz i skręć
-Idź do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Warianty pól ?: 1) · # · · S ·; 2) · · · # · S; 3) # · S · · ·. Najlepsze rozwiązanie: 6 kart. ★★★ za 6, ★★ za 7–8, ★ za więcej.
+Idź do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Warianty pól ?: 1) · # · · S ·; 2) · · · # · S; 3) # · S · · ·. Najlepiej: 6 kart = ★★★, 7–8 = ★★.
 ```plansza
 ? . . . .
 ? . . ? .
@@ -241,7 +241,7 @@ IDŹ ×N
 ```
 
 ### 14. Zejdź po schodach
-Wejdź na górę do klocka i licz piętra. Potem zejdź po tylu schodkach, ile było pięter. Warianty pól ?: 1) · # · · S ·; 2) # · · · · S; 3) · · # S · ·. Najlepsze rozwiązanie: 12 kart. ★★★ za 12, ★★ za 13–14, ★ za więcej.
+Wejdź na górę do klocka i licz piętra. Potem zejdź po tylu schodkach, ile było pięter. Warianty pól ?: 1) · # · · S ·; 2) # · · · · S; 3) · · # S · ·. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 ? . . . .
 ? . . . .
@@ -260,7 +260,7 @@ KONIEC
 ```
 
 ### 15. Skarb i wieża
-Licz kroki do pierwszego skarbu. Drugi skarb leży nad nim, tyle pól w górę, ile było kroków. Warianty pól ?: 1) · S · · S ·; 2) S · · · · S; 3) · · S S · ·. Najlepsze rozwiązanie: 7 kart. ★★★ za 7, ★★ za 8–9, ★ za więcej.
+Licz kroki do pierwszego skarbu. Drugi skarb leży nad nim, tyle pól w górę, ile było kroków. Warianty pól ?: 1) · S · · S ·; 2) S · · · · S; 3) · · S S · ·. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
 ```plansza
 . . . . .
 . . . . ?
@@ -277,7 +277,7 @@ IDŹ ×N
 ```
 
 ### 16. Połowa drogi
-Idź do klocka i licz kroki. Wróć, ale tylko w połowę drogi: za każdy krok odejmij 2. Warianty pól ?: 1) · #; 2) # ·. Najlepsze rozwiązanie: 9 kart. ★★★ za 9, ★★ za 10–11, ★ za więcej.
+Idź do klocka i licz kroki. Wróć, ale tylko w połowę drogi: za każdy krok odejmij 2. Warianty pól ?: 1) · #; 2) # ·. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
 ```plansza
 . . . . .
 . . . . .

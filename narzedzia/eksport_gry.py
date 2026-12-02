@@ -317,6 +317,8 @@ def poziom_wyzszy(nr):
             uzyte = {c[0] for c in prog + przepis} - {"NIE", "KONIEC"}
             if uzyte - set(karty):
                 sys.exit(f"{where}: rozwiązanie używa kart spoza zestawu: {sorted(uzyte - set(karty))}")
+            if "W PRZECIWNYM RAZIE" in karty and any(c[0] == "NIE" for c in prog + przepis):
+                sys.exit(f"{where}: na tym poziomie zamiast NIE jest karta W PRZECIWNYM RAZIE")
             if any(c[0] == "ZRÓB A" for c in przepis) and not rekurencja:
                 sys.exit(f"{where}: ZRÓB A w przepisie bez 'rekurencja: tak'")
             wymagaj = ust.get("wymagaj")
@@ -326,7 +328,7 @@ def poziom_wyzszy(nr):
                 sys.exit(f"{where}: 'wymagaj: rekurencja', a przepis A nie woła sam siebie")
             pytania = [p.strip() for p in ust["pytania"].split(",")] if "pytania" in ust else PYTANIA
             for c in prog + przepis:
-                if c[0] in ("JEŚLI", "DOPÓKI") and c[1] not in pytania:
+                if c[0] in ("JEŚLI", "A JEŚLI", "DOPÓKI") and c[1] not in pytania:
                     sys.exit(f"{where}: pytania {c[1]!r} nie ma na liście pytań gry")
             pyt = [(y, x) for y, r in enumerate(rows) for x, t in enumerate(r) if t == "?"]
             if pyt and not warianty:
@@ -379,7 +381,7 @@ def main():
     g1, skipped = poziom1()
     g2 = poziom2()
     wyzsze, uwagi = [], []
-    for nr in range(3, 10):
+    for nr in range(3, 12):
         g, u = poziom_wyzszy(nr)
         wyzsze += g; uwagi += u
     for u in uwagi:

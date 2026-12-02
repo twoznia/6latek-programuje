@@ -61,7 +61,7 @@ ZRÓB A
 ```
 
 #### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
+Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
 ```plansza
 . . . . .
 . . . . .
@@ -85,7 +85,7 @@ ZRÓB A
 ```
 
 #### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.
+Skarby po obu stronach. Po pierwszym ZRÓB A robot stoi na START i patrzy w drugą stronę. Wróć na START.
 ```plansza
 . . . . .
 L . L . L
@@ -483,7 +483,7 @@ ZRÓB A
 ```
 
 #### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
+Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -509,7 +509,7 @@ ZRÓB A
 ```
 
 #### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.
+Skarby po obu stronach. Po pierwszym ZRÓB A robot stoi na START i patrzy w drugą stronę. Wróć na START.
 ```plansza
 . . . . . . .
 . . . . . . .
@@ -937,7 +937,7 @@ ZRÓB A
 ```
 
 #### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
+Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -965,7 +965,7 @@ ZRÓB A
 ```
 
 #### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START.
+Skarby po obu stronach. Po pierwszym ZRÓB A robot stoi na START i patrzy w drugą stronę. Wróć na START.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .

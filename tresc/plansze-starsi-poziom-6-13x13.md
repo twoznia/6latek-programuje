@@ -1,9 +1,9 @@
-# Plansze 13 × 13 dla starszych, poziom 6 (dla średniego programisty) (1/2)
+# Plansze 13 × 13, poziom 6 dla starszych (1/2)
 
-Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie. „Najlepsze rozwiązanie: N kart” to najkrótszy znany program (liczą się karty poleceń z KONIEC i NIE, bez liczb): ★★★ za N kart, ★★ za 1–2 więcej, ★ za więcej.
+Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
 ### 1. Cztery kwadraty
-Przepis A to kwadrat o boku N i skręt w prawo. Cztery kwadraty różnej wielkości wokół START, jak w oknie z poziomu 3. Wróć na START. Najlepsze rozwiązanie: 9 kart. ★★★ za 9, ★★ za 10–11, ★ za więcej.
+Przepis A to kwadrat o boku N i skręt w prawo. Cztery kwadraty różnej wielkości wokół START, jak w oknie z poziomu 3. Wróć na START. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
 ```plansza
 L L L L L L * . . . . . *
 L L L L L L . L L L L L .
@@ -33,7 +33,7 @@ ZRÓB A ×2
 ```
 
 ### 2. Wykres słupkowy
-Przepis A to słupek o wysokości N i krok w prawo. Na szczycie każdego słupka leży skarb. Najlepsze rozwiązanie: 14 kart. ★★★ za 14, ★★ za 15–16, ★ za więcej.
+Przepis A to słupek o wysokości N i krok w prawo. Na szczycie każdego słupka leży skarb. Najlepiej: 14 kart = ★★★, 15–16 = ★★.
 ```plansza
 L L L L L L L L L L L L L
 L L L * L L L L L L L L L
@@ -64,7 +64,7 @@ ZRÓB A ×7
 ```
 
 ### 3. Grzebień z zębami
-Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Najlepsze rozwiązanie: 14 kart. ★★★ za 14, ★★ za 15–16, ★ za więcej.
+Przepis A to ząb o wysokości N: w górę, krok w prawo, w dół i krok w prawo. Skarby na czubkach zębów. Najlepiej: 14 kart = ★★★, 15–16 = ★★.
 ```plansza
 L L L L L L L L L L L L L
 L L L L * * L L L L L L L
@@ -93,7 +93,7 @@ ZRÓB A ×6
 ```
 
 ### 4. Ramki
-Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Najlepsze rozwiązanie: 14 kart. ★★★ za 14, ★★ za 15–16, ★ za więcej.
+Przepis A rysuje ramkę o boku N i robi krok po skosie do środka. Każda następna ramka jest o 2 mniejsza. Najlepiej: 14 kart = ★★★, 15–16 = ★★.
 ```plansza
 * . . . . . . . . . . . *
 . * . . . . . . . . . * .
@@ -126,10 +126,10 @@ ZRÓB A ×2
 
 ---
 
-# Plansze 13 × 13 dla starszych, poziom 6 (dla średniego programisty) (2/2)
+# Plansze 13 × 13, poziom 6 dla starszych (2/2)
 
 ### 5. Róg jak odległość
-Zmierz drogę do klocka. Obróć się i przekaż N do przepisu A: dwa boki po N pól. Warianty pól ?: 1) · # · · S ·; 2) # · · · · S; 3) · · # S · ·. Najlepsze rozwiązanie: 10 kart. ★★★ za 10, ★★ za 11–12, ★ za więcej.
+Zmierz drogę do klocka. Obróć się i przekaż N do przepisu A: dwa boki po N pól. Warianty pól ?: 1) · # · · S ·; 2) # · · · · S; 3) · · # S · ·. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . . . . . . . . . .
 . . . . . . . . . . . . .
@@ -159,7 +159,7 @@ ZRÓB A ×N
 ```
 
 ### 6. Schody jak odległość
-Idź do klocka i licz. Potem skręć w lewo i zrób tyle schodków, ile było kroków. Warianty pól ?: 1) · · S # · ·; 2) S · · · · #; 3) · S · · # ·. Najlepsze rozwiązanie: 13 kart. ★★★ za 13, ★★ za 14–15, ★ za więcej.
+Idź do klocka i licz. Potem skręć w lewo i zrób tyle schodków, ile było kroków. Warianty pól ?: 1) · · S # · ·; 2) S · · · · #; 3) · S · · # ·. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 . . . . . . . . . . . . .
 . . . . . . . . . . . . .
@@ -189,7 +189,7 @@ ZRÓB A ×N
 ```
 
 ### 7. Ile skarbów, taki kwadrat
-Policz skarby w dolnym rzędzie. Potem obejdź kwadrat o boku N w lewo do góry. Ostatni skarb leży w lewym górnym rogu kwadratu. Warianty pól ?: 1) · S S S S · ·; 2) · · · · · S S; 3) S S · · S · ·. Najlepsze rozwiązanie: 13 kart. ★★★ za 13, ★★ za 14–15, ★ za więcej.
+Policz skarby w dolnym rzędzie. Potem obejdź kwadrat o boku N w lewo do góry. Ostatni skarb leży w lewym górnym rogu kwadratu. Warianty pól ?: 1) · S S S S · ·; 2) · · · · · S S; 3) S S · · S · ·. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 . . . . . . . . . . . . .
 . . . . . . . . . . . . .
@@ -223,7 +223,7 @@ ZRÓB A ×N
 ```
 
 ### 8. Ślimak jak odległość
-Zmierz drogę do klocka. Przepis A to ślimak: bok N, potem N − 1 i tak do zera. Warianty pól ?: 1) · · # · S; 2) # · · S ·; 3) · # · S ·. Najlepsze rozwiązanie: 11 kart. ★★★ za 11, ★★ za 12–13, ★ za więcej.
+Zmierz drogę do klocka. Przepis A to ślimak: bok N, potem N − 1 i tak do zera. Warianty pól ?: 1) · · # · S; 2) # · · S ·; 3) · # · S ·. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
 ```plansza
 ? . . . . . . . . . . . .
 ? . . . . . . . . . . . .

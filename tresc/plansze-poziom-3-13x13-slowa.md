@@ -77,7 +77,7 @@ SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, IDŹ ×3, SKRĘĆ W PRAWO, IDŹ ×5, IDŹ
 ```
 
 ### 4. Zagadka: dzwoni
-Zagadka! Dzwoni, a przez niego można rozmawiać z babcią. Zbierz litery po kolei. Obejdź lawę i przeskocz kałuże.
+Zagadka! Dzwoni, a przez niego rozmawiasz z babcią.
 ```plansza
 . . L . L . . . . . . . .
 . . . . . . . . . . L . .

@@ -1,4 +1,4 @@
-// Pomoc w grze online: jak działa każda karta, pytanie i pole, z przykładami dla poziomów 1-8 i Free Style.
+// Pomoc w grze online: jak działa każda karta, pytanie i pole, z przykładami dla poziomów 1-10 i Free Style.
 // Plik pisany ręcznie (nie generowany). Każdy przykład to mała gra: przycisk „Wypróbuj” otwiera ją
 // z gotowym programem, a narzedzia/test_online.js sprawdza, że każdy przykład kończy się BRAWO.
 // Format przykładu jak gra w gra/gry.js: plansza (kwadrat), program/przepis jako karty [nazwa, liczba|pytanie].
@@ -11,6 +11,9 @@
   var K6 = K4.concat(["ZRÓB A"]);
   var K7 = K6.concat(["META"]);
   var K8 = K4.concat(["M =", "M +", "M −"]);
+  var K9 = K3.concat(["W PRZECIWNYM RAZIE"]);
+  var K10 = K3.concat(["A JEŚLI", "W PRZECIWNYM RAZIE"]);
+  var P9 = ["WOLNE?", "WOLNE W LEWO?", "WOLNE W PRAWO?", "KAŁUŻA?", "LAWA?", "KLOCEK?", "NIE ŚCIANA?", "NIE SKARB?"];
 
   window.POMOC = [
     {
@@ -77,7 +80,7 @@
           przyklad: { id: "monety", tytul: "Razem 5", wynik: "2 + 3 = 5. Dokładnie tyle trzeba!", karty: R, suma: 5,
             plansza: [". 3 .", ". 2 .", ". ^ ."], program: [["IDŹ", 2]] } },
         { pole: "?", nazwa: "Niespodzianka", tekst: "Pole ? przy każdej próbie może być inne. Program musi zadziałać za każdym razem. Pomaga karta JEŚLI." },
-        { najlepiej: true, nazwa: "Najlepsze rozwiązanie i gwiazdki", tekst: "„Karty: 5 · najlepiej 4” znaczy: twój program ma 5 kart, a najlepsze rozwiązanie ma 4. Możesz użyć więcej kart. Za 4 karty (albo mniej) są 3 gwiazdki, za 5 lub 6 kart 2 gwiazdki, a za więcej 1. Chcesz krócej? Pomoże POWTÓRZ albo przepis." }
+        { najlepiej: true, nazwa: "Najlepsze rozwiązanie i gwiazdki", tekst: "„Karty: 5 · najlepiej 4” znaczy: twój program ma 5 kart, a najlepsze rozwiązanie ma 4. Możesz użyć więcej kart. Za 4 karty (albo mniej) są 3 gwiazdki, za 5 lub 6 kart 2 gwiazdki, a za więcej 1. Chcesz krócej? Pomoże POWTÓRZ albo przepis. Gdy podejrzysz rozwiązanie (żarówka po 2 nieudanych próbach), w tej grze jest tylko 1 gwiazdka." }
       ]
     },
     {
@@ -200,6 +203,37 @@
               ["JEŚLI", "M = 0?"], ["SKRĘĆ W LEWO", 1], ["IDŹ", 1], ["SKRĘĆ W LEWO", 1], ["M +", 1], ["NIE", 1], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 1], ["SKRĘĆ W PRAWO", 1], ["M −", 1], ["KONIEC", 1],
               ["DOPÓKI", "WOLNE?"], ["IDŹ", 1], ["KONIEC", 1], ["KONIEC", 1]] } },
         { pytanie: "NIE (WOLNE? LUB KAŁUŻA?)", nazwa: "NIE przed nawiasem", tekst: "NIE (X LUB Y) to to samo, co NIE X I NIE Y: ani jedno, ani drugie. Tu: przed robotem nie jest wolne i nie ma kałuży, więc trzeba obejść." }
+      ]
+    },
+    {
+      poziom: 9,
+      dla: "JEŚLI i W PRZECIWNYM RAZIE",
+      wstep: "Nowa karta W PRZECIWNYM RAZIE zamiast NIE. Robot zawsze robi jedną z dwóch gałęzi. Pola ? są za każdym razem inne, więc program musi pytać.",
+      rzeczy: [
+        { karta: "W PRZECIWNYM RAZIE", tekst: "Leży między JEŚLI a KONIEC. Karty przed nią robot robi, gdy odpowiedź to TAK, a karty po niej, gdy odpowiedź to NIE. Gdy przy NIE nie ma nic do zrobienia, tej karty nie trzeba. Karta JEŚLI przychodzi z samym KONIEC, a W PRZECIWNYM RAZIE dokładasz w środek.",
+          przyklad: { id: "inaczej", tytul: "Most albo objazd", wynik: "Raz robot idzie prosto, a raz objazdem. Zawsze dochodzi do skarbu.", karty: K9, pytania: P9,
+            plansza: [". * .", ". ? .", ". ^ ."], warianty: [".", "L"],
+            program: [["JEŚLI", "WOLNE?"], ["IDŹ", 2], ["W PRZECIWNYM RAZIE", 1], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 1], ["SKRĘĆ W LEWO", 1], ["IDŹ", 2], ["SKRĘĆ W LEWO", 1], ["IDŹ", 1], ["KONIEC", 1]] } },
+        { karta: "JEŚLI", nazwa: "Pytanie w pytaniu", tekst: "W gałęzi W PRZECIWNYM RAZIE może leżeć następne JEŚLI. Każde JEŚLI ma swoją kartę KONIEC. Tu: kałuża? SKOCZ. W przeciwnym razie: wolne? IDŹ, a jak nie, skręć w prawo.",
+          przyklad: { id: "wpytaniu", tytul: "Kałuża za rogiem", wynik: "Skok nad kałużą, skręt w prawo i skarb.", karty: K9, pytania: P9,
+            plansza: [". . *", "K L .", "^ L L"],
+            program: [["DOPÓKI", "NIE SKARB?"], ["JEŚLI", "KAŁUŻA?"], ["SKOCZ", 1], ["W PRZECIWNYM RAZIE", 1], ["JEŚLI", "WOLNE?"], ["IDŹ", 1], ["W PRZECIWNYM RAZIE", 1], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1], ["KONIEC", 1], ["KONIEC", 1], ["IDŹ", 1]] } }
+      ]
+    },
+    {
+      poziom: 10,
+      dla: "A JEŚLI",
+      wstep: "Kilka pytań w jednym JEŚLI. Robot pyta po kolei i robi tylko pierwszą gałąź z odpowiedzią TAK. Cały łańcuch zamyka jedna karta KONIEC.",
+      rzeczy: [
+        { karta: "A JEŚLI", tekst: "Kładziemy ją w JEŚLI … KONIEC, przed W PRZECIWNYM RAZIE, i wybieramy pytanie. Robot pyta o nie tylko wtedy, gdy wszystkie wcześniejsze odpowiedzi to NIE. Gdy wszędzie jest NIE, robi karty po W PRZECIWNYM RAZIE.",
+          przyklad: { id: "ajesli", tytul: "Kałuża, lawa albo nic", wynik: "Trzy próby: skok, objazd lawy i zwykłe kroki. Za każdym razem skarb.", karty: K10, pytania: P9,
+            plansza: [". * .", ". ? .", ". ^ ."], warianty: ["K", "L", "."],
+            program: [["JEŚLI", "KAŁUŻA?"], ["SKOCZ", 1], ["A JEŚLI", "LAWA?"], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 1], ["SKRĘĆ W LEWO", 1], ["IDŹ", 2], ["SKRĘĆ W LEWO", 1], ["IDŹ", 1],
+              ["W PRZECIWNYM RAZIE", 1], ["IDŹ", 2], ["KONIEC", 1]] } },
+        { karta: "KONIEC", nazwa: "Kolejność pytań", tekst: "Kolejność ma znaczenie. Kałuża nie jest wolna, więc pytanie o kałużę jest pierwsze. Gdy dwie odpowiedzi byłyby TAK, robot zrobi tylko pierwszą gałąź. Jedno KONIEC zamiast trzech: tak program jest krótszy niż JEŚLI w środku W PRZECIWNYM RAZIE.",
+          przyklad: { id: "kolejnosc", tytul: "Trzy drogi", wynik: "Robot przy każdym polu pyta po kolei i sam znajduje krętą drogę do skarbu.", karty: K10, pytania: P9,
+            plansza: ["L . *", ". . L", "^ L L"],
+            program: [["DOPÓKI", "NIE SKARB?"], ["JEŚLI", "WOLNE?"], ["IDŹ", 1], ["A JEŚLI", "WOLNE W LEWO?"], ["SKRĘĆ W LEWO", 1], ["W PRZECIWNYM RAZIE", 1], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1], ["KONIEC", 1], ["IDŹ", 1]] } }
       ]
     },
     {

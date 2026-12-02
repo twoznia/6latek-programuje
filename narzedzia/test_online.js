@@ -9,7 +9,10 @@ const path = require("path");
   const bledy = [];
   page.on("pageerror", (e) => bledy.push("JS: " + e.message));
   await page.goto(url);
-  const gry = await page.evaluate(() => window.GRY.map((g) => ({ id: g.id, rozw: g.rozwiazanie, w: (g.warianty || []).length, najlepiej: g.najlepiej, poziom: g.poziom })));
+  // TYLKO=9-,10- sprawdza tylko gry, których numer zaczyna się od podanych przedrostków
+  const tylko = (process.env.TYLKO || "").split(",").filter(Boolean);
+  const gry = (await page.evaluate(() => window.GRY.map((g) => ({ id: g.id, rozw: g.rozwiazanie, w: (g.warianty || []).length, najlepiej: g.najlepiej, poziom: g.poziom }))))
+    .filter((g) => !tylko.length || tylko.some((t) => g.id.startsWith(t)));
   await page.evaluate(() => window.RobotGra.ustawTempo(0));
   let ok = 0;
   for (const g of gry) {
@@ -54,6 +57,22 @@ const path = require("path");
     }
   }
   console.log(`Gwiazdki za dłuższe programy: sprawdzone ${doGwiazdek.length} gry`);
+  // pomoc: po podejrzeniu rozwiązania (żarówka) nawet najlepszy program dostaje tylko ★☆☆
+  for (const g of [doGwiazdek[0], gry.find((x) => !x.najlepiej && !x.w)]) {
+    await page.evaluate(() => { location.hash = ""; });
+    await page.evaluate((id) => { location.hash = "gra-" + id; }, g.id);
+    await page.waitForFunction((id) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === id && window.RobotGra.stan.pomoc === false, g.id);
+    await page.evaluate(() => { document.getElementById("pokazRozw").hidden = false; });  // jak po 2 nieudanych próbach
+    await page.click("#pokazRozw");
+    await page.evaluate((r) => window.RobotGra.ustawProgram(r), g.rozw);
+    await page.click("#start");
+    await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    await page.waitForTimeout(5);
+    const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, gw: document.getElementById("brawoGw").textContent, t: document.getElementById("brawoTekst").textContent }));
+    if (!w.brawo || w.gw !== "★☆☆" || !w.t.includes("podejrzane rozwiązanie")) bledy.push(`${g.id} z pomocą: ${w.gw} „${w.t}”`);
+    await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+  }
+  console.log("Pomoc (podejrzane rozwiązanie): sprawdzone 2 gry");
   // przykłady z pomocy (gra/pomoc.js): „Wypróbuj” wkłada gotowy program, START musi dać BRAWO
   const przyklady = await page.evaluate(() => window.RobotGra.przyklady());
   let okP = 0;
@@ -74,6 +93,9 @@ const path = require("path");
     { id: "5-101", program: [["IDŹ", 1], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 1], ["SKRĘĆ W LEWO", 1], ["IDŹ", 1]], tekst: "To litera K, a teraz trzeba litery S" },
     { id: "5-107", program: [["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["IDŹ", 2]], tekst: "Litera T teraz nie pasuje" },
     { id: "5-113", program: [["IDŹ", 2]], tekst: "Masz 2, a trzeba 5" },
+    // poziomy 9 i 10: W PRZECIWNYM RAZIE i A JEŚLI tylko między JEŚLI a KONIEC
+    { id: "9-5-3", program: [["W PRZECIWNYM RAZIE", 1], ["IDŹ", 1]], tekst: "musi leżeć między JEŚLI a KONIEC" },
+    { id: "10-5-2", program: [["JEŚLI", "WOLNE?"], ["IDŹ", 1], ["W PRZECIWNYM RAZIE", 1], ["A JEŚLI", "WOLNE W LEWO?"], ["KONIEC", 1]], tekst: "przed W PRZECIWNYM RAZIE" },
   ];
   for (const z of zle) {
     await page.evaluate((id) => { location.hash = "gra-" + id; }, z.id);
@@ -86,7 +108,7 @@ const path = require("path");
     if (w.brawo || w.k.indexOf(z.tekst) < 0) bledy.push(`zły program ${z.id}: ${w.brawo ? "BRAWO" : w.k}`);
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
-  console.log(`Złe programy (litery i monety): sprawdzone ${zle.length}`);
+  console.log(`Złe programy (litery, monety, W PRZECIWNYM RAZIE): sprawdzone ${zle.length}`);
   // dwa roboty (przykład z pomocy): klocek zatrzymuje robota, zderzenie i brak mety to błąd bez BRAWO
   const dwa = [
     { program: [["IDŹ", 1]], tekst: "Pomarańczowy robot jest na mecie, ale niebieski jeszcze nie" },

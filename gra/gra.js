@@ -1,9 +1,10 @@
-// Robot i Programista - wersja online (poziomy 1-8). Dane gier: gra/gry.js (window.GRY).
+// Robot i Programista - wersja online (poziomy 1-10). Dane gier: gra/gry.js (window.GRY).
 // Poziom 2: pętla POWTÓRZ…KONIEC, klucze (@) i drzwi (D), monety 1-6 z sumą, najlepsze rozwiązanie (1-3 gwiazdki),
 // pytanie JEŚLI…NIE…KONIEC z polami ? (warianty planszy) i przepis A z kartą ZRÓB A.
 // Poziom 3+: DOPÓKI…KONIEC, zmienna N (N =, N +, N −, liczba N w okienku), pytania złożone
 // (NIE, I, LUB, czujniki w lewo i w prawo), przepis z parametrem, rekurencja i META.
 // Poziom 8: druga zmienna M (M =, M +, M −, M w okienku), pytania N = M?, N > M?, N < M? i nawiasy.
+// Poziomy 9 i 10: karta W PRZECIWNYM RAZIE (else, zamiast NIE) i A JEŚLI (else if: JEŚLI … A JEŚLI … KONIEC).
 // Dwa roboty (zestaw I poziomu 1): N E S W to drugi, pomarańczowy robot, X i Y to mety obu robotów.
 // Każda karta działa na oba roboty; robot przed klockiem albo brzegiem stoi i czeka (narzedzia/dwa_roboty.py).
 // Ta sama logika jest w narzedzia/symulator.py (sprawdzanie rozwiązań).
@@ -14,13 +15,13 @@
     "IDŹ": "#2e9e4f", "SKRĘĆ W PRAWO": "#f08a1c", "SKRĘĆ W LEWO": "#2b6fd6", "OBRÓĆ SIĘ": "#8a4fd1", "SKOCZ": "#0c8599",
     "POWTÓRZ": "#d6336c", "KONIEC": "#495057", "JEŚLI": "#b08900", "NIE": "#e03131", "ZRÓB A": "#364fc7",
     "DOPÓKI": "#0b7285", "N =": "#6741d9", "N +": "#6741d9", "N −": "#6741d9", "META": "#1d2a36",
-    "M =": "#c2255c", "M +": "#c2255c", "M −": "#c2255c"
+    "M =": "#c2255c", "M +": "#c2255c", "M −": "#c2255c", "W PRZECIWNYM RAZIE": "#e03131", "A JEŚLI": "#d9480f"
   };
   var NAPIS = {
     "IDŹ": ["IDŹ"], "SKRĘĆ W PRAWO": ["SKRĘĆ", "W PRAWO"], "SKRĘĆ W LEWO": ["SKRĘĆ", "W LEWO"], "OBRÓĆ SIĘ": ["OBRÓĆ", "SIĘ"], "SKOCZ": ["SKOCZ"],
     "POWTÓRZ": ["POWTÓRZ"], "JEŚLI": ["JEŚLI"], "ZRÓB A": ["ZRÓB A"],
     "DOPÓKI": ["DOPÓKI"], "N =": ["USTAW N"], "N +": ["N +"], "N −": ["N −"], "META": ["META"],
-    "M =": ["USTAW M"], "M +": ["M +"], "M −": ["M −"]
+    "M =": ["USTAW M"], "M +": ["M +"], "M −": ["M −"], "W PRZECIWNYM RAZIE": ["W PRZECIWNYM", "RAZIE"], "A JEŚLI": ["A JEŚLI"]
   };
   var IKONA = {
     "IDŹ": '<path d="M50 8 L84 46 L61 46 L61 92 L39 92 L39 46 L16 46 Z" fill="currentColor"/>',
@@ -32,6 +33,8 @@
     "KONIEC": '<path d="M28 12 L68 12 L68 88 L28 88" stroke="currentColor" stroke-width="14" fill="none" stroke-linejoin="round"/>',
     "JEŚLI": '<text x="50" y="84" text-anchor="middle" font-size="96" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">?</text>',
     "NIE": '<circle cx="50" cy="50" r="44" fill="currentColor"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="#fff" stroke-width="13" stroke-linecap="round"/>',
+    "W PRZECIWNYM RAZIE": '<circle cx="50" cy="50" r="44" fill="currentColor"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="#fff" stroke-width="13" stroke-linecap="round"/>',
+    "A JEŚLI": '<circle cx="26" cy="26" r="22" fill="currentColor"/><path d="M17 17 L35 35 M35 17 L17 35" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="64" y="90" text-anchor="middle" font-size="80" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">?</text>',
     "TAK": '<circle cx="50" cy="50" r="44" fill="currentColor"/><path d="M26 52 L44 70 L76 32" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
     "ZRÓB A": '<rect x="18" y="6" width="64" height="88" rx="9" fill="none" stroke="currentColor" stroke-width="9"/><polygon points="38,28 72,50 38,72" fill="currentColor"/>',
     "DOPÓKI": '<path d="M80 52 A30 30 0 1 1 66 26" stroke="currentColor" stroke-width="13" fill="none"/><path d="M52 6 L84 26 L54 44 Z" fill="currentColor"/><text x="50" y="66" text-anchor="middle" font-size="40" font-weight="800" font-family="Arial,sans-serif" fill="currentColor">?</text>',
@@ -61,6 +64,7 @@
   function maxKart() { return wolny() ? 40 : MAX; }
   function maxKrokow() { return wolny() ? 2000 : MAX_KROKOW; }
   var OTWIERA = { "POWTÓRZ": 1, "JEŚLI": 1, "DOPÓKI": 1 };
+  var Z_PYTANIEM = { "JEŚLI": 1, "A JEŚLI": 1, "DOPÓKI": 1 };
   var ZMIENNA = { "N =": 1, "N +": 1, "N −": 1, "M =": 1, "M +": 1, "M −": 1 };
   var NIE_WOLNO = { "L": 1, "K": 1, "#": 1, "SCIANA": 1, "D": 1 };
   var OPIS_POZIOMU = {
@@ -71,7 +75,9 @@
     5: "Dla początkującego programisty: pytania złożone (NIE, I, LUB), czujniki w lewo i w prawo oraz labirynty, które za każdym razem są inne.",
     6: "Dla średniego programisty: przepis z parametrem (ZRÓB A ×3 daje N = 3 w przepisie) i pętle z licznikiem.",
     7: "Trudny: rekurencja (przepis woła sam siebie), META i ogólne algorytmy w jak najmniejszej liczbie kart.",
-    8: "Dla eksperta: dwie zmienne N i M oraz naprawdę złożone pytania, np. (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?)."
+    8: "Dla eksperta: dwie zmienne N i M oraz naprawdę złożone pytania, np. (M = 0? I WOLNE W LEWO?) LUB (M > 0? I WOLNE W PRAWO?).",
+    9: "JEŚLI i W PRZECIWNYM RAZIE: gdy odpowiedź to TAK, robot robi karty po JEŚLI, a gdy NIE, karty po W PRZECIWNYM RAZIE. Pola ? są za każdym razem inne.",
+    10: "A JEŚLI: kilka pytań po kolei w jednym JEŚLI. Robot robi tylko pierwszą gałąź z odpowiedzią TAK, a gdy wszędzie jest NIE, gałąź W PRZECIWNYM RAZIE."
   };
 
   // ---------- Free Style: pusta plansza do rysowania (bez ścian, lawy, skarbów i punktów) ----------
@@ -151,6 +157,8 @@
   function tekstKarty(c) {
     if (c.k === "POWTÓRZ") return "powtórz " + slowoLiczby(c.n) + (c.n !== 1 ? " razy" : "");
     if (c.k === "JEŚLI") return "jeśli " + (PYT_SLOWO[c.q] || tekstPytania(c.q));
+    if (c.k === "A JEŚLI") return "a jeśli " + (PYT_SLOWO[c.q] || tekstPytania(c.q));
+    if (c.k === "W PRZECIWNYM RAZIE") return "w przeciwnym razie";
     if (c.k === "DOPÓKI") return "dopóki " + (PYT_SLOWO[c.q] || tekstPytania(c.q));
     if (c.k === "N =") return "N równa się " + c.n;
     if (c.k === "N +") return "N plus " + c.n;
@@ -370,7 +378,7 @@
     $("graTytul").textContent = gra.przyklad ? "Przykład: " + gra.tytul : gra.freestyle ? "Free Style " + gra.size + " × " + gra.size + ": rysuj robotem" : (gra.poziom > 1 ? "Poziom " + gra.poziom + ", gra " : "Gra ") + gra.nr + ": " + gra.tytul + " (" + gra.size + " × " + gra.size + ")";
     $("graOpis").textContent = gra.opis;
     $("rozw").hidden = true;
-    stan.nieudane = 0; $("pokazRozw").hidden = true;
+    stan.nieudane = 0; stan.pomoc = false; $("pokazRozw").hidden = true;
     var r = gra.rozwiazanie;
     $("rozw").innerHTML = (r.przepis ? '<div class="rz"><b>Przepis A:</b> ' + rysujKarty(r.przepis.map(tokenZDanych), "x") + "</div>" : "") +
       '<div class="rz">' + (r.przepis ? "<b>Program:</b> " : "") + rysujKarty(r.program.map(tokenZDanych), "x") + "</div>";
@@ -383,7 +391,7 @@
   }
   function tokenZDanych(c) {
     var t = { k: c[0], n: 1, id: stan.nowyId++ };
-    if (c[0] === "JEŚLI" || c[0] === "DOPÓKI") t.q = c[1]; else t.n = c[1] === undefined ? 1 : c[1];
+    if (Z_PYTANIEM[c[0]]) t.q = c[1]; else t.n = c[1] === undefined ? 1 : c[1];
     return t;
   }
   function wariantPlanszy(w) {
@@ -407,7 +415,7 @@
     var g = stan.gra, h = [];
     if (!g) return;
     if (g.freestyle) h.push("<span>Kreski: " + stan.trasa.length + "</span>");
-    if (g.najlepiej) h.push('<span class="karty-pkt" title="3 gwiazdki za ' + g.najlepiej + " " + slowoKarty(g.najlepiej) + ', 2 za ' + (g.najlepiej + 1) + "–" + (g.najlepiej + 2) + ', 1 za więcej">Karty: ' + ileKart() + " · najlepiej " + g.najlepiej + (ileKart() ? ' <b class="pkt">' + gwiazdki(punkty(g, ileKart())) + "</b>" : "") + "</span>");
+    if (g.najlepiej) h.push('<span class="karty-pkt" title="3 gwiazdki za ' + g.najlepiej + " " + slowoKarty(g.najlepiej) + ', 2 za ' + (g.najlepiej + 1) + "–" + (g.najlepiej + 2) + ', 1 za więcej">Karty: ' + ileKart() + " · najlepiej " + g.najlepiej + (ileKart() ? ' <b class="pkt">' + gwiazdki(stan.pomoc ? 1 : punkty(g, ileKart())) + "</b>" : "") + "</span>");
     if (g.plansza.some(function (r) { return r.indexOf("@") >= 0; })) h.push('<span><svg viewBox="0 0 20 20" aria-hidden="true">' + klucz(0, 0) + "</svg> " + stan.klucze + "</span>");
     if (g.suma) h.push("<span>Suma: " + stan.suma + " z " + g.suma + "</span>");
     if (g.slowo) h.push('<span class="slowo">Słowo: ' + g.slowo.split("").map(function (l, i) { return i < stan.litery.length ? "<b>" + l + "</b>" : "_"; }).join(" ") + "</span>");
@@ -418,11 +426,13 @@
   }
 
   // ---------- karty w programie ----------
-  // Dla kart POWTÓRZ / JEŚLI / NIE / KONIEC zwraca indeksy całej grupy: {start, nie, koniec}.
+  // Dla kart POWTÓRZ / JEŚLI / NIE / KONIEC zwraca indeksy całej grupy: {start, nie, koniec, inne}.
+  // inne = karty A JEŚLI i W PRZECIWNYM RAZIE: usuwane razem z JEŚLI, ale można je też zdjąć same.
   function grupy(lista) {
     var stos = [], gr = {};
     lista.forEach(function (c, i) {
-      if (OTWIERA[c.k]) { var g = { start: i, nie: -1, koniec: -1 }; stos.push(g); gr[i] = g; }
+      if (OTWIERA[c.k]) { var g = { start: i, nie: -1, koniec: -1, inne: [] }; stos.push(g); gr[i] = g; }
+      else if ((c.k === "A JEŚLI" || c.k === "W PRZECIWNYM RAZIE") && stos.length) stos[stos.length - 1].inne.push(i);
       else if (c.k === "NIE" && stos.length && lista[stos[stos.length - 1].start].k === "JEŚLI") { stos[stos.length - 1].nie = i; gr[i] = stos[stos.length - 1]; }
       else if (c.k === "KONIEC" && stos.length) { var t = stos.pop(); t.koniec = i; gr[i] = t; }
     });
@@ -430,11 +440,12 @@
   }
   function chip(c, obszar, wybrana) {
     var kolor = KOLOR[c.k], tresc;
-    if (c.k === "JEŚLI" || c.k === "DOPÓKI") tresc = ikona(c.k) + "<span>" + c.k + "</span>" + pytanieIkona(c.q) + '<span class="q">' + c.q + "</span>";
+    if (Z_PYTANIEM[c.k]) tresc = ikona(c.k) + "<span>" + c.k + "</span>" + pytanieIkona(c.q) + '<span class="q">' + c.q + "</span>";
     else if (ZMIENNA[c.k]) tresc = ikona(c.k) + "<span>" + c.k + '</span><b class="n">' + c.n + "</b>";
     else if (c.k === "META") tresc = ikona("META") + "<span>META</span>";
     else if (c.k === "ZRÓB A" && maParametr()) tresc = ikona(c.k) + "<span>ZRÓB A</span>" + '<b class="n">N=' + c.n + "</b>";
     else if (c.k === "NIE") tresc = ikona("NIE") + "<span>NIE</span>";
+    else if (c.k === "W PRZECIWNYM RAZIE") tresc = ikona(c.k) + "<span>W PRZECIWNYM RAZIE</span>";
     else if (c.k === "KONIEC") tresc = ikona("KONIEC") + "<span>KONIEC</span>";
     else tresc = ikona(c.k) + "<span>" + c.k + "</span>" + (c.n !== 1 || c.k === "POWTÓRZ" ? '<b class="n">×' + c.n + "</b>" : "");
     var aktywny = obszar !== "x";
@@ -460,7 +471,7 @@
       var otw = !!OTWIERA[c.k];
       if (otw) html += '<span class="grupa" style="--c:' + KOLOR[c.k] + '">';
       html += chip(c, obszar, i === w);
-      if (c.k === "JEŚLI" && i !== w) html += '<span class="tak" aria-hidden="true">' + ikona("TAK") + "TAK</span>";
+      if ((c.k === "JEŚLI" || c.k === "A JEŚLI") && i !== w) html += '<span class="tak" aria-hidden="true">' + ikona("TAK") + "TAK</span>";
       if (c.k === "KONIEC") html += "</span>";
       if (i === w && obszar !== "x") html += '<button class="usun" data-usun="' + i + '" data-a="' + obszar + '" aria-label="Usuń kartę ' + c.k + '">✕</button>' + (i < lista.length - 1 ? kursor : "");
     });
@@ -493,7 +504,7 @@
   }
   function wybrany() { var w = stan.wybrana[stan.obszar]; return w >= 0 ? stan.obszary[stan.obszar][w] : null; }
   function rysujPanelLiczb() {
-    var c = wybrany(), pyt = c && (c.k === "JEŚLI" || c.k === "DOPÓKI");
+    var c = wybrany(), pyt = c && !!Z_PYTANIEM[c.k];
     $("liczby").hidden = pyt; $("pytania").hidden = !pyt;
     $("tytulLiczb").textContent = pyt ? "O co pyta robot?" : (c && ZMIENNA[c.k] ? "Jaka liczba?" : "Ile razy?");
     var zN = stan.gra && (ma("N =") || ma("N +") || stan.gra.parametr);
@@ -518,7 +529,7 @@
   function usun(obszar, i) {
     var p = stan.obszary[obszar], c = p[i];
     var g = grupy(p)[i], do_usuniecia = [i];
-    if (g) do_usuniecia = [g.start, g.nie, g.koniec].filter(function (x) { return x >= 0; });
+    if (g) do_usuniecia = [g.start, g.nie, g.koniec].concat(g.inne).filter(function (x) { return x >= 0; });
     do_usuniecia.sort(function (a, b) { return b - a; }).forEach(function (x) { p.splice(x, 1); });
     var nowa = do_usuniecia[do_usuniecia.length - 1] - 1;
     stan.obszar = obszar;
@@ -534,6 +545,8 @@
     var nowe;
     if (nazwa === "ZRÓB A" && ob === "przepis" && !stan.gra.rekurencja) { komunikat("Kartę ZRÓB A kładziemy w programie, a nie w przepisie.", "zle"); return; }
     if (nazwa === "POWTÓRZ") nowe = [{ k: "POWTÓRZ", n: 2 }, { k: "KONIEC", n: 1 }];
+    else if (nazwa === "JEŚLI" && ma("W PRZECIWNYM RAZIE")) nowe = [{ k: "JEŚLI", n: 1, q: stan.gra.pytania[0] }, { k: "KONIEC", n: 1 }];
+    else if (nazwa === "A JEŚLI") nowe = [{ k: "A JEŚLI", n: 1, q: stan.gra.pytania[0] }];
     else if (nazwa === "JEŚLI") nowe = [{ k: "JEŚLI", n: 1, q: (stan.gra.pytania || ["LAWA?"])[0] }, { k: "NIE", n: 1 }, { k: "KONIEC", n: 1 }];
     else if (nazwa === "DOPÓKI") nowe = [{ k: "DOPÓKI", n: 1, q: (stan.gra.pytania || ["WOLNE?"])[0] }, { k: "KONIEC", n: 1 }];
     else if (nazwa === "N =" || nazwa === "M =") nowe = [{ k: nazwa, n: 0 }];
@@ -551,8 +564,8 @@
     if (!p.length) { komunikat("Najpierw wybierz kartę polecenia.", "zle"); return; }
     var c = wybrany();
     if (!c) { komunikat("Dotknij karty w programie, której chcesz zmienić liczbę.", "zle"); return; }
-    if (c.k === "NIE" || c.k === "KONIEC" || c.k === "META") { komunikat("Karta " + c.k + " nie ma liczby.", "zle"); return; }
-    if (c.k === "JEŚLI" || c.k === "DOPÓKI") return;
+    if (c.k === "NIE" || c.k === "KONIEC" || c.k === "META" || c.k === "W PRZECIWNYM RAZIE") { komunikat("Karta " + c.k + " nie ma liczby.", "zle"); return; }
+    if (Z_PYTANIEM[c.k]) return;
     if (n === 0 && c.k !== "N =" && c.k !== "M =") { komunikat(ma("M =") ? "Zero pasuje tylko do kart USTAW N i USTAW M." : "Zero pasuje tylko do karty USTAW N.", "zle"); return; }
     if ((n === "N" || n === "M") && ZMIENNA[c.k]) { komunikat("Tu wybierz zwykłą liczbę.", "zle"); return; }
     c.n = n;
@@ -560,7 +573,7 @@
     rysujProgram(); naStart();
   }
   function pytanie(q) {
-    var c = wybrany(); if (!c || (c.k !== "JEŚLI" && c.k !== "DOPÓKI") || stan.biegnie) return;
+    var c = wybrany(); if (!c || !Z_PYTANIEM[c.k] || stan.biegnie) return;
     c.q = q; powiedz(tekstKarty(c)); rysujProgram(); naStart();
   }
 
@@ -618,6 +631,21 @@
   }
   function tik() { if (++stan.kroki > maxKrokow()) throw new Blad("Uff, robot jest zmęczony. Program kręci się za długo."); }
 
+  // A JEŚLI i W PRZECIWNYM RAZIE muszą leżeć w JEŚLI … KONIEC, a A JEŚLI przed W PRZECIWNYM RAZIE
+  function bladUkladu(lista) {
+    var stos = [];
+    for (var i = 0; i < lista.length; i++) {
+      var k = lista[i].k, top = stos[stos.length - 1];
+      if (OTWIERA[k]) stos.push({ k: k, inaczej: false });
+      else if (k === "KONIEC") stos.pop();
+      else if (k === "W PRZECIWNYM RAZIE" || k === "A JEŚLI") {
+        if (!top || top.k !== "JEŚLI") return "Karta " + k + " musi leżeć między JEŚLI a KONIEC.";
+        if (top.inaczej) return k === "A JEŚLI" ? "Karta A JEŚLI musi leżeć przed W PRZECIWNYM RAZIE." : "W jednym JEŚLI może być tylko jedna karta W PRZECIWNYM RAZIE.";
+        if (k === "W PRZECIWNYM RAZIE") top.inaczej = true;
+      }
+    }
+    return null;
+  }
   // płaska lista kart -> drzewo (pętle i pytania mają w środku swoje karty)
   function drzewo(lista) {
     var korzen = [], stos = [{ cel: korzen }];
@@ -625,7 +653,11 @@
       var top = stos[stos.length - 1];
       if (c.k === "POWTÓRZ" || c.k === "DOPÓKI") { var w = { t: c.k === "POWTÓRZ" ? "petla" : "dopoki", c: c, cialo: [] }; top.cel.push(w); stos.push({ w: w, cel: w.cialo }); }
       else if (c.k === "JEŚLI") { var j = { t: "jesli", c: c, tak: [], nie: [] }; top.cel.push(j); stos.push({ w: j, cel: j.tak }); }
-      else if (c.k === "NIE") { if (top.w && top.w.t === "jesli") { top.w.nieC = c; top.cel = top.w.nie; } }
+      else if (c.k === "NIE" || c.k === "W PRZECIWNYM RAZIE") { if (top.w && top.w.t === "jesli") { top.w.nieC = c; top.cel = top.w.nie; } }
+      else if (c.k === "A JEŚLI") {
+        // else if: nowe pytanie w gałęzi NIE poprzedniego, a jedna karta KONIEC zamyka cały łańcuch
+        if (top.w && top.w.t === "jesli") { var a = { t: "jesli", c: c, tak: [], nie: [] }; top.w.nie.push(a); top.w = a; top.cel = a.tak; }
+      }
       else if (c.k === "KONIEC") { if (stos.length > 1) { top.w.koniecC = c; stos.pop(); } }
       else top.cel.push({ t: "karta", c: c });
     });
@@ -785,6 +817,8 @@
     if (stan.biegnie) return;
     var g = stan.gra;
     if (!stan.obszary.program.length) { komunikat("Program jest pusty. Dodaj karty!", "zle"); return; }
+    var zly = bladUkladu(stan.obszary.przepis) || bladUkladu(stan.obszary.program);
+    if (zly) { komunikat(zly, "zle"); return; }
     if (ma("ZRÓB A") && stan.obszary.program.some(function (c) { return c.k === "ZRÓB A"; }) && !stan.obszary.przepis.length) {
       komunikat("Przepis A jest pusty. Ułóż go w górnym rzędzie.", "zle"); return;
     }
@@ -960,7 +994,12 @@
     if (g.warianty) co = "Program zadziałał za każdym razem!";
     if (g.dwa) co = "Jeden program doprowadził oba roboty do mety!";
     var tekst = co + " Twój program ma " + n + " " + karty + ".", p = g.przyklad ? 0 : punkty(g, n);
-    if (p) {
+    // podejrzane rozwiązanie („Rozwiązanie” po 2 nieudanych próbach) to pomoc: najwyżej 1 gwiazdka w tej grze
+    if (stan.pomoc && !g.przyklad) {
+      p = 1;
+      if (g.najlepiej) zapiszPunkty(g.id, p);
+      tekst += " Było podejrzane rozwiązanie, więc tym razem jest 1 gwiazdka. Następnym razem spróbuj bez pomocy!";
+    } else if (p) {
       zapiszPunkty(g.id, p);
       tekst += n < g.najlepiej ? " To mniej niż nasze najlepsze rozwiązanie (" + g.najlepiej + ")! Super!"
         : n === g.najlepiej ? " Tyle samo, co najlepsze rozwiązanie!"
@@ -1056,7 +1095,7 @@
         "<li>Czerwony ✕ przy wybranej karcie usuwa ją. Przycisk ▶ na początku wstawia kartę na sam początek.</li>" +
         "<li><b>START</b> uruchamia robota. <b>Na start</b> stawia go z powrotem. <b>Wyczyść</b> zabiera wszystkie karty.</li>" +
         "<li><b>Czytaj</b>: robot czyta karty na głos. <b>Debug</b>: robot idzie karta po karcie, a ty mówisz ✓ zostaw albo ✗ usuń.</li>" +
-        "<li>Po dwóch nieudanych próbach pojawia się żarówka z rozwiązaniem dla dorosłego.</li></ul>";
+        "<li>Po dwóch nieudanych próbach pojawia się żarówka z rozwiązaniem dla dorosłego. Kto je podejrzy, dostaje w tej grze tylko 1 gwiazdkę.</li></ul>";
     }
     $("pomocTresc").innerHTML = h;
     $("pomocTresc").querySelectorAll("svg.mini").forEach(function (svg) {
@@ -1147,7 +1186,7 @@
       stan.obszary = { program: [], przepis: [] }; stan.wybrana = { program: -1, przepis: -1 }; stan.obszar = "program";
       rysujProgram(); naStart(); komunikat("", "");
     });
-    $("pokazRozw").addEventListener("click", function () { $("rozw").hidden = !$("rozw").hidden; });
+    $("pokazRozw").addEventListener("click", function () { $("rozw").hidden = !$("rozw").hidden; if (!$("rozw").hidden) { stan.pomoc = true; rysujLicznik(); } });
     $("lista").addEventListener("click", function (e) { var b = e.target.closest(".kafel"); if (b) location.hash = "gra-" + b.dataset.id; });
     ROZMIARY.forEach(function (r) { $("tab" + r).addEventListener("click", function () { stan.rozmiar = r; zapiszWybor(); rysujListe(); }); });
     $("poziomyTaby").addEventListener("click", function (e) { var b = e.target.closest(".tab[data-poziom]"); if (b) { stan.poziom = +b.dataset.poziom; zapiszWybor(); rysujListe(); } });

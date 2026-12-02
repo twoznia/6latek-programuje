@@ -72,7 +72,7 @@ KONIEC
 ```
 
 #### 4. Licz i wracaj
-Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START.
+Licz kroki do skarbu w N, potem wróć: IDŹ ×N.
 ```plansza
 . L . L .
 . . . . .
@@ -228,7 +228,7 @@ KONIEC
 ```
 
 #### 11. Choinka
-Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka.
+Zygzak, rzędy coraz dłuższe.
 ```plansza
 L L > * L
 L * . * L
@@ -434,7 +434,7 @@ KONIEC
 ```
 
 #### 4. Licz i wracaj
-Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START.
+Licz kroki do skarbu w N, potem wróć: IDŹ ×N.
 ```plansza
 . L . . . L .
 . . . . . . .
@@ -599,7 +599,7 @@ KONIEC
 ```
 
 #### 11. Choinka
-Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka.
+Zygzak, rzędy coraz dłuższe.
 ```plansza
 L L L > * L L
 L L * . * L L
@@ -825,7 +825,7 @@ KONIEC
 ```
 
 #### 4. Licz i wracaj
-Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START.
+Licz kroki do skarbu w N, potem wróć: IDŹ ×N.
 ```plansza
 . . . . ? . . . .
 . . . . ? . . . .
@@ -1004,7 +1004,7 @@ KONIEC
 ```
 
 #### 11. Choinka
-Robot idzie w dół zygzakiem, a każdy rząd jest o 1 dłuższy. Wychodzi choinka.
+Zygzak, rzędy coraz dłuższe.
 ```plansza
 L L L L > * L L L
 L L L * . * L L L
