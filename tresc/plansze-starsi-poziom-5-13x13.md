@@ -1,9 +1,9 @@
 # Plansze 13 × 13 dla starszych, poziom 5 (dla początkującego programisty) (1/2)
 
-Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie. „Najlepsze rozwiązanie: N kart” to najkrótszy znany program (liczą się karty poleceń z KONIEC i NIE, bez liczb): ★★★ za N kart, ★★ za 1–2 więcej, ★ za więcej.
+Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
 ### 1. Długa kręta ścieżka
-Nowa ścieżka, ten sam pomysł: jeśli przed tobą zamknięte I w lewo wolne, skręć w lewo. Tak samo w prawo. Warianty pól ?: 1) · S; 2) S ·. Najlepsze rozwiązanie: 12 kart. ★★★ za 12, ★★ za 13–14, ★ za więcej.
+Nowa ścieżka, ten sam pomysł: jeśli przed tobą zamknięte I w lewo wolne, skręć w lewo. Tak samo w prawo. Warianty pól ?: 1) · S; 2) S ·. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 L . . . L L L L L L L L L
 . . L . . . L L L L L L L
@@ -35,7 +35,7 @@ IDŹ
 ```
 
 ### 2. Idź za ścieżką
-Krócej: jeśli wolne, IDŹ. Jeśli nie, a w lewo wolne, skręć w lewo. W każdym innym razie skręć w prawo. Warianty pól ?: 1) S ·; 2) · S. Najlepsze rozwiązanie: 12 kart. ★★★ za 12, ★★ za 13–14, ★ za więcej.
+Krócej: jeśli wolne, IDŹ. Jeśli nie, a w lewo wolne, skręć w lewo. W każdym innym razie skręć w prawo. Warianty pól ?: 1) S ·; 2) · S. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 L . . . . L L L L L L L L
 . . L L . . L L L L L L L
@@ -67,7 +67,7 @@ IDŹ
 ```
 
 ### 3. Więcej kałuż
-Kręta ścieżka z kałużami. Kałużę przeskocz, a potem pytaj o skręty. Warianty pól ?: 1) · S; 2) S ·. Najlepsze rozwiązanie: 16 kart. ★★★ za 16, ★★ za 17–18, ★ za więcej.
+Kręta ścieżka z kałużami. Kałużę przeskocz, a potem pytaj o skręty. Warianty pól ?: 1) · S; 2) S ·. Najlepiej: 16 kart = ★★★, 17–18 = ★★.
 ```plansza
 L L L . . . K . L L L L L
 . . K . L L L . L L L L L
@@ -103,7 +103,7 @@ IDŹ
 ```
 
 ### 4. Nowe przeszkody
-Cztery różne rzędy przeszkód i jeden program. Kałużę przeskocz, lawę LUB klocek obejdź przepisem A. Warianty pól ?: 1) # · · K · · K · · L ·; 2) # · · L · · · # · · ·; 3) · · · · L · L · L · L; 4) · · L · K · · K · · K. Najlepsze rozwiązanie: 18 kart. ★★★ za 18, ★★ za 19–20, ★ za więcej.
+Cztery różne rzędy przeszkód i jeden program. Kałużę przeskocz, lawę LUB klocek obejdź przepisem A. Warianty pól ?: 1) # · · K · · K · · L ·; 2) # · · L · · · # · · ·; 3) · · · · L · L · L · L; 4) · · L · K · · K · · K. Najlepiej: 18 kart = ★★★, 19–20 = ★★.
 ```plansza
 . L . . . . . . . . . . L
 . . . L . L . L . L . . .
@@ -141,7 +141,7 @@ KONIEC
 # Plansze 13 × 13 dla starszych, poziom 5 (dla początkującego programisty) (2/2)
 
 ### 5. Nowy labirynt
-Prawa ręka na ścianie. Część ścian (pola ?) za każdym razem stoi inaczej. Warianty pól ?: 1) # # # # # #; 2) # # # · · ·. Najlepsze rozwiązanie: 11 kart. ★★★ za 11, ★★ za 12–13, ★ za więcej.
+Prawa ręka na ścianie. Część ścian (pola ?) za każdym razem stoi inaczej. Warianty pól ?: 1) # # # # # #; 2) # # # · · ·. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
 ```plansza
 . . . . . . . . . ? . . *
 . # # # . # # # . # . # ?
@@ -172,7 +172,7 @@ IDŹ
 ```
 
 ### 6. Labirynt w lewo
-Lewa ręka na ścianie. Napisz program sam, zanim zajrzysz do rozwiązania. Warianty pól ?: 1) # # # # # ·; 2) # # # · # #. Najlepsze rozwiązanie: 11 kart. ★★★ za 11, ★★ za 12–13, ★ za więcej.
+Lewa ręka na ścianie. Napisz program sam, zanim zajrzysz do rozwiązania. Warianty pól ?: 1) # # # # # ·; 2) # # # · # #. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
 ```plansza
 . . . . . . . . . . . ? .
 . # # # # # # # # # . # .
@@ -203,7 +203,7 @@ IDŹ
 ```
 
 ### 7. Więcej drzwi
-Więcej pól ? i 3 różne labirynty. Program ten sam. Warianty pól ?: 1) # # # # # # #; 2) # · # # # # #; 3) # · · # · # #. Najlepsze rozwiązanie: 11 kart. ★★★ za 11, ★★ za 12–13, ★ za więcej.
+Więcej pól ? i 3 różne labirynty. Program ten sam. Warianty pól ?: 1) # # # # # # #; 2) # · # # # # #; 3) # · · # · # #. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
 ```plansza
 . . . . . # . . . . . # .
 . # # # . # . # . # . # .
@@ -234,7 +234,7 @@ IDŹ
 ```
 
 ### 8. Największa zagadka
-4 labirynty, dużo drzwi i jeden program. Warianty pól ?: 1) # # # # # # # ·; 2) # # # # · # # ·; 3) # # # · # · # #; 4) # # # · · · # #. Najlepsze rozwiązanie: 11 kart. ★★★ za 11, ★★ za 12–13, ★ za więcej.
+4 labirynty, dużo drzwi i jeden program. Warianty pól ?: 1) # # # # # # # ·; 2) # # # # · # # ·; 3) # # # · # · # #; 4) # # # · · · # #. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
 ```plansza
 . . . . . . . . . . . ? .
 . # # # # # ? # . # . # .

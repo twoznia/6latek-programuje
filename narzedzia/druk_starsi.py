@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robi wersję do druku poziomów 3-8 gry online: z gra/poziom-<N>.md powstają
+"""Robi wersję do druku poziomów 3-10 gry online: z gra/poziom-<N>.md powstają
 tresc/plansze-starsi-poziom-<N>-<S>x<S>.md (po 4 gry na stronę). Potem `python3 narzedzia/drukuj.py`
 zamienia je na PDF i HTML w druk/. Pliki w tresc/ są generowane: zmieniaj gra/poziom-<N>.md.
 
@@ -9,19 +9,17 @@ import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DLA = {3: "dla 8-latka", 4: "dla 12-latka", 5: "dla początkującego programisty",
-       6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta"}
+       6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta",
+       9: "", 10: ""}  # 9: W PRZECIWNYM RAZIE, 10: A JEŚLI (krótki tytuł, żeby gry zmieściły się na stronie)
 SLOWO = {"*": "S", ".": "·", "#": "#", "L": "L", "K": "K"}
-WSTEP = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można przed grą zagiąć. "
-         "„Najlepsze rozwiązanie: N kart” to najkrótszy znany program. Wolno użyć więcej kart, ale za N kart są 3 gwiazdki, "
-         "za 1–2 karty więcej 2 gwiazdki, a za więcej 1. Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. "
-         "Pola ?: dorosły przed każdą próbą kładzie na nich to, co podaje jeden z wariantów "
-         "(pola ? czytamy jak książkę: od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). "
+WSTEP = ("Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można zagiąć. "
+         "Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Pola ?: przed każdą próbą dorosły kładzie na nich "
+         "jeden z wariantów (czytamy od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). "
          "Program ma zadziałać w każdym wariancie.")
-WSTEP_KOD = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: "
-             "wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, "
-             "pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie. "
-             "„Najlepsze rozwiązanie: N kart” to najkrótszy znany program (liczą się karty poleceń z KONIEC i NIE, bez liczb): "
-             "★★★ za N kart, ★★ za 1–2 więcej, ★ za więcej.")
+WSTEP_KOD = ("Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: "
+             "wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). "
+             "Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. "
+             "Program ma zadziałać w każdym wariancie.")
 
 
 def kart(n):
@@ -30,7 +28,7 @@ def kart(n):
 
 def gwiazdki(n):
     """Linijka z punktami pod opisem gry z „najlepiej: N”."""
-    return f" Najlepsze rozwiązanie: {n} {kart(n)}. ★★★ za {n}, ★★ za {n + 1}–{n + 2}, ★ za więcej."
+    return f" Najlepiej: {n} {kart(n)} = ★★★, {n + 1}–{n + 2} = ★★."
 
 
 def gry(path):
@@ -66,7 +64,7 @@ def main():
             stron = (len(lista) + 3) // 4
             out = []
             for s in range(stron):
-                out.append(f"# Plansze {size} × {size} dla starszych, poziom {nr} ({DLA.get(nr, '')}) ({s + 1}/{stron})\n")
+                out.append(f"# Plansze {size} × {size} dla starszych, poziom {nr}{f" ({DLA[nr]})" if DLA.get(nr) else ""} ({s + 1}/{stron})\n")
                 if s == 0:
                     out.append((WSTEP_KOD if nr >= 5 else WSTEP) + "\n")
                 for _, num, title, desc, board, sol, ust in lista[s * 4:(s + 1) * 4]:

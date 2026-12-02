@@ -4,6 +4,7 @@
 Karty (token [nazwa, argument]):
   IDŹ, SKRĘĆ W PRAWO, SKRĘĆ W LEWO, OBRÓĆ SIĘ, SKOCZ  - argument: liczba albo "N"
   POWTÓRZ n|N … KONIEC, DOPÓKI pytanie … KONIEC, JEŚLI pytanie … [NIE …] KONIEC
+  JEŚLI pytanie … [A JEŚLI pytanie …]* [W PRZECIWNYM RAZIE …] KONIEC   - poziomy 9 i 10 (else, else if)
   N = liczba, N + liczba, N − liczba                   - zmienna N (poziom 4+)
   M = liczba, M + liczba, M − liczba                   - druga zmienna M (poziom 8), w okienku też "M"
   ZRÓB A [×n]                                          - przepis A (z "parametr": ZRÓB A ×n daje N = n w przepisie)
@@ -55,13 +56,13 @@ def _liczba(s):
 
 
 def karty_z_linii(t):
-    for k in ("POWTÓRZ", "DOPÓKI", "JEŚLI"):
+    for k in ("POWTÓRZ", "DOPÓKI", "A JEŚLI", "JEŚLI"):
         if t.startswith(k + " ") or t == k:
             reszta = t[len(k):].strip()
             if k == "POWTÓRZ":
                 return [[k, _liczba(reszta.lstrip("×"))]]
             return [[k, reszta]]
-    if t in ("NIE", "KONIEC"):
+    if t in ("NIE", "KONIEC", "W PRZECIWNYM RAZIE"):
         return [[t, 1]]
     out = []
     for part in [p.strip() for p in t.split(",") if p.strip()]:
@@ -89,9 +90,16 @@ def drzewo(lista):
         elif k == "JEŚLI":
             w = {"t": "jesli", "c": c, "tak": [], "nie": []}
             top["cel"].append(w); stos.append({"w": w, "cel": w["tak"]})
-        elif k == "NIE":
-            if top["w"] and top["w"]["t"] == "jesli":
-                top["cel"] = top["w"]["nie"]
+        elif k in ("NIE", "W PRZECIWNYM RAZIE"):
+            if not (top["w"] and top["w"]["t"] == "jesli") or top.get("inaczej"):
+                raise Blad(f"karta {k} poza JEŚLI … KONIEC")
+            top["cel"] = top["w"]["nie"]; top["inaczej"] = True
+        elif k == "A JEŚLI":
+            # else if: nowe pytanie w gałęzi NIE poprzedniego; wspólna karta KONIEC zamyka cały łańcuch
+            if not (top["w"] and top["w"]["t"] == "jesli") or top.get("inaczej"):
+                raise Blad("karta A JEŚLI poza JEŚLI … KONIEC albo po W PRZECIWNYM RAZIE")
+            w = {"t": "jesli", "c": c, "tak": [], "nie": []}
+            top["w"]["nie"].append(w); top["w"] = w; top["cel"] = w["tak"]
         elif k == "KONIEC":
             if len(stos) > 1:
                 stos.pop()

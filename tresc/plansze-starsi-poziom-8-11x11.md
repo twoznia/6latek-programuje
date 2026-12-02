@@ -1,9 +1,9 @@
 # Plansze 11 × 11 dla starszych, poziom 8 (dla eksperta) (1/2)
 
-Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie. „Najlepsze rozwiązanie: N kart” to najkrótszy znany program (liczą się karty poleceń z KONIEC i NIE, bez liczb): ★★★ za N kart, ★★ za 1–2 więcej, ★ za więcej.
+Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
 ### 1. Pół wieży w bok
-Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Warianty pól ?: 1) · · · # S; 2) S · · · ·; 3) · # S · ·. Najlepsze rozwiązanie: 10 kart. ★★★ za 10, ★★ za 11–12, ★ za więcej.
+Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i idź, dopóki N > M: przy każdym kroku N − 1 i M + 1. Gdzie się spotkają? Warianty pól ?: 1) · · · # S; 2) S · · · ·; 3) · # S · ·. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . . . . . . . .
 # . . . . . . . . . .
@@ -28,7 +28,7 @@ KONIEC
 ```
 
 ### 2. Prostokąt z pomiaru
-Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Warianty pól ?: 1) · · # · · # S S # · S ·; 2) S S · · · · · · · · · S; 3) · · # S S · · · · S · ·. Najlepsze rozwiązanie: 13 kart. ★★★ za 13, ★★ za 14–15, ★ za więcej.
+Zmierz bok w górę (N) i bok w prawo (M). Potem wróć na START, robiąc IDŹ ×N i IDŹ ×M. Skarby leżą w rogach. Warianty pól ?: 1) · · # · · # S S # · S ·; 2) S S · · · · · · · · · S; 3) · · # S S · · · · S · ·. Najlepiej: 13 kart = ★★★, 14–15 = ★★.
 ```plansza
 . . . . . . . . . . .
 . . . . . . . . . . .
@@ -54,7 +54,7 @@ SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×M
 ```
 
 ### 3. Druga ulica w lewo
-M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Warianty pól ?: 1) L S · L ·; 2) L L S L ·; 3) S · · · L. Najlepsze rozwiązanie: 12 kart. ★★★ za 12, ★★ za 13–14, ★ za więcej.
+M = 2 to adres. Idź główną ulicą i licz w N uliczki po lewej. Gdy N = M, skręć w lewo i idź do końca uliczki. Warianty pól ?: 1) L S · L ·; 2) L L S L ·; 3) S · · · L. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
 ```plansza
 L L L L L L L L L L L
 L L L L L L L L L L L
@@ -84,7 +84,7 @@ KONIEC
 ```
 
 ### 4. Różnica
-Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Warianty pól ?: 1) # · · · S ·; 2) · · S · · ·; 3) · # · S · #. Najlepsze rozwiązanie: 20 kart. ★★★ za 20, ★★ za 21–22, ★ za więcej.
+Zmierz wieżę w górę (N) i rząd w prawo (M), za każdym razem wracając na START. Potem rząd wyżej idź w prawo, dopóki N < M. Ile pól przejdzie robot? Warianty pól ?: 1) # · · · S ·; 2) · · S · · ·; 3) · # · S · #. Najlepiej: 20 kart = ★★★, 21–22 = ★★.
 ```plansza
 . . . . . . . . . . .
 . . . . . . . . . . .
@@ -117,7 +117,7 @@ KONIEC
 # Plansze 11 × 11 dla starszych, poziom 8 (dla eksperta) (2/2)
 
 ### 5. Głosowanie
-Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Warianty pól ?: 1) · L L L L · · · · · L · · S; 2) L L · · · L · S L · · L L L; 3) L · · · L L L · · L · L L S. Najlepsze rozwiązanie: 17 kart. ★★★ za 17, ★★ za 18–19, ★ za więcej.
+Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Warianty pól ?: 1) · L L L L · · · · · L · · S; 2) L L · · · L · S L · · L L L; 3) L · · · L L L · · L · L L S. Najlepiej: 17 kart = ★★★, 18–19 = ★★.
 ```plansza
 L L L L L L L L L L L
 L L L L L L L L L L L
@@ -152,7 +152,7 @@ IDŹ
 ```
 
 ### 6. Kto pierwszy do zera
-N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Warianty pól ?: 1) L S L · L; 2) L L L · S; 3) S L · L L. Najlepsze rozwiązanie: 21 kart. ★★★ za 21, ★★ za 22–23, ★ za więcej.
+N = 2 to uliczki po lewej, M = 2 po prawej. Idź, dopóki N > 0 I M > 0. Kto pierwszy dojdzie do zera? W tę stronę skręć i idź do końca. Warianty pól ?: 1) L S L · L; 2) L L L · S; 3) S L · L L. Najlepiej: 21 kart = ★★★, 22–23 = ★★.
 ```plansza
 L L L L L L L L L L L
 L . L L L L L L L L L
@@ -190,7 +190,7 @@ KONIEC
 ```
 
 ### 7. Zapas skoków
-Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Warianty pól ?: 1) · # · · K · #; 2) K · · K · L ·; 3) · · # · · · ·. Najlepsze rozwiązanie: 20 kart. ★★★ za 20, ★★ za 21–22, ★ za więcej.
+Robot ma siłę tylko na 2 skoki (M). Kałuża I M > 0: SKOCZ i M − 1. Gdy siły brak, każdą przeszkodę obchodzi górą. Warianty pól ?: 1) · # · · K · #; 2) K · · K · L ·; 3) · · # · · · ·. Najlepiej: 20 kart = ★★★, 21–22 = ★★.
 ```plansza
 . . . L L . . . . . .
 . . L . . . . . . . L
@@ -221,7 +221,7 @@ IDŹ
 ```
 
 ### 8. Wąż z flagą
-M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Warianty pól ?: 1) · S · S · · · · · · · S; 2) L L L L L L L S · S S ·; 3) L · S · S S · · S · · ·. Najlepsze rozwiązanie: 19 kart. ★★★ za 19, ★★ za 20–21, ★ za więcej.
+M to flaga: 0 znaczy „idę w prawo”, 1 znaczy „idę w lewo”. Pokój ma za każdym razem inną wysokość. Zbierz wszystkie skarby, rząd po rzędzie. Warianty pól ?: 1) · S · S · · · · · · · S; 2) L L L L L L L S · S S ·; 3) L · S · S S · · S · · ·. Najlepiej: 19 kart = ★★★, 20–21 = ★★.
 ```plansza
 L L L L L L L L L L L
 . . . . . . . . . . ?
