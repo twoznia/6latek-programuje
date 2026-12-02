@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robi wersję do druku poziomów 3-8 gry online: z gra/poziom-<N>.md powstają
+"""Robi wersję do druku poziomów 3-10 gry online: z gra/poziom-<N>.md powstają
 tresc/plansze-starsi-poziom-<N>-<S>x<S>.md (po 4 gry na stronę). Potem `python3 narzedzia/drukuj.py`
 zamienia je na PDF i HTML w druk/. Pliki w tresc/ są generowane: zmieniaj gra/poziom-<N>.md.
 
@@ -9,7 +9,8 @@ import glob, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DLA = {3: "dla 8-latka", 4: "dla 12-latka", 5: "dla początkującego programisty",
-       6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta"}
+       6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta",
+       9: "W PRZECIWNYM RAZIE", 10: "A JEŚLI"}
 SLOWO = {"*": "S", ".": "·", "#": "#", "L": "L", "K": "K"}
 WSTEP = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można przed grą zagiąć. "
          "„Masz tylko N kart” liczy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. "
