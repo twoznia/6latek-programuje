@@ -241,7 +241,7 @@ KONIEC
 **Rozwiązanie:** Robot stanie w 3. rzędzie od góry, na 3. polu od lewej. Robot patrzy w dół.
 
 ### 47. Tam i z powrotem dwa razy
-Zbierz skarb i wróć na START. Masz tylko 3 karty.
+Zbierz skarb i wróć na START. Najlepsze rozwiązanie: 3 karty i KONIEC. ★★★ za 3, ★★ za 4–5, ★ za więcej.
 ```plansza
 . * . . .
 . . . . .

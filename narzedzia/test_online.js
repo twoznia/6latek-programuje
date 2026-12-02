@@ -9,7 +9,7 @@ const path = require("path");
   const bledy = [];
   page.on("pageerror", (e) => bledy.push("JS: " + e.message));
   await page.goto(url);
-  const gry = await page.evaluate(() => window.GRY.map((g) => ({ id: g.id, rozw: g.rozwiazanie, w: (g.warianty || []).length })));
+  const gry = await page.evaluate(() => window.GRY.map((g) => ({ id: g.id, rozw: g.rozwiazanie, w: (g.warianty || []).length, najlepiej: g.najlepiej, poziom: g.poziom })));
   await page.evaluate(() => window.RobotGra.ustawTempo(0));
   let ok = 0;
   for (const g of gry) {
@@ -24,11 +24,36 @@ const path = require("path");
     await page.click("#start");
     await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
     await page.waitForTimeout(5);
-    const wynik = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent }));
+    const wynik = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, gw: document.getElementById("brawoGw").textContent }));
     if (wynik.brawo) ok++; else bledy.push(`${g.id}: ${wynik.k}`);
+    // gra z „najlepiej: N”: rozwiązanie ma dokładnie N kart i dostaje 3 gwiazdki
+    if (g.najlepiej && wynik.brawo && wynik.gw !== "★★★") bledy.push(`${g.id}: rozwiązanie dostało ${wynik.gw}, a ma być ★★★`);
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`OK ${ok} z ${gry.length}`);
+  // gwiazdki: dłuższy program też wygrywa. +1 i +2 karty to ★★☆, +3 i więcej to ★☆☆.
+  // Karty dokładamy przyciskami (tak jak dziecko), więc nie ma już limitu, który by je blokował.
+  const doGwiazdek = [1, 2, 3, 5].map((p) => gry.find((g) => g.poziom === p && g.najlepiej && !g.w && !g.rozw.przepis)).filter(Boolean);
+  for (const g of doGwiazdek) {
+    await page.evaluate((id) => { location.hash = "gra-" + id; }, g.id);
+    await page.waitForFunction((id) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === id, g.id);
+    for (const [dodatek, oczek] of [[1, "★★☆"], [2, "★★☆"], [3, "★☆☆"], [6, "★☆☆"]]) {
+      await page.evaluate((r) => window.RobotGra.ustawProgram(r), g.rozw);
+      // obrót w miejscu na końcu programu nie zmienia tego, gdzie robot stoi
+      for (let i = 0; i < dodatek; i++) await page.click('#karty .karta[data-k="SKRĘĆ W PRAWO"]');
+      const licznik = await page.evaluate(() => document.getElementById("licznik").textContent);
+      if (!licznik.includes(`Karty: ${g.najlepiej + dodatek} · najlepiej ${g.najlepiej}`)) bledy.push(`${g.id}: licznik „${licznik}”`);
+      await page.click("#start");
+      await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+      await page.waitForTimeout(5);
+      const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, gw: document.getElementById("brawoGw").textContent, t: document.getElementById("brawoTekst").textContent }));
+      if (!w.brawo) bledy.push(`${g.id} +${dodatek} karty: brak BRAWO (${w.k})`);
+      else if (w.gw !== oczek) bledy.push(`${g.id} +${dodatek} karty: ${w.gw}, a ma być ${oczek}`);
+      else if (!w.t.includes(`Najlepsze rozwiązanie ma ${g.najlepiej}`)) bledy.push(`${g.id} +${dodatek} karty: brak podpowiedzi „${w.t}”`);
+      await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+    }
+  }
+  console.log(`Gwiazdki za dłuższe programy: sprawdzone ${doGwiazdek.length} gry`);
   // przykłady z pomocy (gra/pomoc.js): „Wypróbuj” wkłada gotowy program, START musi dać BRAWO
   const przyklady = await page.evaluate(() => window.RobotGra.przyklady());
   let okP = 0;

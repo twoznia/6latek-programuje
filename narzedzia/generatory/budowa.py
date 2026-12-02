@@ -47,10 +47,10 @@ def auto(nr, tytul, opis, n, y, x, d, prog, gwiazdy="zakrety", lawa=0.0, klocki=
             elif v < lawa + klocki: b[yy][xx] = "#"
     for (yy, xx) in st:
         if b[yy][xx] == ".": b[yy][xx] = "*"
-    lim = limit if limit is not None else ile
-    u = [f"limit: {lim}"] + ([ustaw] if ustaw else [])
+    # „najlepiej:” to liczba kart w rozwiązaniu (3 gwiazdki); parametr limit zostaje dla zgodności, ale nic nie zmienia
+    u = [f"najlepiej: {ile}"] + ([ustaw] if ustaw else [])
     if powrot and "wróć na START" not in opis:
         opis += " Wróć na START."
-    md = f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} {'karty' if lim in (2,3,4) else 'kart'}.\n```plansza\n" + \
+    md = f"#### {nr}. {tytul}\n{opis}\n```plansza\n" + \
          "\n".join(" ".join(row) for row in b) + "\n```\n```ustawienia\n" + "\n".join(u) + "\n```\n```rozwiazanie\n" + prog.strip("\n") + "\n```\n"
     return md, ile

@@ -94,8 +94,8 @@ def ile(prog):
 
 def blok(nr, tytul, opis, plansza, war, prog, extra=""):
     lim = ile(prog)
-    return (f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} kart.\n```plansza\n{plansza.strip()}\n```\n"
-            f"```ustawienia\nlimit: {lim}\nwarianty: {' '.join(war)}{extra}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
+    return (f"#### {nr}. {tytul}\n{opis}\n```plansza\n{plansza.strip()}\n```\n"
+            f"```ustawienia\nnajlepiej: {lim}\nwarianty: {' '.join(war)}{extra}\n```\n```rozwiazanie\n{prog.strip()}\n```\n")
 
 def rzad(n, y, x0, d, cells, inne=None):
     """plansza z robotem w (y, x0) i polami ? w podanym rzędzie"""

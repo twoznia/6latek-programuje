@@ -66,10 +66,10 @@ def ile(prog):
     p, q = S.czytaj_program(prog.strip().splitlines()); return len(p) + len(q)
 
 def blok(nr, tytul, opis, g, prog, war=None, limit=None):
-    lim = limit or ile(prog)
-    u = f"limit: {lim}" + (f"\nwarianty: {' '.join(war)}" if war else "")
+    lim = ile(prog)  # najlepsze rozwiązanie = karty w rozwiązaniu (parametr limit już nic nie zmienia)
+    u = f"najlepiej: {lim}" + (f"\nwarianty: {' '.join(war)}" if war else "")
     pl = "\n".join(" ".join(r) for r in g)
-    return f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} kart.\n```plansza\n{pl}\n```\n```ustawienia\n{u}\n```\n```rozwiazanie\n{prog.strip()}\n```\n"
+    return f"#### {nr}. {tytul}\n{opis}\n```plansza\n{pl}\n```\n```ustawienia\n{u}\n```\n```rozwiazanie\n{prog.strip()}\n```\n"
 
 def dziala(g, prog):
     try:

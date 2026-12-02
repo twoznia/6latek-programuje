@@ -70,8 +70,8 @@ Pierwszy skręt ma być W LEWO, a nie W PRAWO.
 
 # Plansze 7 × 7, poziom 1, zestaw B (2/4)
 
-### 21. Tylko 5 kart
-Programista ma najwyżej 5 kart. Robot pilnuje, czy nie ma ich za dużo.
+### 21. Pięć kart
+Robot liczy karty. Najlepsze rozwiązanie: 5 kart. ★★★ za 5, ★★ za 6–7, ★ za więcej.
 ```plansza
 . . . . . . *
 . . . . . . .
@@ -85,8 +85,8 @@ L L L L L L .
 IDŹ, SKRĘĆ W PRAWO, IDŹ ×6, SKRĘĆ W LEWO, IDŹ ×5
 ```
 
-### 22. Tylko 6 kart
-Programista może położyć najwyżej 6 kart. Robot sprawdza, czy to się uda.
+### 22. Sześć kart
+Robot liczy karty. Najlepsze rozwiązanie: 6 kart. ★★★ za 6, ★★ za 7–8, ★ za więcej.
 ```plansza
 . . . . . . .
 . . . . . . *

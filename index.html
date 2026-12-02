@@ -143,6 +143,7 @@ label.glos:has(input:focus-visible){outline:3px solid var(--accent);outline-offs
 .licznik span{display:inline-flex;align-items:center;gap:4px;background:var(--panel);border-radius:10px;padding:3px 10px;font-weight:800;font-size:15px;box-shadow:0 0 0 1.5px var(--line) inset}
 .licznik span.zle{color:var(--bad)}
 .licznik span.zm{color:#6741d9}
+.licznik .pkt,.kafel .pkt,.licznik-pomoc .pkt{color:#e8a800;letter-spacing:1px}
 .licznik span.slowo{letter-spacing:1px}
 .licznik span.slowo b{color:#2f9e44}
 .licznik svg{width:22px;height:22px}
@@ -355,7 +356,7 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
 
 <div class="brawo" id="brawo" hidden>
   <div class="karta-brawo">
-    <div class="gw">★ ★ ★</div>
+    <div class="gw" id="brawoGw" role="img" aria-label="3 gwiazdki">★★★</div>
     <h2>BRAWO!</h2>
     <p id="brawoTekst">Robot doszedł do skarbu.</p>
     <div class="rzad">

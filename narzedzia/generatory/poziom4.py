@@ -1,8 +1,7 @@
 import os
 from budowa import *
 def blok(nr, tytul, opis, plansza, ustaw, prog):
-    lim = [l for l in ustaw.splitlines() if l.startswith("limit")][0].split(":")[1].strip()
-    return f"#### {nr}. {tytul}\n{opis} Masz tylko {lim} {'karty' if lim in ('2','3','4') else 'kart'}.\n```plansza\n{plansza.strip()}\n```\n```ustawienia\n{ustaw.strip()}\n```\n```rozwiazanie\n{prog.strip()}\n```\n"
+    return f"#### {nr}. {tytul}\n{opis}\n```plansza\n{plansza.strip()}\n```\n```ustawienia\n{ustaw.strip()}\n```\n```rozwiazanie\n{prog.strip()}\n```\n"
 
 def ile(prog):
     p, q = S.czytaj_program(prog.strip().splitlines()); return len(p) + len(q)
@@ -48,7 +47,7 @@ for n in (5, 7, 9):
     p = f"N = 1\nPOWTÓRZ ×{k3}\n  IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W LEWO, N + 1\nKONIEC"
     if n == 5:
         out.append(blok(2, "Tyle samo w bok", "Idź w górę do klocka i licz kroki w N. Potem skręć w prawo i zrób IDŹ ×N. Tam leży skarb.",
-            "? . . . ?\n? . . ? .\n? . ? . .\n? ? . . .\n^ . . . .", "limit: 6\nwarianty: ....#..* ..#..*.. #..*.... .*......",
+            "? . . . ?\n? . . ? .\n? . ? . .\n? ? . . .\n^ . . . .", "najlepiej: 6\nwarianty: ....#..* ..#..*.. #..*.... .*......",
             "DOPÓKI WOLNE?\n  IDŹ, N + 1\nKONIEC\nSKRĘĆ W PRAWO, IDŹ ×N"))
     else:
       md, k = auto(2, "Schody coraz wyższe", "Każdy schodek jest o 1 wyższy i o 1 szerszy od poprzedniego.", n, n - 1, 0, "^", p, lawa=0.3, seed=n + 1)
@@ -69,7 +68,7 @@ for n in (5, 7, 9):
     else:
         pl = "\n".join(" ".join("?" if (y <= 4 and x == 4) else "^" if (y, x) == (5, 4) else ("L" if (y in (2, 6) and x in (2, 6)) else ".") for x in range(9)) for y in range(9))
         w = "...#* .#*.. *...."
-    out.append(blok(4, "Licz i wracaj", "Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START.", pl, f"limit: 6\nwarianty: {w}", LICZ))
+    out.append(blok(4, "Licz i wracaj", "Robot nie wie, jak daleko jest skarb. Idź do skarbu i licz kroki w N. Potem obróć się i zrób IDŹ ×N, żeby wrócić na START.", pl, f"najlepiej: 6\nwarianty: {w}", LICZ))
     out.append("### Zestaw B: Licznik\nkarty: POWTÓRZ, DOPÓKI, JEŚLI, N =, N +, N −\npytania: WOLNE?, NIE ŚCIANA?, NIE SKARB?, SKARB?, KAŁUŻA?, N > 0?, N = 0?\n")
     # 5 lustro
     if n == 5:
@@ -79,7 +78,7 @@ for n in (5, 7, 9):
     else:
         pl = "\n".join(" ".join("^" if (y, x) == (4, 4) else "?" if x == 4 else ("L" if (y == 4 and x in (1, 7)) else ".") for x in range(9)) for y in range(9))
         w = "..#**... .#*..*.. #*....*. *......*"
-    out.append(blok(5, "Lustro", "Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę.", pl, f"limit: 7\nwarianty: {w}", LUSTRO))
+    out.append(blok(5, "Lustro", "Drugi skarb jest tak samo daleko za robotem, jak pierwszy przed nim. Policz kroki do pierwszego skarbu, a potem przejdź dwa razy tyle w drugą stronę.", pl, f"najlepiej: 7\nwarianty: {w}", LUSTRO))
     # 6 policz skarby
     rows = [["." for _ in range(n)] for _ in range(n)]
     rows[n - 1][0] = ">"
@@ -99,14 +98,14 @@ for n in (5, 7, 9):
     if n == 5: ws = [war([2], 1), war([1, n - 1], 2), war([1, 2, 4], 3)]
     elif n == 7: ws = [war([3], 1), war([2, 5], 2), war([1, 3, 6], 3), war([1, 2, 4, 5, 6], 5)]
     else: ws = [war([4], 1), war([2, 6, 8], 3), war([1, 3, 5, 7], 4), war([1, 2, 3, 5, 6, 7, 8], 7)]
-    out.append(blok(6, "Policz skarby", "Idź do końca rzędu i licz skarby w N. Ostatni skarb leży nad końcem rzędu, dokładnie N pól w górę.", pl, f"limit: 9\nwarianty: {' '.join(ws)}", POLICZ))
+    out.append(blok(6, "Policz skarby", "Idź do końca rzędu i licz skarby w N. Ostatni skarb leży nad końcem rzędu, dokładnie N pól w górę.", pl, f"najlepiej: 9\nwarianty: {' '.join(ws)}", POLICZ))
     # 7 schody coraz niższe
     if n == 5: p = "N = 2\nDOPÓKI N > 0?\n  IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W LEWO, N − 1\nKONIEC"; st = (n - 1, 0)
     elif n == 7: p = "N = 3\nDOPÓKI N > 0?\n  IDŹ ×N, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, N − 1\nKONIEC"; st = (n - 1, 0)
     else: p = "N = 3\nDOPÓKI N > 0?\n  IDŹ ×N, SKRĘĆ W PRAWO, IDŹ ×N, SKRĘĆ W LEWO, N − 1\nKONIEC"; st = (n - 1, 0)
     if n == 5:
         out.append(blok(7, "Policz kałuże", "Przeskocz kałuże do końca rzędu i licz je w N. Skarb leży N pól w górę.",
-            ". . . . .\n. L . . ?\n. . L . ?\n. . . . ?\n> ? ? ? .", "limit: 10\nwarianty: ..*.K. .*.K.K ..*..K",
+            ". . . . .\n. L . . ?\n. . L . ?\n. . . . ?\n> ? ? ? .", "najlepiej: 10\nwarianty: ..*.K. .*.K.K ..*..K",
             "DOPÓKI NIE ŚCIANA?\n  JEŚLI KAŁUŻA?\n    SKOCZ, N + 1\n  NIE\n    IDŹ\n  KONIEC\nKONIEC\nSKRĘĆ W LEWO, IDŹ ×N"))
     else:
       md, k = auto(7, "Schody coraz niższe", "Pierwszy schodek jest najwyższy, a każdy następny o 1 niższy. Pętla DOPÓKI N > 0? kończy się sama, gdy N spadnie do zera.", n, st[0], st[1], "^", p, lawa=0.3, seed=n + 7)

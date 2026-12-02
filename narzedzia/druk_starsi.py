@@ -12,13 +12,25 @@ DLA = {3: "dla 8-latka", 4: "dla 12-latka", 5: "dla początkującego programisty
        6: "dla średniego programisty", 7: "trudny", 8: "dla eksperta"}
 SLOWO = {"*": "S", ".": "·", "#": "#", "L": "L", "K": "K"}
 WSTEP = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty można przed grą zagiąć. "
-         "„Masz tylko N kart” liczy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. "
+         "„Najlepsze rozwiązanie: N kart” to najkrótszy znany program. Wolno użyć więcej kart, ale za N kart są 3 gwiazdki, "
+         "za 1–2 karty więcej 2 gwiazdki, a za więcej 1. Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie liczby. "
          "Pola ?: dorosły przed każdą próbą kładzie na nich to, co podaje jeden z wariantów "
          "(pola ? czytamy jak książkę: od lewej do prawej, z góry na dół; S skarb, · puste, # klocek, L lawa, K kałuża). "
          "Program ma zadziałać w każdym wariancie.")
 WSTEP_KOD = ("Kółko to START, a trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie (na dole karty) jest zapisane tekstem: "
              "wcięcie to wnętrze pętli, pytania albo przepisu. Pola ? i warianty: S skarb, · puste, # klocek, L lawa, K kałuża, "
-             "pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie.")
+             "pola ? czytamy od lewej do prawej, z góry na dół. Program ma zadziałać w każdym wariancie. "
+             "„Najlepsze rozwiązanie: N kart” to najkrótszy znany program (liczą się karty poleceń z KONIEC i NIE, bez liczb): "
+             "★★★ za N kart, ★★ za 1–2 więcej, ★ za więcej.")
+
+
+def kart(n):
+    return "karta" if n == 1 else "karty" if n % 10 in (2, 3, 4) and not 12 <= n % 100 <= 14 else "kart"
+
+
+def gwiazdki(n):
+    """Linijka z punktami pod opisem gry z „najlepiej: N”."""
+    return f" Najlepsze rozwiązanie: {n} {kart(n)}. ★★★ za {n}, ★★ za {n + 1}–{n + 2}, ★ za więcej."
 
 
 def gry(path):
@@ -65,6 +77,8 @@ def main():
                         opis += " Warianty pól ?: " + "; ".join(f"{i + 1}) {x}" for i, x in enumerate(w)) + "."
                     if ust.get("wymagaj") == "rekurencja":
                         opis += " Przepis A musi wołać sam siebie."
+                    if "najlepiej" in ust:
+                        opis += gwiazdki(int(ust["najlepiej"]))
                     out.append(opis)
                     out.append("```plansza\n" + board + "```")
                     out.append(("```kod\n" if nr >= 5 else "```rozwiazanie\n") + sol + "```\n")
