@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "narzedzia"))
 import sprawdz  # noqa: E402
 import symulator  # noqa: E402
+import dwa_roboty  # noqa: E402
 
 PODSTAWOWE = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ", "SKOCZ"]
 PYTANIA = ["LAWA?", "KAŁUŻA?", "SKARB?", "ŚCIANA?"]
@@ -68,7 +69,9 @@ def sprawdz_gre(where, plansza, prog, warianty, suma, powrot, slowo=None):
 
 
 # pliki z tematem zamiast litery zestawu: plansze-poziom-1-5x5-slowa.md -> zestaw G w grze online
-TEMATY = {"SLOWA": ("G", "Słowa z liter"), "LICZBY": ("H", "Liczenie na trasie")}
+# plansze-poziom-1-5x5-roboty.md -> zestaw I „Dwa roboty” (jeden program, dwa roboty, narzedzia/dwa_roboty.py)
+TEMATY = {"SLOWA": ("G", "Słowa z liter"), "LICZBY": ("H", "Liczenie na trasie"), "ROBOTY": ("I", "Dwa roboty")}
+KARTY_DWA = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ"]
 
 
 def poziom1():
@@ -95,7 +98,8 @@ def poziom1():
             flat = [t for r in rows for t in r]
             ust = sprawdz.ustawienia(sec)
             slowo, suma = ust.get("slowo"), int(ust["suma"]) if "suma" in ust else None
-            if "?" in flat or ("*" not in flat and not slowo and suma is None) or not any(t in "^>v<" for t in flat):
+            dwa = any(t in dwa_roboty.KIER2 for t in flat)
+            if "?" in flat or ("*" not in flat and not slowo and suma is None and not dwa) or not any(t in "^>v<" for t in flat):
                 skipped += 1; continue
             desc = " ".join(l.strip() for l in sec.split("```plansza")[0].splitlines()[1:] if l.strip())
             desc = re.sub(r"\s*\*\*Rozwiązanie:\*\*.*$", "", desc)
@@ -105,14 +109,19 @@ def poziom1():
                 skipped += 1; continue
             plansza = [" ".join(r) for r in rows]
             try:
-                sprawdz_gre(f"{path}: {head}", plansza, prog, None, suma, back, slowo)
+                if dwa:
+                    dwa_roboty.sprawdz(plansza, [[n[1], n[2]] for n in prog])
+                else:
+                    sprawdz_gre(f"{path}: {head}", plansza, prog, None, suma, back, slowo)
             except Blad as e:
                 BLEDY.append(str(e))
+            except dwa_roboty.Blad as e:
+                BLEDY.append(f"{path}: {head}: {e}")
             g = {
                 "id": f"{size}-{int(num)}" if poziom == 1 else f"{poziom}-{size}-{int(num)}",
                 "poziom": poziom, "size": size, "zestaw": zestaw, "nr": int(num),
                 "tytul": title, "opis": desc, "plansza": plansza, "powrot": back,
-                "karty": PODSTAWOWE if poziom == 1 else PODSTAWOWE + ["POWTÓRZ"],
+                "karty": KARTY_DWA if dwa else PODSTAWOWE if poziom == 1 else PODSTAWOWE + ["POWTÓRZ"],
                 "rozwiazanie": {"program": tokeny(prog)},
             }
             # „Najlepsze rozwiązanie: N kart. ★★★ za N, …” w opisie: gra liczy gwiazdki, a skalę pokazuje licznik
@@ -123,6 +132,12 @@ def poziom1():
                     BLEDY.append(f"{path}: {head}: rozwiązanie ma {len(g['rozwiazanie']['program'])} kart, a w opisie {g['najlepiej']}")
                 g["opis"] = re.sub(r"\s*★★★ za \d+, ★★ za \d+–\d+, ★ za więcej\.", "", desc)
             if nazwa: g["zestawNazwa"] = nazwa
+            if dwa:
+                g["dwa"] = True
+                # najlepiej z opisu musi być naprawdę najkrótszym programem (przeszukiwanie wszerz)
+                opt = dwa_roboty.najkrotszy(plansza, max(6, size - 1))
+                if opt is None or len(opt) != g.get("najlepiej"):
+                    BLEDY.append(f"{path}: {head}: najkrótszy program ma {opt and len(opt)} kart, a w opisie {g.get('najlepiej')}")
             if slowo: g["slowo"] = slowo
             if ust.get("ukryte") == "tak": g["ukryte"] = True
             if suma is not None: g["suma"] = suma

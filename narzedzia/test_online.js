@@ -87,6 +87,28 @@ const path = require("path");
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`Złe programy (litery i monety): sprawdzone ${zle.length}`);
+  // dwa roboty (przykład z pomocy): klocek zatrzymuje robota, zderzenie i brak mety to błąd bez BRAWO
+  const dwa = [
+    { program: [["IDŹ", 1]], tekst: "Pomarańczowy robot jest na mecie, ale niebieski jeszcze nie" },
+    { program: [["SKRĘĆ W PRAWO", 1], ["IDŹ", 3]], tekst: "Roboty się zderzyły" },
+    { program: [["IDŹ", 2]], brawo: true, poz: [1, 0, 2, 2] },
+    { program: [["IDŹ", 6]], tekst: "Pomarańczowy robot jest na mecie", poz: [0, 0, 2, 2] },
+    { program: [["OBRÓĆ SIĘ", 1]], tekst: "Oba roboty muszą stanąć" },
+  ];
+  for (const z of dwa) {
+    await page.evaluate(() => { location.hash = "przyklad-dwa-roboty"; });
+    await page.waitForFunction(() => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === "przyklad-dwa-roboty");
+    await page.evaluate((p) => window.RobotGra.ustawProgram({ program: p }), z.program);
+    await page.click("#start");
+    await page.waitForFunction(() => !document.getElementById("brawo").hidden || !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    await page.waitForTimeout(5);
+    const w = await page.evaluate(() => { const s = window.RobotGra.stan; return { brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, poz: [s.robot.y, s.robot.x, s.robot2.y, s.robot2.x] }; });
+    const nazwa = z.program.map((c) => c[0] + "×" + c[1]).join(", ");
+    if (z.brawo ? !w.brawo : w.brawo || w.k.indexOf(z.tekst) < 0) bledy.push(`dwa roboty ${nazwa}: ${w.brawo ? "BRAWO" : w.k}`);
+    if (z.poz && w.poz.join() !== z.poz.join()) bledy.push(`dwa roboty ${nazwa}: roboty w ${w.poz}, a mają być w ${z.poz}`);
+    await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
+  }
+  console.log(`Dwa roboty (czekanie, zderzenie, meta): sprawdzone ${dwa.length}`);
   // Free Style: pusta plansza w każdym rozmiarze, program rysuje trasę, bez BRAWO i bez rozwiązania
   const wolne = [
     { r: 5, karty: 4, program: [["POWTÓRZ", 4], ["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1]], kreski: 8 },

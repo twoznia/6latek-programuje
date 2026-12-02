@@ -263,6 +263,30 @@ Dwa zestawy gier, w których robot przy okazji czyta i liczy, z trudnością dob
 
 ---
 
+# Dwa roboty, jeden program
+
+Programista układa **jeden program**, a słuchają go **dwa roboty naraz**: niebieski (kółko) i pomarańczowy (kwadrat). Każdy ma swoją metę: flagę w swoim kolorze. Pliki: *plansze-poziom-1-5x5-roboty* i *-7x7-roboty* (gry 129–144) oraz *-9x9-roboty* (gry 65–80). W grze online to zestaw I „Dwa roboty” na końcu listy poziomu 1. START pomarańczowego robota i obie flagi są na ostatniej stronie pliku z kartami.
+
+## Kto jest robotem?
+
+- **We troje:** dwoje dzieci (albo dziecko i dorosły) to dwa Roboty, a trzecia osoba jest Programistą. Każdy Robot ma plakietkę w swoim kolorze albo kolorową kartkę w ręce.
+- **We dwoje:** jeden Robot przesuwa na planszy z kartki dwie figurki (np. dwa ludziki Lego w różnych kolorach). Najpierw rusza niebieskim, potem pomarańczowym, ale w myślach idą razem.
+
+## Zasady
+
+- Karty: tylko **IDŹ, SKRĘĆ W PRAWO, SKRĘĆ W LEWO, OBRÓĆ SIĘ**. Nie ma kałuż ani skakania.
+- **Każda karta działa na oba roboty.** Na IDŹ oba robią krok, na SKRĘĆ oba się obracają. IDŹ ×3 to trzy wspólne kroki.
+- Każdy robot idzie tam, gdzie **sam** patrzy. Gdy roboty patrzą w różne strony, rozchodzą się.
+- **Klocek albo brzeg planszy przed robotem:** robot stoi i czeka, a drugi idzie dalej. To nie jest błąd, tylko sprytny sposób, żeby roboty „dogoniły się”.
+- **Lawa** to błąd, tak jak w zwykłej grze.
+- **Zderzenie** to błąd: roboty nie mogą stanąć na tym samym polu ani przejść przez siebie. Wolno wejść na pole, z którego drugi robot właśnie schodzi.
+- **Wygrana:** na końcu programu niebieski robot stoi na niebieskiej fladze, a pomarańczowy na pomarańczowej. Po drodze wolno przejść przez flagę.
+- Każda gra podaje najlepsze rozwiązanie („Najlepsze rozwiązanie: 5 kart”): ★★★ za tyle kart, ★★ za 1–2 karty więcej, ★ za więcej.
+
+> **Najpierw jeden, potem drugi.** Trudniejsze gry łatwiej rozwiązać, gdy dziecko najpierw prowadzi palcem jednego robota, a potem sprawdza, gdzie przy tych samych kartach dojdzie drugi. Gry idą od najłatwiejszej: roboty idą równo, potem patrzą w różne strony, potem klocek każe jednemu czekać, a na końcu trzeba uważać na lawę i zderzenie.
+
+---
+
 # Dla starszych: poziomy 3–8
 
 Te same poziomy są w grze online. To inne poziomy niż poziomy 3 i 4 dla 6-latka opisane wyżej, dlatego pliki z planszami mają w nazwie „starsi”, np. `plansze-starsi-poziom-3-5x5`. Zasady ruchu są te same. Każda gra podaje najlepsze rozwiązanie („Najlepsze rozwiązanie: 9 kart”). Wolno użyć więcej kart, ale punkty są za krótki program: ★★★ za tyle kart (albo mniej), ★★ za 1–2 karty więcej, ★ za więcej. Liczymy wszystkie karty poleceń, także KONIEC i NIE, ale nie karty liczb. Na pola ? dorosły przed każdą próbą kładzie to, co podaje jeden z wariantów na karcie gry, i ten sam program musi zadziałać za każdym razem.
