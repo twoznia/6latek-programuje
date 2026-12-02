@@ -210,7 +210,8 @@ const path = require("path");
   const bfs = await page.evaluate(() => {
     const RUCH = ["IDŹ", "SKRĘĆ W PRAWO", "SKRĘĆ W LEWO", "OBRÓĆ SIĘ", "SKOCZ"], wynik = { gry: [], bledy: [] };
     for (const g of window.GRY) {
-      if (g.poziom > 2 || g.warianty || g.plansza.join("").includes("?")) continue;
+      // gry z dwoma robotami mają własne przeszukiwanie (narzedzia/dwa_roboty.py), edytor ich nie robi
+      if (g.poziom > 2 || g.warianty || g.dwa || g.plansza.join("").includes("?")) continue;
       const w = window.Edytor.rozwiaz(g.plansza.map((r) => r.split(" ").join("")), { slowo: g.slowo, suma: g.suma, powrot: g.powrot });
       if (!w.program) { wynik.bledy.push(`edytor: brak rozwiązania gry ${g.id}`); continue; }
       if (g.najlepiej && g.karty.every((k) => RUCH.includes(k)) && w.program.length !== g.najlepiej) wynik.bledy.push(`edytor: gra ${g.id} ma ${w.program.length} kart, a najlepiej ${g.najlepiej}`);
