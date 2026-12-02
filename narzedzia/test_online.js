@@ -131,6 +131,49 @@ const path = require("path");
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`Dwa roboty (czekanie, zderzenie, meta): sprawdzone ${dwa.length}`);
+  // kursor wstawiania: dotknięcie szczeliny między kartami (także w ramce POWTÓRZ) wstawia nowe karty w tym miejscu
+  for (const [szer, dotyk] of [[1280, false], [390, true]]) {
+    const ctx = await browser.newContext({ viewport: { width: szer, height: 800 }, hasTouch: dotyk });
+    const pg = await ctx.newPage();
+    pg.on("pageerror", (e) => bledy.push("JS (kursor): " + e.message));
+    await pg.goto(url + "#gra-2-5-1");
+    await pg.waitForFunction(() => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === "2-5-1");
+    const klik = (sel) => (dotyk ? pg.tap(sel) : pg.click(sel));
+    const karta = (k) => klik(`#karty .karta[data-k="${k}"]`);
+    const miejsce = (m) => klik(`#program [data-miejsce="${m}"]`);
+    const prog = () => pg.evaluate(() => window.RobotGra.stan.obszary.program.map((c) => c.k[0] + (c.k === "SKRĘĆ W LEWO" ? "L" : c.k === "SKRĘĆ W PRAWO" ? "P" : "")).join(" "));
+    const krok = async (opis, oczek) => { const p = await prog(); if (p !== oczek) bledy.push(`kursor (${szer}px) ${opis}: „${p}”, a ma być „${oczek}”`); };
+    await karta("IDŹ"); await karta("IDŹ");
+    await krok("na końcu", "I I");
+    await miejsce(1);
+    const k1 = await pg.evaluate(() => ({ kursor: !!document.querySelector('#program .szczelina.jest[data-miejsce="1"] .kursor'), wyb: document.querySelectorAll("#program .chip.wybrana").length }));
+    if (!k1.kursor || k1.wyb) bledy.push(`kursor (${szer}px): po dotknięciu szczeliny brak kursora albo jest wybrana karta`);
+    await karta("SKRĘĆ W PRAWO");
+    await krok("między kartami", "I SP I");
+    await miejsce(0); await karta("POWTÓRZ");
+    await krok("na początku", "P K I SP I");
+    await karta("IDŹ");
+    await krok("w ramce POWTÓRZ", "P I K I SP I");
+    await miejsce(1); await karta("SKOCZ");
+    await krok("na początku ramki", "P S I K I SP I");
+    await miejsce(4); await karta("SKRĘĆ W LEWO");
+    await krok("za ramką", "P S I K SL I SP I");
+    const wRamce = await pg.evaluate(() => Array.from(document.querySelectorAll("#program .grupa .chip")).map((b) => b.textContent).join("|"));
+    if (wRamce !== "POWTÓRZ×2|SKOCZ|IDŹ|KONIEC") bledy.push(`kursor (${szer}px): w ramce POWTÓRZ są „${wRamce}”`);
+    await miejsce(8); await karta("OBRÓĆ SIĘ");
+    await krok("kursor na końcu", "P S I K SL I SP I O");
+    // dotknięcie karty dalej ją wybiera (liczba, ✕), a nowa karta idzie zaraz za nią
+    await klik("#program .chip >> nth=2");
+    await pg.click("#liczby .liczba[data-n='3']");
+    await karta("IDŹ");
+    await krok("za wybraną kartą", "P S I I K SL I SP I O");
+    const n = await pg.evaluate(() => window.RobotGra.stan.obszary.program[2].n);
+    if (n !== 3) bledy.push(`kursor (${szer}px): liczba wybranej karty ${n}, a ma być 3`);
+    await klik("#program .usun");
+    await krok("usuwanie", "P S I K SL I SP I O");
+    await ctx.close();
+  }
+  console.log("Kursor wstawiania: sprawdzony na komputerze i na telefonie");
   // Free Style: pusta plansza w każdym rozmiarze, program rysuje trasę, bez BRAWO i bez rozwiązania
   const wolne = [
     { r: 5, karty: 4, program: [["POWTÓRZ", 4], ["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1]], kreski: 8 },
