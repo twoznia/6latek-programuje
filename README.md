@@ -31,6 +31,8 @@ Gry poziomu 1 pochodzą z plików `tresc/plansze-poziom-1-*.md` (zestawy G „S�
 
 **Pomoc w grze:** przycisk „Jak grać?” (znak zapytania na górze, na liście gier i w czasie gry) otwiera opis każdej karty, pytania i pola, osobno dla poziomów 1–8, z przykładami. Przycisk „Wypróbuj” przy przykładzie otwiera go jako małą grę z gotowym programem; „Wróć do pomocy” przywraca grę i program, które dziecko układało. Treść pomocy i przykłady są w [`gra/pomoc.js`](gra/pomoc.js) (pisane ręcznie), a `make test-online` sprawdza, że każdy przykład kończy się BRAWO.
 
+**Free Style:** na stronie startowej (ramka „Free Style: rysuj robotem”) jest pusta plansza do rysowania w każdym rozmiarze (adres `#free-5` … `#free-13`; 11 × 11 i 13 × 13 tylko na komputerze). Nie ma ścian, lawy, skarbów, punktów ani rozwiązania: robot startuje na środku i rysuje swoją trasę pomarańczową kreską, a nad planszą widać liczbę kresek. Karty rosną z planszą: 5 × 5 ruchy (bez SKOCZ), 7 × 7 + POWTÓRZ, 9 × 9 + JEŚLI i przepis A, 11 × 11 + DOPÓKI i zmienna N, 13 × 13 + zmienna M, META, pytania złożone i rekurencja. Ustawienia są w `FREE` w [`gra/gra.js`](gra/gra.js), opis i przykłady w zakładce „Free Style” w pomocy.
+
 Gry poziomów 3–7 są w `gra/poziom-<N>.md`, po 16 na planszę. Poziom 3 jest pisany ręcznie, a poziomy 4–7 robią skrypty `narzedzia/generatory/poziom<N>.py` (gry 1–8). Gry 9–16 (zestawy C i D) dopisuje do wszystkich tych plików `narzedzia/generatory/druga.py`, więc uruchamiaj go po generatorze poziomu.
 
 ## Pliki

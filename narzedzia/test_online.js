@@ -87,6 +87,36 @@ const path = require("path");
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`Złe programy (litery i monety): sprawdzone ${zle.length}`);
+  // Free Style: pusta plansza w każdym rozmiarze, program rysuje trasę, bez BRAWO i bez rozwiązania
+  const wolne = [
+    { r: 5, karty: 4, program: [["POWTÓRZ", 4], ["IDŹ", 2], ["SKRĘĆ W PRAWO", 1], ["KONIEC", 1]], kreski: 8 },
+    { r: 7, karty: 5, program: [["POWTÓRZ", 4], ["IDŹ", 3], ["SKRĘĆ W LEWO", 1], ["KONIEC", 1]], kreski: 12 },
+    { r: 9, karty: 7, program: [["POWTÓRZ", 2], ["JEŚLI", "WOLNE?"], ["IDŹ", 4], ["NIE", 1], ["OBRÓĆ SIĘ", 1], ["KONIEC", 1], ["KONIEC", 1]], kreski: 4 },
+    { r: 11, karty: 11, program: [["N =", 1], ["POWTÓRZ", 9], ["IDŹ", "N"], ["SKRĘĆ W PRAWO", 1], ["N +", 1], ["KONIEC", 1]], kreski: 45 },
+    { r: 13, karty: 15, program: [["N =", 12], ["M =", 0], ["DOPÓKI", "N > M?"], ["IDŹ", 1], ["SKRĘĆ W PRAWO", 1], ["M +", 1], ["KONIEC", 1]], kreski: 12 },
+  ];
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const f of wolne) {
+    await page.evaluate((r) => { location.hash = "free-" + r; }, f.r);
+    await page.waitForFunction((r) => window.RobotGra.stan.gra && window.RobotGra.stan.gra.id === "free-" + r, f.r);
+    const ile = await page.evaluate(() => document.querySelectorAll("#karty .karta").length);
+    if (ile !== f.karty) bledy.push(`Free Style ${f.r}: ${ile} kart, a ma być ${f.karty}`);
+    await page.evaluate((p) => window.RobotGra.ustawProgram({ program: p }), f.program);
+    await page.click("#start");
+    await page.waitForFunction(() => !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+    const w = await page.evaluate(() => ({ brawo: !document.getElementById("brawo").hidden, k: document.getElementById("komunikat").textContent, n: window.RobotGra.stan.trasa.length }));
+    if (w.brawo || w.k.indexOf("Gotowe") < 0 || w.n !== f.kreski) bledy.push(`Free Style ${f.r}: ${w.brawo ? "BRAWO" : w.k} (kreski ${w.n}, ma być ${f.kreski})`);
+  }
+  // wyjście za brzeg: komunikat, ale bez żarówki z rozwiązaniem
+  await page.evaluate(() => { location.hash = "free-5"; });
+  await page.evaluate(() => window.RobotGra.ustawProgram({ program: [["IDŹ", 6]] }));
+  for (let i = 0; i < 2; i++) {
+    await page.click("#start");
+    await page.waitForFunction(() => !window.RobotGra.stan.biegnie, null, { timeout: 20000 });
+  }
+  const brzeg = await page.evaluate(() => ({ k: document.getElementById("komunikat").textContent, rozw: !document.getElementById("pokazRozw").hidden }));
+  if (brzeg.k.indexOf("kończy się plansza") < 0 || brzeg.rozw) bledy.push(`Free Style brzeg: ${brzeg.k}${brzeg.rozw ? " (widać rozwiązanie)" : ""}`);
+  console.log(`Free Style: sprawdzone ${wolne.length} plansz`);
   if (bledy.length) { console.log(bledy.join("\n")); process.exitCode = 1; }
   await browser.close();
 })();
