@@ -1,4 +1,4 @@
-# Plansze 5 × 5 dla starszych, poziom 5 (dla początkującego programisty) (1/4)
+# Plansze 5 × 5, poziom 5 dla starszych (1/4)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -108,7 +108,7 @@ KONIEC
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 5 (dla początkującego programisty) (2/4)
+# Plansze 5 × 5, poziom 5 dla starszych (2/4)
 
 ### 5. Labirynt prawej ręki
 Trzymaj prawą rękę na ścianie: po każdym kroku, jeśli w prawo jest wolne, skręć w prawo. Jeśli nie, kręć się w lewo, dopóki przed tobą nie jest wolne. Część ścian (pola ?) za każdym razem stoi inaczej. Warianty pól ?: 1) #; 2) ·. Najlepiej: 11 kart = ★★★, 12–13 = ★★.
@@ -204,7 +204,7 @@ IDŹ
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 5 (dla początkującego programisty) (3/4)
+# Plansze 5 × 5, poziom 5 dla starszych (3/4)
 
 ### 9. Długa kręta ścieżka
 Nowa ścieżka, ten sam pomysł: jeśli przed tobą zamknięte I w lewo wolne, skręć w lewo. Tak samo w prawo. Warianty pól ?: 1) · S; 2) S ·. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
@@ -310,7 +310,7 @@ KONIEC
 
 ---
 
-# Plansze 5 × 5 dla starszych, poziom 5 (dla początkującego programisty) (4/4)
+# Plansze 5 × 5, poziom 5 dla starszych (4/4)
 
 ### 13. Nowy labirynt
 Prawa ręka na ścianie. Część ścian (pola ?) za każdym razem stoi inaczej. Warianty pól ?: 1) # #; 2) · #. Najlepiej: 11 kart = ★★★, 12–13 = ★★.

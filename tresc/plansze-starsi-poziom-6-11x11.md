@@ -1,4 +1,4 @@
-# Plansze 11 × 11 dla starszych, poziom 6 (dla średniego programisty) (1/2)
+# Plansze 11 × 11, poziom 6 dla starszych (1/2)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -116,7 +116,7 @@ ZRÓB A ×2
 
 ---
 
-# Plansze 11 × 11 dla starszych, poziom 6 (dla średniego programisty) (2/2)
+# Plansze 11 × 11, poziom 6 dla starszych (2/2)
 
 ### 5. Róg jak odległość
 Zmierz drogę do klocka. Obróć się i przekaż N do przepisu A: dwa boki po N pól. Warianty pól ?: 1) · · # S · ·; 2) # · · · · S; 3) · # · · S ·. Najlepiej: 10 kart = ★★★, 11–12 = ★★.

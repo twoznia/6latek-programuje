@@ -594,7 +594,7 @@ SLOWA_11 = ["KANAPKA", "DINOZAUR", ("PARASOL", "Chroni przed deszczem.", "deszcz
             ("BIEDRONKA", "Czerwona z czarnymi kropkami. Siada na listkach.", "kropki"), "HELIKOPTER",
             ("TRUSKAWKA", "Czerwony owoc z pestkami na zewnątrz.", "czerwony owoc")]
 SLOWA_13 = ["KOMPUTER", ("KANGUR", "Skacze i nosi dziecko w torbie.", "torba"), "KALKULATOR",
-            ("TELEFON", "Dzwoni, a przez niego można rozmawiać z babcią.", "dzwoni"), "ASTRONAUTA",
+            ("TELEFON", "Dzwoni, a przez niego rozmawiasz z babcią.", "dzwoni"), "ASTRONAUTA",
             ("BIBLIOTEKA", "Tu pożycza się książki.", "książki"), "PROGRAMISTA"]
 SUMY_9 = [9, 10, 12, 11, 13, 14, 15, 12, 16, 17, 18, 15, 19, 20, 20]
 SUMY_11 = [14, 16, 18, 20, 22, 25, 30]

@@ -1,4 +1,4 @@
-# Plansze 13 × 13 dla starszych, poziom 5 (dla początkującego programisty) (1/2)
+# Plansze 13 × 13, poziom 5 dla starszych (1/2)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -138,7 +138,7 @@ KONIEC
 
 ---
 
-# Plansze 13 × 13 dla starszych, poziom 5 (dla początkującego programisty) (2/2)
+# Plansze 13 × 13, poziom 5 dla starszych (2/2)
 
 ### 5. Nowy labirynt
 Prawa ręka na ścianie. Część ścian (pola ?) za każdym razem stoi inaczej. Warianty pól ?: 1) # # # # # #; 2) # # # · · ·. Najlepiej: 11 kart = ★★★, 12–13 = ★★.

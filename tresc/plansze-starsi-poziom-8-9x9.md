@@ -1,4 +1,4 @@
-# Plansze 9 × 9 dla starszych, poziom 8 (dla eksperta) (1/4)
+# Plansze 9 × 9, poziom 8 dla starszych (1/4)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -106,7 +106,7 @@ KONIEC
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 8 (dla eksperta) (2/4)
+# Plansze 9 × 9, poziom 8 dla starszych (2/4)
 
 ### 5. Głosowanie
 Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Warianty pól ?: 1) L L · L · L · L · L L S; 2) · · L · L · S · · L L L; 3) L L L · L L L · L · · S. Najlepiej: 17 kart = ★★★, 18–19 = ★★.
@@ -237,7 +237,7 @@ KONIEC
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 8 (dla eksperta) (3/4)
+# Plansze 9 × 9, poziom 8 dla starszych (3/4)
 
 ### 9. Jedna trzecia
 Jak w grze „Pół wieży w bok”, ale przy każdym kroku N − 2 i M + 1. Robot zatrzyma się w jednej trzeciej drogi. Warianty pól ?: 1) · · · # S; 2) # · S · ·; 3) · S · · ·. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
@@ -343,7 +343,7 @@ KONIEC
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 8 (dla eksperta) (4/4)
+# Plansze 9 × 9, poziom 8 dla starszych (4/4)
 
 ### 13. Remis
 Liczą się tylko uliczki bez pary: wolne w lewo I NIE wolne w prawo to N + 1, i na odwrót M + 1. Na końcu w lewo, w prawo albo, przy remisie, krok w tył. Warianty pól ?: 1) L · L L L L · L · L · L L · S; 2) · L · · L S · L L L L · · L ·; 3) · L L · · · S · · · · L L · L. Najlepiej: 23 karty = ★★★, 24–25 = ★★.

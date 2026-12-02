@@ -1,4 +1,4 @@
-# Plansze 7 × 7 dla starszych, poziom 10 (1/4)
+# Plansze 7 × 7, poziom 10 dla starszych (1/4)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -96,7 +96,7 @@ KONIEC
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 10 (2/4)
+# Plansze 7 × 7, poziom 10 dla starszych (2/4)
 
 ### 5. Kręta ścieżka z kałużami
 Cztery pytania po kolei: kałuża? SKOCZ. A JEŚLI wolne? IDŹ. A JEŚLI wolne w lewo? Skręć w lewo. W PRZECIWNYM RAZIE skręć w prawo. Warianty pól ?: 1) K · S ·; 2) · S · K; 3) · · S K. Najlepiej: 12 kart = ★★★, 13–14 = ★★.
@@ -198,7 +198,7 @@ IDŹ
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 10 (3/4)
+# Plansze 7 × 7, poziom 10 dla starszych (3/4)
 
 ### 9. Skarby nad, pod albo wcale
 Idź w prawo. Skarb jest nad tobą, pod tobą albo go nie ma. Warianty pól ?: 1) S L L L L S; 2) L L S L S L; 3) L S L L L L. Najlepiej: 16 kart = ★★★, 17–18 = ★★.
@@ -292,7 +292,7 @@ KONIEC
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 10 (4/4)
+# Plansze 7 × 7, poziom 10 dla starszych (4/4)
 
 ### 13. Labirynt prawej ręki
 Prawa ręka na ścianie, cztery pytania po kolei: JEŚLI wolne w prawo? Skręć w prawo i idź. A JEŚLI wolne? Idź prosto. A JEŚLI wolne w lewo? Skręć w lewo i idź. W PRZECIWNYM RAZIE to ślepy zaułek: obróć się. Część ścian (pola ?) za każdym razem stoi inaczej. Warianty pól ?: 1) # #; 2) # ·. Najlepiej: 14 kart = ★★★, 15–16 = ★★.

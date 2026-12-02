@@ -75,7 +75,7 @@ Po przepisie robot stoi tam, gdzie przed nim, i patrzy w górę.
 # Plansze 5 × 5, poziom 4, zestaw B (2/4)
 
 ### 21. Gdzie stanie robot? Przepis w przepisie
-Przepis B używa przepisu A. Robot liczy na głos.
+Przepis B używa przepisu A.
 ```plansza
 . . . . .
 . . . . .
@@ -112,19 +112,10 @@ PRZEPIS B
 KONIEC
 ZRÓB B ×2, ZRÓB A ×2
 ```
-```rozwiazanie
-PRZEPIS A
-  IDŹ, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO
-KONIEC
-PRZEPIS B
-  IDŹ, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
-KONIEC
-ZRÓB A ×2, ZRÓB B ×2
-```
-Karty ZRÓB A i ZRÓB B są zamienione. Najpierw schodki w lewo, potem w prawo.
+**Rozwiązanie:** Zamień karty ZRÓB A i ZRÓB B: ZRÓB A ×2, ZRÓB B ×2. Najpierw schodki w lewo, potem w prawo.
 
 ### 23. Przepis na obejście
-Przepis A obchodzi lawę dookoła i wraca na tę samą linię.
+Przepis A obchodzi lawę i wraca na tę samą linię.
 ```plansza
 . . * . .
 . . . . .
@@ -134,14 +125,13 @@ Przepis A obchodzi lawę dookoła i wraca na tę samą linię.
 ```
 ```rozwiazanie
 PRZEPIS A
-  SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, IDŹ ×2
-  SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO
+  SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO
 KONIEC
 IDŹ, ZRÓB A, IDŹ
 ```
 
 ### 24. Lawa czy nic?
-Dorosły rzuca monetą dla każdego pola ?: orzeł to lawa, reszka to nic. Przepis A pyta i woła przepis B.
+Moneta dla każdego pola ?: orzeł to lawa, reszka to nic. Przepis A pyta i woła B.
 ```plansza
 . . * . .
 . . ? . .
@@ -151,8 +141,7 @@ Dorosły rzuca monetą dla każdego pola ?: orzeł to lawa, reszka to nic. Przep
 ```
 ```rozwiazanie
 PRZEPIS B
-  SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, IDŹ ×2
-  SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO
+  SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO, IDŹ ×2, SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO
 KONIEC
 PRZEPIS A
   JEŚLI LAWA?
@@ -162,7 +151,6 @@ PRZEPIS A
 KONIEC
 ZRÓB A ×2
 ```
-B obchodzi lawę i kończy 2 pola dalej, tak samo jak IDŹ ×2.
 
 ---
 
@@ -177,7 +165,7 @@ L . . . .
 . . . * .
 ^ . . L .
 ```
-```rozwiazanie
+```rozwiazanie tekst
 PRZEPIS A
   POWTÓRZ ×∞
     JEŚLI LAWA?
@@ -213,7 +201,7 @@ POWTÓRZ ×∞
   IDŹ
 KONIEC
 ```
-```rozwiazanie
+```rozwiazanie tekst
 PRZEPIS A
   POWTÓRZ ×∞
     JEŚLI SKARB?
@@ -224,7 +212,7 @@ PRZEPIS A
 KONIEC
 ZRÓB A, SKRĘĆ W PRAWO, ZRÓB A
 ```
-META poza przepisem kończy cały program. W przepisie kończy tylko przepis, więc robot idzie dalej.
+META w przepisie kończy tylko przepis.
 
 ### 27. Skoki w lewo
 Przepis to skok i skręt w lewo. Ile razy go zrobić?
@@ -243,7 +231,7 @@ ZRÓB A ×3
 ```
 
 ### 28. Gdzie stanie robot? Dwa przepisy
-Przepis B używa przepisu A. Robot liczy na głos.
+Przepis B używa przepisu A.
 ```plansza
 . . . . .
 . . . . .
@@ -260,7 +248,7 @@ PRZEPIS B
 KONIEC
 ZRÓB A, ZRÓB B ×2
 ```
-**Rozwiązanie:** Robot stanie w 5. rzędzie od góry, na 3. polu od lewej. Robot patrzy w dół.
+**Rozwiązanie:** 5. rząd od góry, 3. pole od lewej, patrzy w dół.
 
 ---
 
@@ -314,7 +302,7 @@ K . . . .
 . . . . .
 ^ . . . .
 ```
-```rozwiazanie
+```rozwiazanie tekst
 PRZEPIS A
   POWTÓRZ ×∞
     JEŚLI KAŁUŻA?

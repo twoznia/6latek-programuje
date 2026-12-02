@@ -1,4 +1,4 @@
-# Plansze 13 × 13 dla starszych, poziom 8 (dla eksperta) (1/2)
+# Plansze 13 × 13, poziom 8 dla starszych (1/2)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -122,7 +122,7 @@ KONIEC
 
 ---
 
-# Plansze 13 × 13 dla starszych, poziom 8 (dla eksperta) (2/2)
+# Plansze 13 × 13, poziom 8 dla starszych (2/2)
 
 ### 5. Głosowanie
 Idź środkową ulicą. Wolne w lewo: N + 1. Wolne w prawo: M + 1. Na końcu: jeśli N > M, skręć w lewo, a jeśli nie, w prawo. Zrób krok. Warianty pól ?: 1) · L · · L L · · S L · L · L L · L L; 2) L · L L · · · L · · · · · · · L · S; 3) · L · L L · L L L L L L L L L L · S. Najlepiej: 17 kart = ★★★, 18–19 = ★★.

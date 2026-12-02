@@ -1,4 +1,4 @@
-# Plansze 7 × 7 dla starszych, poziom 9 (1/4)
+# Plansze 7 × 7, poziom 9 dla starszych (1/4)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -90,7 +90,7 @@ KONIEC
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 9 (2/4)
+# Plansze 7 × 7, poziom 9 dla starszych (2/4)
 
 ### 5. Kałuże w rzędzie
 Ten sam program musi przejść każdy rząd kałuż. Warianty pól ?: 1) · · · · K; 2) · · K · K; 3) · K · · K; 4) · · K · ·. Najlepiej: 7 kart = ★★★, 8–9 = ★★.
@@ -180,7 +180,7 @@ KONIEC
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 9 (3/4)
+# Plansze 7 × 7, poziom 9 dla starszych (3/4)
 
 ### 9. Ślimak w prawo
 Ścieżka kręci się jak ślimak. JEŚLI WOLNE?, IDŹ. W PRZECIWNYM RAZIE skręć w prawo. Skarb leży raz w środku drogi, a raz na końcu. Warianty pól ?: 1) · S; 2) S ·. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
@@ -280,7 +280,7 @@ IDŹ
 
 ---
 
-# Plansze 7 × 7 dla starszych, poziom 9 (4/4)
+# Plansze 7 × 7, poziom 9 dla starszych (4/4)
 
 ### 13. Kałuża, klocek albo droga
 Trzy możliwości. JEŚLI KAŁUŻA?, SKOCZ. W PRZECIWNYM RAZIE zapytaj: klocek? Obejdź go. A jak nie, IDŹ. Warianty pól ?: 1) · K · · ·; 2) · · · · #; 3) · · · # ·; 4) # · # · #. Najlepiej: 17 kart = ★★★, 18–19 = ★★.

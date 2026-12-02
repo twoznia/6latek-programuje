@@ -342,7 +342,7 @@ PRZEPIS A
 KONIEC
 ZRÓB A ×4
 ```
-```rozwiazanie
+```rozwiazanie tekst
 PRZEPIS A
   IDŹ ×4, SKRĘĆ W PRAWO
 KONIEC
@@ -365,8 +365,7 @@ Przepis A obchodzi klocek z lewej strony. Dojdź do skarbu.
 ```
 ```rozwiazanie
 PRZEPIS A
-  SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO, IDŹ ×2
-  SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
+  SKRĘĆ W LEWO, IDŹ, SKRĘĆ W PRAWO, IDŹ ×2, SKRĘĆ W PRAWO, IDŹ, SKRĘĆ W LEWO
 KONIEC
 IDŹ, ZRÓB A, IDŹ, ZRÓB A, IDŹ ×2
 ```

@@ -1,4 +1,4 @@
-# Plansze 9 × 9 dla starszych, poziom 7 (trudny) (1/4)
+# Plansze 9 × 9, poziom 7 dla starszych (1/4)
 
 Kółko to START, trójkąt pokazuje, gdzie Robot patrzy. Rozwiązanie na dole karty jest zapisane tekstem: wcięcie to wnętrze pętli, pytania albo przepisu. Gwiazdki: „Najlepiej: N kart” to najkrótszy znany program; więcej kart = mniej gwiazdek (liczą się karty poleceń z KONIEC i NIE, bez liczb). Warianty pól ? (od lewej do prawej, z góry na dół): S skarb, · puste, # klocek, L lawa, K kałuża. Program ma zadziałać w każdym wariancie.
 
@@ -51,7 +51,7 @@ ZRÓB A
 ```
 
 ### 3. Po skarb i z powrotem
-Za skarbem pole jest wolne, więc DOPÓKI WOLNE? tu nie pomoże. Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Warianty pól ?: 1) S · · · · ·; 2) · · S · · ·; 3) · · · · S ·. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
+Przepis pyta: skarb? Jeśli tak, weź go i zawróć. Jeśli nie, IDŹ, ZRÓB A, IDŹ. Wróć na START. Warianty pól ?: 1) S · · · · ·; 2) · · S · · ·; 3) · · · · S ·. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -75,7 +75,7 @@ ZRÓB A
 ```
 
 ### 4. Dwa korytarze
-Skarb jest po prawej i po lewej stronie START. Ten sam przepis co w poprzedniej grze: po pierwszym ZRÓB A robot stoi na START, ale patrzy w drugą stronę. Wróć na START. Warianty pól ?: 1) S · · · · · · S; 2) · S · · · S · ·; 3) · · · S S · · ·. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
+Skarby po obu stronach. Po pierwszym ZRÓB A robot stoi na START i patrzy w drugą stronę. Wróć na START. Warianty pól ?: 1) S · · · · · · S; 2) · S · · · S · ·; 3) · · · S S · · ·. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
 ```plansza
 . . . . . . . . .
 . . . . . . . . .
@@ -100,7 +100,7 @@ ZRÓB A ×2
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 7 (trudny) (2/4)
+# Plansze 9 × 9, poziom 7 dla starszych (2/4)
 
 ### 5. Kwadraty w kwadratach
 Przepis A rysuje kwadrat o boku N, a potem woła sam siebie z N − 1. Kończy się, gdy N = 0. Program to jedno ZRÓB A ×8. Przepis A musi wołać sam siebie. Najlepiej: 10 kart = ★★★, 11–12 = ★★.
@@ -205,7 +205,7 @@ ZRÓB A ×4
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 7 (trudny) (3/4)
+# Plansze 9 × 9, poziom 7 dla starszych (3/4)
 
 ### 9. Ślimak z rekurencji
 Bok o długości N, skręt i wywołanie z N − 1. Kończy się, gdy N = 0. Przepis A musi wołać sam siebie. Najlepiej: 8 kart = ★★★, 9–10 = ★★.
@@ -306,7 +306,7 @@ ZRÓB A ×4
 
 ---
 
-# Plansze 9 × 9 dla starszych, poziom 7 (trudny) (4/4)
+# Plansze 9 × 9, poziom 7 dla starszych (4/4)
 
 ### 13. Za róg tyle samo
 Idź do klocka. Tam strażnik skręca w prawo i robi META. Każde IDŹ po ZRÓB A czeka na powrót, więc robot idzie w prawo tyle pól, ile przeszedł w górę. Warianty pól ?: 1) · · · # · S; 2) · · # · S ·; 3) # S · · · ·. Przepis A musi wołać sam siebie. Najlepiej: 9 kart = ★★★, 10–11 = ★★.
