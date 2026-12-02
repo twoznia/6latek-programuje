@@ -284,6 +284,61 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
   .pk>p,.pk-wstep{font-size:16px}
 }
 
+/* Moje plansze: edytor własnych plansz (gra/edytor.js) */
+.moje{background:var(--panel);border-radius:18px;padding:12px 14px;margin:0 0 16px;box-shadow:0 0 0 2px #7048e8 inset}
+.moje-gora{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.moje h3{font-family:var(--display);font-size:22px;margin:0;line-height:1.1;color:#5f3dc4}
+.moje p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.moje .lista{margin-top:10px}
+.moja{display:flex;flex-direction:column;gap:4px;min-width:0}
+.moja .kafel .nr{background:none;width:46px;height:46px}
+.moja .kafel .nr svg{width:46px;height:46px}
+.moja .kafel:disabled{opacity:.5;cursor:default}
+.male-btn{padding:4px 10px;font-size:14px;border-radius:10px}
+.moje-kod{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.moje-kod input,.ed-pola input[type=text],.ed-pola input[type=number],.ed-link input{font:inherit;border:0;border-radius:10px;padding:8px 10px;box-shadow:0 0 0 1.5px var(--line) inset;min-width:0;background:#fff;color:var(--ink)}
+.moje-kod input{flex:1 1 220px}
+.blad{color:var(--bad);font-weight:700;margin:4px 0 0}
+#edPlansza{touch-action:none;cursor:crosshair}
+.ed-narzedzia{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ed-narz{border:0;border-radius:12px;background:#fff;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px;box-shadow:0 0 0 1.5px var(--line) inset;min-width:0}
+.ed-narz svg{width:32px;height:32px}
+.ed-narz[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink) inset;background:#f1f3f5}
+.ed-wybor{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.ed-wybor .liczba{width:40px;height:40px;font-size:22px}
+.ed-wybor .liczba[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ed-pod{font-weight:700;color:var(--muted);font-size:14px;flex-basis:100%}
+.ed-podpowiedz{margin:8px 0 0;color:var(--muted);font-size:14px}
+.ed-pola{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+.ed-pola label{font-weight:700;font-size:15px}
+.ed-pola .tabs{margin:0}
+.ed-pola .tab{padding:6px 12px}
+.ed-pola small{color:var(--muted);font-size:13px;grid-column:2}
+.ed-check{display:flex;flex-wrap:wrap;gap:6px 16px;grid-column:1/-1}
+.ed-check label{display:flex;gap:6px;align-items:center;font-weight:700}
+.ed-check input{width:20px;height:20px}
+#edDroga[aria-pressed="true"]{background:#e8590c;color:#fff}
+.ed-link{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ed-link input{flex:1 1 220px;font-size:13px}
+.ed-link p{margin:0;flex-basis:100%;color:var(--muted);font-size:14px}
+.moja-akcje{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.moja-akcje .ed-link{flex-basis:100%}
+.ok-tekst{color:var(--ok);font-weight:800}
+#wydruk{display:none}
+@media print{
+  body.druk-moja{background:#fff;padding:0}
+  body.druk-moja>*:not(#wydruk){display:none!important}
+  body.druk-moja #wydruk{display:block}
+  .wd-karta{font-family:var(--body);color:#000}
+  .wd-karta h1{font-family:var(--display);font-size:30px;margin:0 0 4px}
+  .wd-opis{font-size:16px;margin:0 0 10px}
+  .wd-plansza{display:block;width:15cm;max-width:100%;margin:0 auto 10px}
+  .wd-gw{font-size:16px;font-weight:700;margin:0 0 10px}
+  .wd-program{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;margin-bottom:14px}
+  .wd-pole{width:2.1cm;height:1.3cm;border:1.5px dashed #888;border-radius:8px}
+  .wd-rozw{font-size:12px;color:#444;border-top:1px solid #aaa;padding-top:6px;margin:0}
+  @page{margin:1.2cm}
+}
 </style>
 </head>
 <body>
@@ -312,6 +367,22 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
       </div>
       <div class="tabs" id="freeTaby" aria-label="Free Style: wybierz planszę"></div>
     </div>
+    <div class="moje" id="moje">
+      <div class="moje-gora">
+        <div class="free-opis">
+          <h3>Moje plansze: zbuduj własną</h3>
+          <p>Postaw robota, skarb, klocki, lawę i kałuże, a gra sprawdzi, czy da się przejść. Potem rzuć wyzwanie mamie, tacie albo koledze!</p>
+        </div>
+        <button class="btn go" id="mojeNowa">+ Nowa plansza</button>
+      </div>
+      <div class="lista" id="mojeLista"></div>
+      <p id="mojePusto">Nie masz jeszcze swoich plansz.</p>
+      <div class="moje-kod">
+        <input type="text" id="mojeKod" placeholder="Wklej link do planszy od kogoś" aria-label="Link albo kod planszy">
+        <button class="btn" id="mojeOtworz">Otwórz</button>
+      </div>
+      <p class="blad" id="mojeKodBlad" hidden>Ten link nie zawiera planszy. Skopiuj cały link jeszcze raz.</p>
+    </div>
     <div class="tabs poziomy" role="tablist" aria-label="Poziom">
       <span class="tabs" id="poziomyTaby" style="margin:0"></span>
       <span class="opis-poziomu" id="opisPoziomu"></span>
@@ -328,11 +399,67 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
     <div id="lista"></div>
   </section>
 
+  <section id="ekranEdytor" hidden>
+    <div class="gra-top">
+      <h2>Zbuduj planszę</h2>
+      <p class="opis">Wybierz, co postawić, i dotknij pola. Gra od razu sprawdza, czy robot da radę przejść, i liczy najlepsze rozwiązanie. Plansza zapisuje się sama.</p>
+    </div>
+    <div class="uklad">
+      <div class="podloga">
+        <svg id="edPlansza" role="img" aria-label="Plansza do budowania"></svg>
+        <div class="komunikat" id="edStatus" role="status" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <div class="box">
+          <h3>Co postawić?</h3>
+          <div class="ed-narzedzia" id="edNarzedzia"></div>
+          <div class="ed-wybor" id="edWybor" hidden></div>
+          <p class="ed-podpowiedz" id="edPodpowiedz"></p>
+        </div>
+        <div class="box">
+          <h3>Plansza</h3>
+          <div class="ed-pola">
+            <label for="edTytul">Nazwa</label><input type="text" id="edTytul" maxlength="40">
+            <label for="edAutor">Autor</label><input type="text" id="edAutor" maxlength="30" placeholder="Kto zbudował?">
+            <span class="ed-pod" style="flex-basis:auto;font-size:15px">Rozmiar</span><div class="tabs" id="edRozmiary"></div>
+            <label for="edSlowo">Słowo</label><input type="text" id="edSlowo" maxlength="12" placeholder="np. KOT (nieobowiązkowo)" autocapitalize="characters">
+            <small>Robot zbiera litery po kolei. Bez polskich liter i bez V.</small>
+            <div class="ed-check" id="edSuma" hidden><label>Monety razem: <input type="number" id="edSumaPole" min="1" max="99" style="width:5em"></label><span class="male" id="edSumaWszystkie"></span></div>
+            <div class="ed-check">
+              <label><input type="checkbox" id="edPowrot"> Wróć na START</label>
+              <label><input type="checkbox" id="edPetla"> Karta POWTÓRZ</label>
+            </div>
+          </div>
+        </div>
+        <div class="sterowanie">
+          <button class="btn go" id="edGraj">▶ Zagraj</button>
+          <button class="btn" id="edDroga" aria-pressed="false">Pokaż drogę</button>
+          <button class="btn" id="edLink">Wyślij wyzwanie</button>
+          <button class="btn" id="edDrukuj">Drukuj</button>
+          <button class="btn" id="edUsun">Usuń</button>
+        </div>
+        <div class="box ed-link" id="edUdostepnij" hidden>
+          <p>Wyślij ten link drugiej osobie. Otworzy twoją planszę w grze. Cała plansza jest w linku.</p>
+          <input type="text" id="edLinkPole" readonly aria-label="Link do planszy">
+          <button class="btn" id="edKopiuj">Kopiuj</button>
+          <button class="btn" id="edWyslij" hidden>Wyślij…</button>
+          <span class="ok-tekst" id="edSkopiowano" hidden>Skopiowane!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="ekranGra" hidden>
     <div class="gra-top">
       <h2 id="graTytul"></h2>
       <p class="opis" id="graOpis"></p>
       <div class="licznik" id="licznik" hidden></div>
+      <div class="moja-akcje" id="mojaAkcje" hidden>
+        <button class="btn male-btn" id="mojaEdytuj">Edytuj planszę</button>
+        <button class="btn male-btn" id="mojaLink">Link do planszy</button>
+        <button class="btn male-btn" id="mojaDrukuj">Drukuj</button>
+        <div class="ed-link" id="mojaUdostepnij" hidden><input type="text" id="mojaLinkPole" readonly aria-label="Link do planszy" onfocus="this.select()"></div>
+      </div>
     </div>
     <div class="uklad">
       <div class="podloga">
@@ -400,8 +527,11 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
   </div>
 </dialog>
 
+<div id="wydruk" aria-hidden="true"></div>
+
 <script src="gra/gry.js"></script>
 <script src="gra/pomoc.js"></script>
+<script src="gra/edytor.js"></script>
 <script src="gra/gra.js"></script>
 </body>
 </html>

@@ -251,6 +251,16 @@
             plansza: [". . . . . . .", ". . . . . . .", ". . . . . . .", ". . . ^ . . .", ". . . . . . .", ". . . . . . .", ". . . . . . ."],
             program: [["N =", 1], ["POWTÓRZ", 5], ["IDŹ", "N"], ["SKRĘĆ W PRAWO", 1], ["N +", 1], ["KONIEC", 1]] } }
       ]
+    },
+    {
+      poziom: -1, nazwa: "Moje plansze",
+      wstep: "W ramce „Moje plansze” na stronie startowej zbudujesz własną planszę i rzucisz nią wyzwanie komuś innemu. Naciśnij „+ Nowa plansza”, wybierz, co postawić, i dotykaj pól. Plansza zapisuje się sama w tej przeglądarce.",
+      rzeczy: [
+        { pole: "^", nazwa: "Budowanie", tekst: "Na górze wybierz, co postawić: robota, skarb, klocek, lawę, kałużę, monetę, literę, klucz albo drzwi. Potem dotknij pola. Klocki, lawę i kałuże można malować, przeciągając palcem. Dotknij robota jeszcze raz, a obróci się w prawo. Dotknij monety jeszcze raz, a jej liczba urośnie. Gumka zdejmuje to, co stoi na polu." },
+        { pole: "*", nazwa: "Cel robota", tekst: "Robot musi mieć cel: skarby, monety albo litery. Wpisz słowo (np. KOT), a potem kładź jego litery: robot zbierze je po kolei. Gdy na planszy są monety, wpisz, ile mają dać razem. „Wróć na START” znaczy, że na koniec robot musi wrócić tam, skąd wyszedł. „Karta POWTÓRZ” daje graczowi pętlę." },
+        { najlepiej: true, nazwa: "Czy da się przejść?", tekst: "Gra sama sprawdza każde możliwe przejście i pisze pod planszą, czy robot da radę, a jeśli tak, ile kart ma najlepsze rozwiązanie. Od tej liczby zależą gwiazdki gracza: tyle samo kart albo mniej to 3 gwiazdki. Przycisk „Pokaż drogę” rysuje najlepszą drogę na planszy. Grać można tylko na planszy, którą da się przejść." },
+        { pole: "@", nazwa: "Wyzwanie", tekst: "„Zagraj” otwiera planszę w zwykłej grze. „Wyślij wyzwanie” daje link: cała plansza jest w nim zapisana, więc druga osoba otworzy ją u siebie (albo wklei link w polu „Wklej link do planszy” na stronie startowej). „Drukuj” robi kartę do zabawy na podłodze z miejscem na program i rozwiązaniem na dole." }
+      ]
     }
   ];
 })();
