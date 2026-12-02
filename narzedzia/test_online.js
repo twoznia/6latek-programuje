@@ -131,6 +131,14 @@ const path = require("path");
     await page.evaluate(() => { document.getElementById("brawo").hidden = true; });
   }
   console.log(`Dwa roboty (czekanie, zderzenie, meta): sprawdzone ${dwa.length}`);
+  // skrót „Dwa roboty” na stronie startowej: przycisk planszy otwiera listę poziomu 1 z zestawem I
+  await page.evaluate(() => { location.hash = ""; });
+  await page.waitForFunction(() => !document.getElementById("ekranStart").hidden);
+  const dwaTaby = await page.evaluate(() => Array.from(document.querySelectorAll("#dwaTaby [data-dwa]")).map((b) => b.dataset.dwa).join(","));
+  if (dwaTaby !== "5,7,9") bledy.push(`Dwa roboty: przyciski plansz „${dwaTaby}”`);
+  await page.click('#dwaTaby [data-dwa="7"]');
+  const zest = await page.evaluate(() => { const z = document.getElementById("zestaw-1-I"); return z && { t: z.querySelector("h3").textContent, n: z.querySelectorAll(".kafel").length, r: window.RobotGra.stan.rozmiar }; });
+  if (!zest || zest.t !== "I. Dwa roboty" || zest.n !== 16 || zest.r !== 7) bledy.push(`Dwa roboty: skrót ${JSON.stringify(zest)}`);
   // kursor wstawiania: dotknięcie szczeliny między kartami (także w ramce POWTÓRZ) wstawia nowe karty w tym miejscu
   for (const [szer, dotyk] of [[1280, false], [390, true]]) {
     const ctx = await browser.newContext({ viewport: { width: szer, height: 800 }, hasTouch: dotyk });

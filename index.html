@@ -73,6 +73,10 @@ header .spacer{flex:1}
 .free-tab{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 14px}
 .free-tab small{font-weight:700;font-size:12px;color:var(--muted)}
 .free-tab:hover{box-shadow:0 0 0 2px #e8590c inset}
+/* Dwa roboty: skrót do zestawu I poziomu 1 */
+.free.dwa{box-shadow:0 0 0 2px #2b6fd6 inset}
+.free.dwa h3{color:#1c5bb8}
+.zestaw.wyroznij h3{color:#1c5bb8}
 
 /* ekran gry */
 .gra-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
@@ -369,6 +373,13 @@ dialog.pomoc[open]{display:grid;place-items:center;padding:16px}
         <p>Pusta plansza bez ścian i lawy, bez zadania i punktów. Ułóż dowolny program, a robot narysuje swoją trasę. Im większa plansza, tym więcej kart.</p>
       </div>
       <div class="tabs" id="freeTaby" aria-label="Free Style: wybierz planszę"></div>
+    </div>
+    <div class="free dwa">
+      <div class="free-opis">
+        <h3>Dwa roboty, jeden program</h3>
+        <p>Jeden program prowadzi naraz niebieskiego i pomarańczowego robota. Każdy ma dojść do flagi w swoim kolorze, a roboty nie mogą się zderzyć.</p>
+      </div>
+      <div class="tabs" id="dwaTaby" aria-label="Dwa roboty: wybierz planszę"></div>
     </div>
     <div class="moje" id="moje">
       <div class="moje-gora">
